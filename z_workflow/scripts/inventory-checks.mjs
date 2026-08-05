@@ -698,7 +698,14 @@ export function checkOutputInventory(inventory, composite, files = {}, briefInve
   // Spreadsheet-reporting cream cards + live type scale
   if (checks.require_spreadsheet_cream_panel) {
     const css = files.css || '';
-    const hasCream = /#fef8eb/i.test(css);
+    // Palette builds remapped #fef8eb → var(--color-secondary); both count as cream panel.
+    const hasCream =
+      /#fef8eb/i.test(css) ||
+      /\.main-wrapper\.(?:right|left)-content::before\s*\{[^}]{0,400}(?:background(?:-color)?\s*:\s*var\(--color-secondary\))/i.test(
+        css
+      ) ||
+      (/\.dashboard-wrapper[\s\S]{0,2000}::before\s*\{[^}]{0,400}var\(--color-secondary\)/i.test(css) &&
+        /isolation:\s*isolate/i.test(css));
     const hasIsolate = /isolation:\s*isolate/i.test(css);
     // Only flag dashboard zigzag ::before — migration may use a different cream panel
     const hasBadNegZ =
@@ -716,7 +723,7 @@ export function checkOutputInventory(inventory, composite, files = {}, briefInve
       (/border:\s*5px\s+solid\s+#000/i.test(css) && /\.dashboard-wrapper/.test(css));
     if (!hasCream) {
       issues.push(
-        'Spreadsheet cream panel: missing #fef8eb ::before on .dashboard-wrapper .main-wrapper (gold-snippets/spreadsheet-reporting-layout.css)'
+        'Spreadsheet cream panel: missing #fef8eb or var(--color-secondary) ::before on .dashboard-wrapper .main-wrapper (gold-snippets/spreadsheet-reporting-layout.css)'
       );
     }
     if (!hasIsolate) {
@@ -734,6 +741,41 @@ export function checkOutputInventory(inventory, composite, files = {}, briefInve
     if (!hasImgBorder) {
       warnings.push(
         'Spreadsheet cream panel: img.dashboard-image should use border: 5px solid #000; border-radius: 20px'
+      );
+    }
+    const hasDashMinH =
+      /\.dashboard-image[^{]*\{[^}]{0,300}min-height\s*:\s*\d{2,}px/i.test(css) ||
+      (/\.dashboard-image[^{]*\{[^}]{0,300}aspect-ratio\s*:/i.test(css) &&
+        /\.dashboard-image[^{]*\{[^}]{0,300}object-fit\s*:\s*cover/i.test(css));
+    if (!hasDashMinH) {
+      warnings.push(
+        'Spreadsheet dashboard-image: add min-height:300px (or aspect-ratio + object-fit:cover) so prezohoweb placeholders do not collapse'
+      );
+    }
+  }
+
+  // Migration placeholder must not collapse (width="100%" + no intrinsic dims → thin strip)
+  if (/\.migration-image/.test(files.css || '') || /migration-image/.test(files.html || '')) {
+    const html = files.html || '';
+    const css = files.css || '';
+    const migImg = html.match(/<img\b[^>]*\bmigration-image\b[^>]*>/i);
+    if (migImg) {
+      const tag = migImg[0];
+      const badPct = /\bwidth\s*=\s*["']?100%["']?/i.test(tag) && !/\bheight\s*=\s*["']?\d{2,}["']?/i.test(tag);
+      const hasNumeric =
+        /\bwidth\s*=\s*["']?\d{2,}["']?/i.test(tag) && /\bheight\s*=\s*["']?\d{2,}["']?/i.test(tag);
+      if (badPct || !hasNumeric) {
+        issues.push(
+          'Migration image: use numeric width AND height (e.g. width="720" height="480") — never width="100%" alone; prezohoweb has no intrinsic size and collapses to a thin strip'
+        );
+      }
+    }
+    const hasMigMin =
+      /\.migration-image[^{]*\{[^}]{0,400}min-height\s*:\s*\d{2,}px/i.test(css) ||
+      /\.migration-image[^{]*\{[^}]{0,400}aspect-ratio\s*:/i.test(css);
+    if (/migration-image/.test(html) && !hasMigMin) {
+      issues.push(
+        'Migration image CSS: require min-height ≥360px (or aspect-ratio 3/2 + object-fit:cover) on .migration-image'
       );
     }
   }
@@ -914,7 +956,9 @@ export function checkOutputInventory(inventory, composite, files = {}, briefInve
       snippetChecks.push(/isolation:\s*isolate/i.test(css));
     }
     if (/#fef8eb/i.test(snippet)) {
-      snippetChecks.push(/#fef8eb/i.test(css) && /z-index:\s*0/i.test(css));
+      snippetChecks.push(
+        (/\#fef8eb/i.test(css) || /var\(--color-secondary\)/i.test(css)) && /z-index:\s*0/i.test(css)
+      );
     }
     if (/dashboard-image/.test(snippet) && /5px/.test(snippet)) {
       snippetChecks.push(/border:\s*5px\s+solid\s+#000/i.test(css));

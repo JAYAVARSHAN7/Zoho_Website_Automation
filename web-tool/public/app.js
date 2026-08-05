@@ -8,7 +8,7 @@ const state = {
   writerSession: null,
   loginPrompt: null,
   runs: [],
-  view: 'new', // 'new' | 'run'
+  view: 'new', // 'new' | 'run' | 'templates'
   activeRunId: null,
   run: null,
   events: [],
@@ -19,6 +19,21 @@ const state = {
   reviseScope: 'general',
   building: false,
   selectedTemplate: null,  // null = auto-detect, or a template id string
+  selectedPalette: null,   // null = reference colours, or P-01…P-10
+  pagePalettes: [],        // loaded from GET /api/palettes
+  livePreview: {           // unused — live pages load inside each card iframe
+    url: null,
+    name: null,
+    open: false
+  },
+  templateIntegration: {
+    url: '',
+    registering: false,
+    lookingUp: false,
+    lookup: null,
+    result: null,
+    error: null
+  },
   codeEditor: {
     open: false,
     runId: null,
@@ -32,271 +47,94 @@ const state = {
   }
 };
 
-// ── Template catalogue ─────────────────────────────────────────
-const TEMPLATES = [
-  {
-    id: null,
-    name: 'Auto-detect',
-    desc: 'Let the AI pick the best structure',
-    url: null,
-    isAuto: true,
-    thumb: null  // rendered as emoji
-  },
-  {
-    id: 'saas-landing',
-    name: 'SaaS Landing',
-    desc: 'Hero · Features · Pricing · CTA',
-    url: 'https://www.zoho.com/analytics/features/agentic-ai.html',
-    thumb: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <rect width="220" height="100" fill="#0f172a"/>
-      <rect x="0" y="0" width="220" height="100" fill="url(#g1)"/>
-      <defs><linearGradient id="g1" x1="0" y1="0" x2="220" y2="100" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="#0f172a"/>
-      </linearGradient></defs>
-      <rect x="30" y="18" width="100" height="9" rx="4" fill="#38bdf8" opacity=".9"/>
-      <rect x="30" y="32" width="70" height="5" rx="2" fill="#94a3b8" opacity=".6"/>
-      <rect x="30" y="42" width="50" height="5" rx="2" fill="#94a3b8" opacity=".4"/>
-      <rect x="30" y="55" width="36" height="11" rx="5" fill="#3b82f6"/>
-      <rect x="130" y="12" width="72" height="52" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-      <rect x="137" y="18" width="58" height="6" rx="2" fill="#38bdf8" opacity=".5"/>
-      <rect x="137" y="28" width="40" height="4" rx="2" fill="#64748b"/>
-      <rect x="137" y="36" width="50" height="4" rx="2" fill="#64748b" opacity=".6"/>
-      <rect x="137" y="44" width="30" height="4" rx="2" fill="#64748b" opacity=".4"/>
-      <rect x="0" y="76" width="220" height="1" fill="#1e293b"/>
-      <rect x="20" y="83" width="40" height="4" rx="2" fill="#334155"/>
-      <rect x="70" y="83" width="40" height="4" rx="2" fill="#334155"/>
-      <rect x="120" y="83" width="40" height="4" rx="2" fill="#334155"/>
-    </svg>`
-  },
-  {
-    id: 'dashboard',
-    name: 'SaaS Dashboard',
-    desc: 'Metrics · Charts · Activity feed',
-    url: 'https://www.zoho.com/analytics/dashboard/saas.html',
-    thumb: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <rect width="220" height="100" fill="#111827"/>
-      <rect x="0" y="0" width="44" height="100" fill="#1f2937"/>
-      <circle cx="22" cy="16" r="8" fill="#374151"/>
-      <rect x="8" y="30" width="28" height="5" rx="2" fill="#4b5563"/>
-      <rect x="8" y="40" width="28" height="5" rx="2" fill="#374151"/>
-      <rect x="8" y="50" width="28" height="5" rx="2" fill="#374151"/>
-      <rect x="8" y="60" width="28" height="5" rx="2" fill="#374151"/>
-      <rect x="52" y="8" width="50" height="22" rx="4" fill="#1e3a5f" stroke="#1d4ed8" stroke-width=".8"/>
-      <rect x="57" y="13" width="20" height="4" rx="2" fill="#93c5fd" opacity=".8"/>
-      <rect x="57" y="20" width="30" height="5" rx="2" fill="#3b82f6"/>
-      <rect x="108" y="8" width="50" height="22" rx="4" fill="#1a3d2e" stroke="#16a34a" stroke-width=".8"/>
-      <rect x="113" y="13" width="20" height="4" rx="2" fill="#86efac" opacity=".8"/>
-      <rect x="113" y="20" width="30" height="5" rx="2" fill="#22c55e"/>
-      <rect x="164" y="8" width="48" height="22" rx="4" fill="#3b1f0a" stroke="#d97706" stroke-width=".8"/>
-      <rect x="169" y="13" width="20" height="4" rx="2" fill="#fcd34d" opacity=".8"/>
-      <rect x="169" y="20" width="30" height="5" rx="2" fill="#f59e0b"/>
-      <rect x="52" y="36" width="105" height="40" rx="4" fill="#1f2937" stroke="#374151" stroke-width=".8"/>
-      <polyline points="60,68 75,55 90,60 105,45 120,50 135,38 145,42" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/>
-      <rect x="163" y="36" width="49" height="40" rx="4" fill="#1f2937" stroke="#374151" stroke-width=".8"/>
-      <rect x="168" y="50" width="8" height="18" rx="2" fill="#3b82f6"/>
-      <rect x="180" y="44" width="8" height="24" rx="2" fill="#22c55e"/>
-      <rect x="192" y="48" width="8" height="20" rx="2" fill="#f59e0b"/>
-      <rect x="204" y="41" width="8" height="27" rx="2" fill="#a855f7"/>
-    </svg>`
-  },
-  {
-    id: 'analytics',
-    name: 'Analytics Report',
-    desc: 'KPIs · Trends · Insights',
-    url: 'https://www.zoho.com/analytics/ecommerce-analytics.html',
-    thumb: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <rect width="220" height="100" fill="#fafafa"/>
-      <rect x="0" y="0" width="220" height="14" fill="#f1f5f9"/>
-      <rect x="8" y="4" width="50" height="6" rx="2" fill="#94a3b8"/>
-      <rect x="180" y="4" width="32" height="6" rx="2" fill="#e2e8f0"/>
-      <rect x="8" y="20" width="44" height="18" rx="4" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
-      <rect x="13" y="25" width="16" height="4" rx="1" fill="#cbd5e1"/>
-      <rect x="13" y="31" width="30" height="5" rx="1" fill="#3b82f6"/>
-      <rect x="58" y="20" width="44" height="18" rx="4" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
-      <rect x="63" y="25" width="16" height="4" rx="1" fill="#cbd5e1"/>
-      <rect x="63" y="31" width="30" height="5" rx="1" fill="#22c55e"/>
-      <rect x="108" y="20" width="44" height="18" rx="4" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
-      <rect x="113" y="25" width="16" height="4" rx="1" fill="#cbd5e1"/>
-      <rect x="113" y="31" width="30" height="5" rx="1" fill="#f59e0b"/>
-      <rect x="158" y="20" width="54" height="18" rx="4" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
-      <rect x="163" y="25" width="16" height="4" rx="1" fill="#cbd5e1"/>
-      <rect x="163" y="31" width="30" height="5" rx="1" fill="#a855f7"/>
-      <rect x="8" y="44" width="130" height="46" rx="4" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
-      <polyline points="18,82 35,68 55,72 75,58 95,63 115,50 128,55" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
-      <polyline points="18,82 35,74 55,78 75,70 95,72 115,64 128,67" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="3,2"/>
-      <rect x="144" y="44" width="68" height="46" rx="4" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
-      <rect x="150" y="50" width="8" height="32" rx="2" fill="#bfdbfe"/>
-      <rect x="162" y="56" width="8" height="26" rx="2" fill="#3b82f6"/>
-      <rect x="174" y="58" width="8" height="24" rx="2" fill="#bfdbfe"/>
-      <rect x="186" y="48" width="8" height="34" rx="2" fill="#3b82f6"/>
-      <rect x="198" y="52" width="8" height="30" rx="2" fill="#bfdbfe"/>
-    </svg>`
-  },
-  {
-    id: 'portfolio',
-    name: 'Portfolio / Agency',
-    desc: 'Hero · Work · Services · Contact',
-    url: 'https://www.zoho.com/sites/portfolio-website.html',
-    thumb: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <rect width="220" height="100" fill="#18181b"/>
-      <rect x="0" y="0" width="220" height="44" fill="url(#gp)"/>
-      <defs><linearGradient id="gp" x1="0" y1="0" x2="220" y2="44" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#2563eb"/>
-      </linearGradient></defs>
-      <rect x="24" y="10" width="80" height="9" rx="4" fill="#fff" opacity=".95"/>
-      <rect x="24" y="24" width="55" height="5" rx="2" fill="#e9d5ff" opacity=".7"/>
-      <rect x="24" y="33" width="36" height="8" rx="4" fill="#fff" opacity=".15"/>
-      <rect x="140" y="6" width="64" height="32" rx="6" fill="#312e81" stroke="#4c1d95" stroke-width="1"/>
-      <rect x="145" y="11" width="54" height="17" rx="3" fill="#1e1b4b"/>
-      <rect x="145" y="32" width="28" height="3" rx="1" fill="#a78bfa" opacity=".6"/>
-      <rect x="8" y="52" width="62" height="38" rx="4" fill="#27272a"/>
-      <rect x="14" y="57" width="50" height="24" rx="2" fill="#3f3f46"/>
-      <rect x="14" y="84" width="30" height="3" rx="1" fill="#52525b"/>
-      <rect x="78" y="52" width="62" height="38" rx="4" fill="#27272a"/>
-      <rect x="84" y="57" width="50" height="24" rx="2" fill="#a855f7" opacity=".3"/>
-      <rect x="84" y="84" width="30" height="3" rx="1" fill="#52525b"/>
-      <rect x="148" y="52" width="62" height="38" rx="4" fill="#27272a"/>
-      <rect x="154" y="57" width="50" height="24" rx="2" fill="#3b82f6" opacity=".3"/>
-      <rect x="154" y="84" width="30" height="3" rx="1" fill="#52525b"/>
-    </svg>`
-  },
-  {
-    id: 'ecommerce',
-    name: 'E-Commerce',
-    desc: 'Products · Reviews · Checkout',
-    url: 'https://www.zoho.com/commerce/',
-    thumb: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <rect width="220" height="100" fill="#fff"/>
-      <rect x="0" y="0" width="220" height="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width=".5"/>
-      <rect x="8" y="5" width="30" height="6" rx="2" fill="#1e293b"/>
-      <rect x="160" y="4" width="20" height="8" rx="2" fill="#f1f5f9"/>
-      <rect x="186" y="4" width="26" height="8" rx="4" fill="#e11d48"/>
-      <rect x="0" y="16" width="220" height="28" fill="url(#ge)"/>
-      <defs><linearGradient id="ge" x1="0" y1="0" x2="220" y2="28" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#fdf2f8"/><stop offset="100%" stop-color="#fce7f3"/>
-      </linearGradient></defs>
-      <rect x="16" y="22" width="70" height="7" rx="3" fill="#be185d"/>
-      <rect x="16" y="33" width="46" height="5" rx="2" fill="#9d174d" opacity=".5"/>
-      <rect x="130" y="18" width="74" height="20" rx="3" fill="#fda4af" opacity=".4"/>
-      <rect x="8" y="50" width="46" height="42" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-      <rect x="12" y="54" width="38" height="22" rx="2" fill="#ffe4e6"/>
-      <rect x="12" y="79" width="24" height="4" rx="1" fill="#94a3b8"/>
-      <rect x="12" y="86" width="18" height="4" rx="1" fill="#e11d48"/>
-      <rect x="60" y="50" width="46" height="42" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-      <rect x="64" y="54" width="38" height="22" rx="2" fill="#dbeafe"/>
-      <rect x="64" y="79" width="24" height="4" rx="1" fill="#94a3b8"/>
-      <rect x="64" y="86" width="18" height="4" rx="1" fill="#e11d48"/>
-      <rect x="112" y="50" width="46" height="42" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-      <rect x="116" y="54" width="38" height="22" rx="2" fill="#d1fae5"/>
-      <rect x="116" y="79" width="24" height="4" rx="1" fill="#94a3b8"/>
-      <rect x="116" y="86" width="18" height="4" rx="1" fill="#e11d48"/>
-      <rect x="164" y="50" width="48" height="42" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/>
-      <rect x="168" y="54" width="40" height="8" rx="2" fill="#c2410c" opacity=".1"/>
-      <rect x="168" y="65" width="32" height="4" rx="1" fill="#94a3b8"/>
-      <rect x="168" y="72" width="24" height="4" rx="1" fill="#94a3b8" opacity=".6"/>
-      <rect x="168" y="80" width="40" height="10" rx="4" fill="#e11d48"/>
-    </svg>`
-  },
-  {
-    id: 'docs',
-    name: 'Documentation Hub',
-    desc: 'Nav · Sidebar · Code examples',
-    url: 'https://www.zoho.com/learn/documentation-hub.html',
-    thumb: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <rect width="220" height="100" fill="#fff"/>
-      <rect x="0" y="0" width="220" height="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width=".5"/>
-      <rect x="8" y="4" width="30" height="6" rx="2" fill="#1e293b"/>
-      <rect x="56" y="4" width="22" height="6" rx="2" fill="#94a3b8"/>
-      <rect x="84" y="4" width="22" height="6" rx="2" fill="#94a3b8"/>
-      <rect x="112" y="4" width="22" height="6" rx="2" fill="#94a3b8"/>
-      <rect x="0" y="14" width="56" height="86" fill="#f8fafc" stroke="#e2e8f0" stroke-width=".5"/>
-      <rect x="6" y="20" width="44" height="5" rx="2" fill="#cbd5e1"/>
-      <rect x="6" y="30" width="36" height="4" rx="2" fill="#3b82f6"/>
-      <rect x="6" y="38" width="40" height="4" rx="2" fill="#94a3b8"/>
-      <rect x="6" y="46" width="32" height="4" rx="2" fill="#94a3b8"/>
-      <rect x="6" y="54" width="38" height="4" rx="2" fill="#94a3b8"/>
-      <rect x="6" y="62" width="30" height="4" rx="2" fill="#94a3b8"/>
-      <rect x="6" y="70" width="42" height="4" rx="2" fill="#94a3b8"/>
-      <rect x="62" y="18" width="80" height="7" rx="3" fill="#1e293b"/>
-      <rect x="62" y="30" width="150" height="4" rx="2" fill="#64748b" opacity=".5"/>
-      <rect x="62" y="38" width="130" height="4" rx="2" fill="#64748b" opacity=".4"/>
-      <rect x="62" y="50" width="60" height="5" rx="2" fill="#1e293b" opacity=".7"/>
-      <rect x="62" y="60" width="150" height="24" rx="4" fill="#0f172a"/>
-      <rect x="68" y="65" width="60" height="4" rx="2" fill="#22d3ee" opacity=".7"/>
-      <rect x="68" y="73" width="40" height="4" rx="2" fill="#a78bfa" opacity=".7"/>
-      <rect x="68" y="81" width="80" height="4" rx="2" fill="#94a3b8" opacity=".5"/>
-    </svg>`
-  },
-  {
-    id: 'event',
-    name: 'Event / Conference',
-    desc: 'Countdown · Speakers · Schedule',
-    url: 'https://www.zoho.com/backstage/',
-    thumb: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <rect width="220" height="100" fill="url(#gev)"/>
-      <defs><linearGradient id="gev" x1="0" y1="0" x2="220" y2="100" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#1a0533"/><stop offset="100%" stop-color="#0c1445"/>
-      </linearGradient></defs>
-      <circle cx="60" cy="10" r="30" fill="#a855f7" opacity=".07"/>
-      <circle cx="180" cy="80" r="40" fill="#3b82f6" opacity=".07"/>
-      <rect x="60" y="6" width="100" height="8" rx="4" fill="#e9d5ff" opacity=".9"/>
-      <rect x="80" y="18" width="60" height="5" rx="2" fill="#c4b5fd" opacity=".6"/>
-      <rect x="42" y="30" width="32" height="22" rx="4" fill="#4c1d95" stroke="#7c3aed" stroke-width=".8"/>
-      <rect x="47" y="35" width="10" height="5" rx="2" fill="#a78bfa"/>
-      <rect x="47" y="43" width="20" height="6" rx="2" fill="#c4b5fd"/>
-      <rect x="82" y="30" width="32" height="22" rx="4" fill="#1e3a5f" stroke="#3b82f6" stroke-width=".8"/>
-      <rect x="87" y="35" width="10" height="5" rx="2" fill="#93c5fd"/>
-      <rect x="87" y="43" width="20" height="6" rx="2" fill="#bfdbfe"/>
-      <rect x="122" y="30" width="32" height="22" rx="4" fill="#3b1f0a" stroke="#d97706" stroke-width=".8"/>
-      <rect x="127" y="35" width="10" height="5" rx="2" fill="#fcd34d"/>
-      <rect x="127" y="43" width="20" height="6" rx="2" fill="#fde68a"/>
-      <rect x="162" y="30" width="32" height="22" rx="4" fill="#1a3d2e" stroke="#16a34a" stroke-width=".8"/>
-      <rect x="167" y="35" width="10" height="5" rx="2" fill="#86efac"/>
-      <rect x="167" y="43" width="20" height="6" rx="2" fill="#bbf7d0"/>
-      <rect x="20" y="60" width="180" height="30" rx="4" fill="#ffffff" opacity=".05" stroke="#ffffff" stroke-width=".5" stroke-opacity=".15"/>
-      <rect x="26" y="66" width="40" height="4" rx="2" fill="#a78bfa" opacity=".8"/>
-      <rect x="26" y="74" width="60" height="3" rx="1" fill="#6d28d9" opacity=".4"/>
-      <rect x="100" y="66" width="40" height="4" rx="2" fill="#60a5fa" opacity=".8"/>
-      <rect x="100" y="74" width="60" height="3" rx="1" fill="#1d4ed8" opacity=".4"/>
-      <rect x="76" y="82" width="68" height="10" rx="5" fill="#7c3aed"/>
-      <rect x="88" y="85" width="44" height="4" rx="2" fill="#fff" opacity=".9"/>
-    </svg>`
-  },
-  {
-    id: 'nonprofit',
-    name: 'Nonprofit / NGO',
-    desc: 'Mission · Impact · Donate',
-    url: 'https://www.zoho.com/creator/nonprofit.html',
-    thumb: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <rect width="220" height="100" fill="#f0fdf4"/>
-      <rect x="0" y="0" width="220" height="38" fill="url(#gnp)"/>
-      <defs><linearGradient id="gnp" x1="0" y1="0" x2="220" y2="38" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#14532d"/><stop offset="100%" stop-color="#166534"/>
-      </linearGradient></defs>
-      <rect x="24" y="8" width="80" height="8" rx="4" fill="#fff" opacity=".9"/>
-      <rect x="24" y="20" width="55" height="4" rx="2" fill="#bbf7d0" opacity=".7"/>
-      <rect x="24" y="28" width="40" height="8" rx="4" fill="#22c55e"/>
-      <rect x="130" y="8" width="72" height="26" rx="6" fill="#ffffff" opacity=".08" stroke="#fff" stroke-width=".5" stroke-opacity=".2"/>
-      <rect x="136" y="13" width="32" height="4" rx="2" fill="#fff" opacity=".5"/>
-      <rect x="136" y="21" width="54" height="9" rx="3" fill="#16a34a"/>
-      <rect x="8" y="44" width="38" height="24" rx="4" fill="#fff" stroke="#d1fae5" stroke-width="1"/>
-      <rect x="13" y="49" width="16" height="4" rx="2" fill="#16a34a" opacity=".6"/>
-      <rect x="13" y="56" width="26" height="7" rx="2" fill="#22c55e"/>
-      <rect x="52" y="44" width="38" height="24" rx="4" fill="#fff" stroke="#d1fae5" stroke-width="1"/>
-      <rect x="57" y="49" width="16" height="4" rx="2" fill="#16a34a" opacity=".6"/>
-      <rect x="57" y="56" width="26" height="7" rx="2" fill="#16a34a"/>
-      <rect x="96" y="44" width="38" height="24" rx="4" fill="#fff" stroke="#d1fae5" stroke-width="1"/>
-      <rect x="101" y="49" width="16" height="4" rx="2" fill="#16a34a" opacity=".6"/>
-      <rect x="101" y="56" width="26" height="7" rx="2" fill="#4ade80"/>
-      <rect x="8" y="74" width="126" height="18" rx="4" fill="#fff" stroke="#d1fae5" stroke-width="1"/>
-      <rect x="13" y="79" width="50" height="4" rx="2" fill="#94a3b8"/>
-      <rect x="13" y="86" width="36" height="3" rx="1" fill="#cbd5e1"/>
-      <rect x="140" y="74" width="72" height="18" rx="4" fill="#16a34a"/>
-      <rect x="150" y="79" width="52" height="4" rx="2" fill="#fff" opacity=".9"/>
-      <rect x="155" y="86" width="42" height="3" rx="1" fill="#bbf7d0" opacity=".7"/>
-    </svg>`
-  }
+// ── Template catalogue (webtemplate archetypes from GET /api/templates) ─
+let TEMPLATES = [
+  { id: null, name: 'Auto-detect', desc: 'Match Writer brief → best architecture', url: null, isAuto: true, thumb: null }
 ];
+
+const THUMB_SVGS = {
+  spreadsheet: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="100" fill="#fff8f0"/>
+    <rect x="0" y="0" width="220" height="34" fill="#1e3a5f"/>
+    <rect x="16" y="10" width="90" height="7" rx="3" fill="#93c5fd"/>
+    <rect x="16" y="21" width="36" height="8" rx="4" fill="#e42527"/>
+    <rect x="140" y="6" width="64" height="22" rx="4" fill="#334155"/>
+    <rect x="12" y="42" width="60" height="20" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width=".8"/>
+    <rect x="80" y="42" width="60" height="20" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width=".8"/>
+    <rect x="148" y="42" width="60" height="20" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width=".8"/>
+    <rect x="12" y="70" width="196" height="22" rx="4" fill="#fff" stroke="#e2e8f0"/>
+    <rect x="20" y="78" width="80" height="5" rx="2" fill="#94a3b8"/>
+  </svg>`,
+  'db-connector': `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="100" fill="#f8fafc"/>
+    <rect x="0" y="0" width="220" height="28" fill="#0f172a"/>
+    <rect x="16" y="8" width="100" height="6" rx="2" fill="#38bdf8"/>
+    <rect x="16" y="17" width="40" height="7" rx="3" fill="#e42527"/>
+    <rect x="12" y="36" width="196" height="10" rx="2" fill="#e2e8f0"/>
+    <rect x="12" y="52" width="90" height="18" rx="3" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="118" y="52" width="90" height="18" rx="3" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="12" y="76" width="90" height="18" rx="3" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="118" y="76" width="90" height="18" rx="3" fill="#fff" stroke="#cbd5e1"/>
+  </svg>`,
+  'app-connector': `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="100" fill="#faf5ff"/>
+    <rect x="0" y="0" width="220" height="30" fill="#4c1d95"/>
+    <rect x="16" y="8" width="110" height="6" rx="2" fill="#e9d5ff"/>
+    <rect x="16" y="18" width="44" height="7" rx="3" fill="#e42527"/>
+    <rect x="12" y="40" width="50" height="48" rx="4" fill="#fff" stroke="#ddd6fe"/>
+    <rect x="18" y="48" width="38" height="4" rx="1" fill="#a78bfa"/>
+    <rect x="18" y="56" width="38" height="4" rx="1" fill="#c4b5fd"/>
+    <rect x="18" y="64" width="38" height="4" rx="1" fill="#c4b5fd"/>
+    <rect x="70" y="40" width="138" height="48" rx="4" fill="#1e1b4b"/>
+    <rect x="80" y="50" width="50" height="4" rx="1" fill="#c4b5fd" opacity=".7"/>
+    <rect x="80" y="60" width="70" height="4" rx="1" fill="#a78bfa" opacity=".5"/>
+  </svg>`,
+  'white-label': `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="100" fill="#fff"/>
+    <rect x="0" y="0" width="220" height="26" fill="#0c4a6e"/>
+    <rect x="16" y="7" width="100" height="6" rx="2" fill="#7dd3fc"/>
+    <rect x="16" y="16" width="48" height="6" rx="3" fill="#e42527"/>
+    <rect x="12" y="34" width="70" height="56" rx="4" fill="#f0f9ff" stroke="#bae6fd"/>
+    <rect x="90" y="34" width="118" height="16" rx="3" fill="#e0f2fe"/>
+    <rect x="90" y="54" width="118" height="16" rx="3" fill="#e0f2fe"/>
+    <rect x="90" y="74" width="118" height="16" rx="3" fill="#e0f2fe"/>
+  </svg>`,
+  'mobile-apps': `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="100" fill="#fff7ed"/>
+    <rect x="0" y="0" width="220" height="32" fill="#9a3412"/>
+    <rect x="16" y="8" width="120" height="7" rx="2" fill="#fed7aa"/>
+    <rect x="16" y="19" width="40" height="7" rx="3" fill="#e42527"/>
+    <rect x="40" y="42" width="40" height="50" rx="6" fill="#1e293b" stroke="#64748b"/>
+    <rect x="46" y="48" width="28" height="30" rx="2" fill="#38bdf8" opacity=".5"/>
+    <rect x="140" y="42" width="40" height="50" rx="6" fill="#1e293b" stroke="#64748b"/>
+    <rect x="146" y="48" width="28" height="30" rx="2" fill="#22c55e" opacity=".5"/>
+  </svg>`,
+  dashboard: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="100" fill="#eff6ff"/>
+    <rect x="0" y="0" width="220" height="30" fill="#1e3a5f"/>
+    <rect x="16" y="8" width="110" height="6" rx="2" fill="#93c5fd"/>
+    <rect x="16" y="18" width="44" height="7" rx="3" fill="#e42527"/>
+    <rect x="12" y="40" width="92" height="50" rx="4" fill="#fff" stroke="#bfdbfe"/>
+    <rect x="20" y="48" width="40" height="5" rx="1" fill="#3b82f6" opacity=".7"/>
+    <rect x="20" y="58" width="76" height="24" rx="2" fill="#dbeafe"/>
+    <rect x="116" y="40" width="92" height="22" rx="3" fill="#fff" stroke="#bfdbfe"/>
+    <rect x="116" y="68" width="92" height="22" rx="3" fill="#fff" stroke="#bfdbfe"/>
+  </svg>`,
+  generic: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="100" fill="#f1f5f9"/>
+    <rect x="0" y="0" width="220" height="28" fill="#334155"/>
+    <rect x="16" y="8" width="88" height="6" rx="2" fill="#94a3b8"/>
+    <rect x="16" y="17" width="36" height="6" rx="3" fill="#e42527"/>
+    <rect x="12" y="40" width="196" height="14" rx="3" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="12" y="60" width="92" height="28" rx="3" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="116" y="60" width="92" height="28" rx="3" fill="#fff" stroke="#cbd5e1"/>
+  </svg>`
+};
+
+function thumbFor(t) {
+  if (t.isAuto) return null;
+  return THUMB_SVGS[t.thumb_key] || THUMB_SVGS.generic || THUMB_SVGS.spreadsheet;
+}
 
 // ── API helpers ────────────────────────────────
 async function api(pathname, opts = {}) {
@@ -305,10 +143,39 @@ async function api(pathname, opts = {}) {
     ...opts,
     body: opts.body ? JSON.stringify(opts.body) : undefined
   });
-  if (res.status === 401) { state.auth = { authenticated: false }; renderLogin(); throw new Error('auth'); }
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(data.error || 'error'), { data });
+  const text = await res.text();
+  let data = {};
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    data = { raw: String(text || '').replace(/\s+/g, ' ').slice(0, 280) };
+  }
+  if (res.status === 401) {
+    // Session expired / not signed in — only force login for auth gate, not register messages
+    if (data.error === 'auth_required' && !data.message) {
+      state.auth = { authenticated: false };
+      renderLogin();
+      throw Object.assign(new Error('auth'), { data, status: 401 });
+    }
+  }
+  if (!res.ok) {
+    const msg =
+      data.message ||
+      (data.error && data.error !== 'error' ? String(data.error) : null) ||
+      (data.raw ? `HTTP ${res.status}: ${data.raw}` : null) ||
+      `HTTP ${res.status}`;
+    throw Object.assign(new Error(msg), { data, status: res.status });
+  }
   return data;
+}
+
+function formatApiError(err, fallback = 'Something went wrong') {
+  const msg = err?.data?.message || err?.message || '';
+  if (msg && msg !== 'error' && msg !== 'auth') return msg;
+  if (err?.data?.error && err.data.error !== 'error') return String(err.data.error);
+  if (err?.data?.raw) return `Server error: ${err.data.raw}`;
+  if (err?.status) return `${fallback} (HTTP ${err.status})`;
+  return fallback;
 }
 
 function esc(s) { return String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -343,8 +210,34 @@ async function boot() {
   if (!state.auth.authenticated) return renderLogin();
   await refreshWriterSession();
   await loadRuns();
+  await loadPalettes();
+  await loadTemplates();
   renderShell();
   document.addEventListener('writer-session-ready', () => refreshWriterSessionBanner());
+}
+
+async function loadPalettes() {
+  try {
+    const data = await api('/api/palettes');
+    state.pagePalettes = data.palettes || [];
+  } catch {
+    state.pagePalettes = [];
+  }
+}
+
+async function loadTemplates() {
+  try {
+    const data = await api('/api/templates');
+    const list = data.templates || [];
+    TEMPLATES = list
+      .filter((t) => t.isAuto || t.id !== 'firebird-landing')
+      .map((t) => ({
+      ...t,
+      thumb: thumbFor(t)
+    }));
+  } catch {
+    // Keep Auto-detect fallback already in TEMPLATES
+  }
 }
 
 async function refreshWriterSession() {
@@ -467,6 +360,7 @@ function renderShell() {
           <div class="logo">Build history</div>
         </div>
         <button class="new-btn" id="new-build">+ New build</button>
+        <button class="tpl-int-btn${state.view === 'templates' ? ' active' : ''}" id="tpl-integration">⧉ Template integration</button>
         <div class="thread-list" id="thread-list"></div>
       </aside>
       <main class="main"><div class="main-inner" id="main-inner"></div></main>
@@ -477,6 +371,15 @@ function renderShell() {
     closeStream();
     state.view = 'new';
     state.activeRunId = null;
+    renderMain();
+    renderThreads();
+  };
+  document.getElementById('tpl-integration').onclick = () => {
+    closeCodeEditor();
+    closeStream();
+    state.view = 'templates';
+    state.activeRunId = null;
+    state.templateIntegration.error = null;
     renderMain();
     renderThreads();
   };
@@ -501,33 +404,289 @@ function renderThreads() {
 function renderMain() {
   const el = document.getElementById('main-inner');
   if (state.view === 'new') return renderNewBuild(el);
+  if (state.view === 'templates') return renderTemplateIntegration(el);
   return renderRun(el);
 }
 
+// ── Template integration (live URL or Writer → clone catalogue) ─
+function renderTemplateIntegration(el) {
+  const ti = state.templateIntegration;
+  const catalogue = TEMPLATES.filter((t) => !t.isAuto && t.id !== 'firebird-landing');
+  const stepRows = (ti.result?.steps || []).map((s) => `
+    <li class="ti-step ti-step-${esc(s.status)}">
+      <span class="ti-step-id">${esc(s.id)}</span>
+      <span class="ti-step-status">${esc(s.status)}</span>
+      <span class="ti-step-detail">${esc(s.detail || '')}</span>
+    </li>`).join('');
+
+  const resultBox = ti.result && ti.result.source !== 'error' ? `
+    <div class="ti-result ${ti.result.created ? 'created' : 'existing'}">
+      <h3>${ti.result.created ? 'Template registered' : 'Already registered'}</h3>
+      <p><strong>${esc(ti.result.template?.name || '')}</strong>
+        <code>${esc(ti.result.template?.id || '')}</code></p>
+      <p class="ti-muted">
+        ${ti.result.input_kind === 'writer' ? 'From Writer Auto-detect · ' : ''}
+        Source: ${esc(ti.result.source || '')}
+        ${ti.result.composite_summary?.section_count != null
+          ? ` · ${ti.result.composite_summary.section_count} sections`
+          : ''}
+        ${ti.result.writer_match?.id
+          ? ` · archetype “${esc(ti.result.writer_match.id)}”`
+          : ti.result.writer_match?.name
+            ? ` · matched “${esc(ti.result.writer_match.name)}”`
+            : ''}
+        ${ti.result.writer_match?.kind === 'auto_detect_family'
+          ? ` · family clone “${esc(ti.result.writer_match.name || '')}”`
+          : ''}
+      </p>
+      ${ti.result.template?.webtemplate?.url
+        ? `<p><a href="${esc(ti.result.template.webtemplate.url)}" target="_blank" rel="noopener">${esc(ti.result.template.webtemplate.url)}</a></p>`
+        : ''}
+      ${ti.result.clone_probe?.output_path
+        ? `<p class="ti-probe">End-to-end clone probe:
+            <code>${esc(ti.result.clone_probe.output_path)}</code>
+            ${ti.result.clone_probe.ok ? ' · OK' : ''}</p>`
+        : ''}
+      ${stepRows ? `<ul class="ti-steps">${stepRows}</ul>` : ''}
+      <div class="ti-result-actions">
+        <button type="button" class="build-btn" id="ti-use-in-build">Use in New build</button>
+      </div>
+    </div>` : (ti.result?.source === 'error' && stepRows
+    ? `<ul class="ti-steps ti-steps-error">${stepRows}</ul>`
+    : '');
+
+  el.innerHTML = `
+    <div class="ti-page">
+      <div class="page-head">
+        <h1>Template integration</h1>
+        <p class="page-sub">One click registers a clone architecture for New build.
+          Paste a <strong>live</strong> Zoho Analytics page URL, or a <strong>Writer</strong> doc URL —
+          Writer matching uses the same <strong>Auto-detect</strong> as New build.
+          If Auto-detect picks a compose-only archetype (e.g. finance dashboard examples), Template Integration
+          maps it to the <strong>family live clone card</strong> (Dashboard Examples → sales.html).
+          Registration then runs an <strong>end-to-end live clone probe</strong> and only saves when it succeeds.</p>
+      </div>
+
+      <div class="step-section ti-form-section">
+        <h3 class="step-title">Template link</h3>
+        <p class="ti-hint">Live example: <code>https://www.zoho.com/analytics/what-is-business-intelligence.html</code>
+          · or paste a Writer document URL (same Auto-detect → live gold → end-to-end clone → register).</p>
+        <div class="ti-url-row">
+          <input type="url" id="ti-live-url" class="ti-url-input"
+            placeholder="Live .html URL or Writer document URL"
+            value="${esc(ti.url)}" ${ti.registering ? 'disabled' : ''} autocomplete="off" />
+          <button type="button" class="build-btn" id="ti-register" ${ti.registering ? 'disabled' : ''}>
+            ${ti.registering ? 'Cloning &amp; registering…' : 'Register as clone template'}
+          </button>
+        </div>
+        ${ti.error ? `<div class="ti-error" role="alert">${esc(ti.error)}</div>` : ''}
+        ${resultBox}
+      </div>
+
+      <div class="step-section">
+        <h3 class="step-title">Clone catalogue (${catalogue.length})</h3>
+        <p class="ti-hint">These cards appear under Select architecture on New build. Picking one runs a full end-to-end live clone (HTML · CSS · JS · images), then fills Writer copy.</p>
+        <div class="ti-catalogue-list">
+          ${catalogue.map((t) => `
+            <div class="ti-cat-row${t.auto_registered || t.thumb_key === 'generic' ? ' ti-cat-new' : ''}">
+              <div class="ti-cat-thumb">${t.thumb || thumbFor(t) || ''}</div>
+              <div class="ti-cat-body">
+                <div class="ti-cat-name">${esc(t.name)}
+                  ${t.auto_registered ? '<span class="chip">user-added</span>' : ''}
+                </div>
+                <div class="ti-cat-meta"><code>${esc(t.id || t.archetype || '')}</code>
+                  · ${esc(String(t.section_count || 0))} sections</div>
+                ${t.url ? `<a class="ti-cat-url" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.url)}</a>` : ''}
+              </div>
+            </div>`).join('') || '<p class="ti-muted">No clone templates yet.</p>'}
+        </div>
+      </div>
+    </div>`;
+
+  const urlInput = document.getElementById('ti-live-url');
+  urlInput?.addEventListener('input', () => {
+    state.templateIntegration.url = urlInput.value;
+    state.templateIntegration.error = null;
+  });
+  urlInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      runTemplateRegister();
+    }
+  });
+
+  document.getElementById('ti-register')?.addEventListener('click', () => runTemplateRegister());
+  document.getElementById('ti-use-in-build')?.addEventListener('click', () => {
+    const id = ti.result?.template?.id || ti.result?.card?.id;
+    if (id) state.selectedTemplate = id;
+    state.view = 'new';
+    renderMain();
+  });
+}
+
+async function runTemplateRegister() {
+  const url = String(state.templateIntegration.url || document.getElementById('ti-live-url')?.value || '').trim();
+  state.templateIntegration.url = url;
+  state.templateIntegration.error = null;
+  state.templateIntegration.result = null;
+  state.templateIntegration.lookup = null;
+  if (!url) {
+    state.templateIntegration.error = 'Paste a live page URL or a Writer document URL.';
+    return renderMain();
+  }
+  state.templateIntegration.registering = true;
+  renderMain();
+  try {
+    const data = await api('/api/templates/register', { method: 'POST', body: { url } });
+    state.templateIntegration.result = data;
+    if (data.template?.webtemplate?.url) state.templateIntegration.url = data.template.webtemplate.url;
+    await loadTemplates();
+  } catch (err) {
+    state.templateIntegration.result = err.data?.steps
+      ? { created: false, steps: err.data.steps, template: null, source: 'error' }
+      : null;
+    state.templateIntegration.error = formatApiError(err, 'Registration failed');
+  } finally {
+    state.templateIntegration.registering = false;
+    renderMain();
+  }
+}
+
 // ── New build ──────────────────────────────────
+function wireCatalogueLiveFrames(root) {
+  const frames = root?.querySelectorAll?.('.tpl-live-iframe[data-src]') || [];
+  if (!frames.length) return;
+
+  const loadFrame = (iframe) => {
+    if (!iframe || iframe.dataset.loaded === '1') return;
+    const src = iframe.dataset.src;
+    if (!src) return;
+    iframe.src = src;
+    iframe.dataset.loaded = '1';
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    frames.forEach(loadFrame);
+    return;
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      loadFrame(entry.target);
+      io.unobserve(entry.target);
+    });
+  }, { root: root.querySelector('#catalogue-grid') || null, rootMargin: '120px 0px', threshold: 0.05 });
+
+  frames.forEach((iframe) => io.observe(iframe));
+}
+
 function renderCatalogue() {
+  const auto = TEMPLATES.find((t) => t.isAuto) || TEMPLATES[0];
+  const clones = TEMPLATES.filter((t) => !t.isAuto && t.id !== 'firebird-landing');
+
   return `
-    <div class="catalogue-section">
-      <div class="catalogue-grid" id="catalogue-grid">
-        ${TEMPLATES.map((t) => `
-          <div class="tpl-card${t.isAuto ? ' auto-card' : ''}${state.selectedTemplate === t.id ? ' selected' : ''}" data-tpl-id="${t.id ?? '__auto__'}" role="button" tabindex="0" aria-pressed="${state.selectedTemplate === t.id ? 'true' : 'false'}">
+    <section class="architecture-section" aria-labelledby="architecture-heading">
+      <div class="architecture-header">
+        <div>
+          <h3 class="step-title" id="architecture-heading">2. Select architecture</h3>
+          <p class="architecture-sub">Live Zoho pages load inside each card — scroll the site in the box. Click <strong>Use this</strong> to lock the architecture.</p>
+        </div>
+        <div id="tpl-badge-container">
+          <div id="tpl-badge-url"></div>
+          <div id="tpl-badge-docx"></div>
+        </div>
+      </div>
+
+      <div class="architecture-body">
+        <div class="catalogue-pane">
+          ${auto ? `
+          <div class="tpl-card auto-card${state.selectedTemplate === null ? ' selected' : ''}" data-tpl-id="__auto__" role="button" tabindex="0" aria-pressed="${state.selectedTemplate === null ? 'true' : 'false'}">
             <div class="tpl-check" aria-hidden="true">
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                 <path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            ${t.isAuto
-              ? `<div class="tpl-thumb-auto">✨</div>`
-              : `<div class="tpl-thumb">${t.thumb}</div>`
-            }
+            <div class="tpl-thumb-auto">✨</div>
             <div class="tpl-info">
               <div class="tpl-name-row">
-                <div class="tpl-name">${esc(t.name)}</div>
-                ${t.url ? `<a href="${t.url}" target="_blank" class="tpl-preview-link" title="Preview Reference Site" aria-label="Preview Template"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>` : ''}
+                <div class="tpl-name">${esc(auto.name)}</div>
               </div>
-              <div class="tpl-desc">${esc(t.desc)}</div>
+              <div class="tpl-desc">${esc(auto.desc)}</div>
             </div>
-          </div>`).join('')}
+          </div>` : ''}
+
+          <div class="catalogue-scroll" id="catalogue-grid" role="listbox" aria-label="Clone architectures">
+            <div class="catalogue-grid">
+              ${clones.map((t) => `
+                <article class="tpl-card tpl-card-live${state.selectedTemplate === t.id ? ' selected' : ''}" data-tpl-id="${esc(t.id)}" role="option" aria-selected="${state.selectedTemplate === t.id ? 'true' : 'false'}">
+                  <div class="tpl-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="tpl-live-box">
+                    ${t.url
+                      ? `<iframe class="tpl-live-iframe" title="Live ${esc(t.name)}" data-src="${esc(t.url)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+                         <div class="tpl-live-loading" aria-hidden="true">Loading live page…</div>`
+                      : `<div class="tpl-thumb">${t.thumb || thumbFor(t) || ''}</div>`}
+                  </div>
+                  <div class="tpl-info">
+                    <div class="tpl-name-row">
+                      <div class="tpl-name">${esc(t.name)}</div>
+                      ${t.webtemplate_label ? `<span class="tpl-wt-label">${esc(t.webtemplate_label)}</span>` : ''}
+                    </div>
+                    <div class="tpl-desc">${esc(t.desc)}</div>
+                    <button type="button" class="tpl-use-btn" data-tpl-select="${esc(t.id)}">
+                      ${state.selectedTemplate === t.id ? 'Selected' : 'Use this'}
+                    </button>
+                  </div>
+                </article>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+}
+
+function renderPalettePicker() {
+  const palettes = state.pagePalettes || [];
+  const cards = [
+    {
+      id: null,
+      label: 'Reference colours',
+      desc: 'Keep colours from the matched section',
+      scheme: null,
+      swatches: ['#c8cfe0', '#e8ecf4', '#9aa3b5']
+    },
+    ...palettes.map((p) => ({
+      id: p.id,
+      label: p.label,
+      desc: `${p.scheme || 'theme'} · ${p.primary} · ${p.secondary} · ${p.tertiary}`,
+      scheme: p.scheme || null,
+      swatches: [p.primary, p.secondary, p.tertiary]
+    }))
+  ];
+
+  return `
+    <div class="palette-picker" role="group" aria-label="Page colour palette">
+      <div class="palette-picker-head">
+        <strong>Colour palette</strong>
+        <small>29 options from <a href="https://ixdf.org/literature/topics/color-theory" target="_blank" rel="noopener">IxDF color theory</a> — primary for headings, secondary for backgrounds. New builds only.</small>
+      </div>
+      <div class="palette-grid" id="palette-grid">
+        ${cards.map((c) => `
+          <button type="button"
+            class="palette-card${state.selectedPalette === c.id ? ' selected' : ''}${c.id === null ? ' palette-auto' : ''}"
+            data-palette-id="${c.id ?? '__auto__'}"
+            aria-pressed="${state.selectedPalette === c.id ? 'true' : 'false'}"
+            title="${esc(c.desc)}">
+            <div class="palette-swatches" aria-hidden="true">
+              ${c.swatches.map((hex) => `<span class="palette-swatch" style="background:${esc(hex)}"></span>`).join('')}
+            </div>
+            <span class="palette-name">${esc(c.label)}</span>
+            ${c.id ? `<span class="palette-id">${esc(c.id)}${c.scheme ? ` · ${esc(c.scheme)}` : ''}</span>` : ''}
+          </button>`).join('')}
       </div>
     </div>`;
 }
@@ -580,36 +739,39 @@ function renderNewBuild(el) {
           <div class="field-err" id="docx-err"></div>
         </div>
       </div>
+    </div>
 
-      <!-- Step 2: Template Selection -->
-      <div class="step-section catalogue-step">
-        <div class="step-header-row">
-          <h3 class="step-title">2. Select a template</h3>
-          <div id="tpl-badge-container">
-            <div id="tpl-badge-url"></div>
-            <div id="tpl-badge-docx"></div>
-          </div>
-        </div>
-        ${renderCatalogue()}
-      </div>
+    ${renderCatalogue()}
 
+    <div class="build-hero build-hero-actions">
       <!-- Step 3: Build Actions -->
-      <div class="step-section build-step">
+      <div class="step-section build-step" style="margin-top:0">
         <h3 class="step-title">3. Build your page</h3>
 
-        <div class="build-options" role="group" aria-label="Optional inject blocks">
+        ${state.selectedTemplate
+          ? `<div class="clone-palette-note" role="status">
+              <strong>Clone architecture</strong>
+              <small>Full live webtemplate clone · live colours, brands &amp; report slider kept · palette / injects disabled</small>
+            </div>`
+          : renderPalettePicker()}
+
+        <div class="build-options${state.selectedTemplate ? ' build-options-clone-locked' : ''}" id="build-options" role="group" aria-label="Optional inject blocks" ${state.selectedTemplate ? 'aria-disabled="true"' : ''}>
           <label class="build-option" title="Inject Trusted Brands after hero — variant follows architecture (marquee vs branding-section)">
-            <input type="checkbox" id="opt-trusted-brands" />
+            <input type="checkbox" id="opt-trusted-brands" ${state.selectedTemplate ? 'disabled' : ''} />
             <span class="build-option-text">
               <strong>★ Trusted Brands</strong>
-              <small id="tb-variant-hint">Variant from architecture: <em>marquee</em> (BI default) or <em>branding-section</em> (Mobile Apps / Shopify — counter LEFT + logo grid)</small>
+              <small id="tb-variant-hint">${state.selectedTemplate
+                ? 'Off for clone — live brand band / counts stay on the page'
+                : 'Variant from architecture: <em>marquee</em> (BI default) or <em>branding-section</em> (Mobile Apps / Shopify — counter LEFT + logo grid)'}</small>
             </span>
           </label>
           <label class="build-option" title="Inject empty analysts quotes + ratings shell before closing CTA">
-            <input type="checkbox" id="opt-report-slider" />
+            <input type="checkbox" id="opt-report-slider" ${state.selectedTemplate ? 'disabled' : ''} />
             <span class="build-option-text">
               <strong>★ Report Slider</strong>
-              <small>Black/white placeholder shell before Ready to build… banner</small>
+              <small>${state.selectedTemplate
+                ? 'Off for clone — live .report-slider / ratings hydrate from cloned JS'
+                : 'Black/white placeholder shell before Ready to build… banner'}</small>
             </span>
           </label>
         </div>
@@ -639,34 +801,140 @@ function renderNewBuild(el) {
   function updateTemplateBadges() {
     const tpl = TEMPLATES.find((t) => t.id === state.selectedTemplate);
     const badgeHtml = tpl && !tpl.isAuto
-      ? `<div class="tpl-active-badge">🎨 ${esc(tpl.name)} template selected <button id="clear-tpl" aria-label="Clear template">✕</button></div>`
+      ? `<div class="tpl-active-badge">📐 ${esc(tpl.name)} clone architecture locked <button id="clear-tpl" aria-label="Clear template">✕</button></div>`
       : '';
     const badgeUrl  = document.getElementById('tpl-badge-url');
     const badgeDocx = document.getElementById('tpl-badge-docx');
     if (badgeUrl)  badgeUrl.innerHTML  = badgeHtml;
     if (badgeDocx) badgeDocx.innerHTML = badgeHtml;
     document.querySelectorAll('#clear-tpl').forEach((btn) => {
-      btn.onclick = (e) => { e.stopPropagation(); state.selectedTemplate = null; renderNewBuild(el); };
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        state.selectedTemplate = null;
+        renderNewBuild(el);
+      };
     });
   }
 
-  document.getElementById('catalogue-grid').addEventListener('click', (e) => {
-    const card = e.target.closest('.tpl-card');
+  function syncPaletteSlot() {
+    const buildStep = el.querySelector('.build-step');
+    if (!buildStep) return;
+    const oldPicker = buildStep.querySelector('.palette-picker, .clone-palette-note');
+    const wrap = document.createElement('div');
+    wrap.innerHTML = state.selectedTemplate
+      ? `<div class="clone-palette-note" role="status">
+           <strong>Clone architecture</strong>
+           <small>Full live webtemplate clone · live colours, brands &amp; report slider kept · palette / injects disabled</small>
+         </div>`
+      : renderPalettePicker();
+    const next = wrap.firstElementChild;
+    if (oldPicker && next) oldPicker.replaceWith(next);
+    else if (!oldPicker && next) {
+      const opts = buildStep.querySelector('.build-options');
+      if (opts) buildStep.insertBefore(next, opts);
+    }
+    document.getElementById('palette-grid')?.addEventListener('click', onPaletteClick);
+  }
+
+  /** Clone architecture: force Trusted Brands + Report Slider off (live page already has them). */
+  function syncCloneInjectOptions() {
+    const opts = document.getElementById('build-options');
+    const optTb = document.getElementById('opt-trusted-brands');
+    const optRs = document.getElementById('opt-report-slider');
+    const tbHint = document.getElementById('tb-variant-hint');
+    const rsLabel = optRs?.closest('.build-option')?.querySelector('.build-option-text small');
+    const locked = Boolean(state.selectedTemplate);
+    if (opts) {
+      opts.classList.toggle('build-options-clone-locked', locked);
+      opts.setAttribute('aria-disabled', locked ? 'true' : 'false');
+    }
+    if (optTb) {
+      optTb.disabled = locked;
+      if (locked) optTb.checked = false;
+    }
+    if (optRs) {
+      optRs.disabled = locked;
+      if (locked) optRs.checked = false;
+    }
+    if (tbHint) {
+      tbHint.innerHTML = locked
+        ? 'Off for clone — live brand band / counts stay on the page'
+        : 'Variant from architecture: <em>marquee</em> (BI default) or <em>branding-section</em> (Mobile Apps / Shopify — counter LEFT + logo grid)';
+    }
+    if (rsLabel) {
+      rsLabel.textContent = locked
+        ? 'Off for clone — live .report-slider / ratings hydrate from cloned JS'
+        : 'Black/white placeholder shell before Ready to build… banner';
+    }
+  }
+
+  function onPaletteClick(e) {
+    if (state.selectedTemplate) return;
+    const card = e.target.closest('.palette-card');
     if (!card) return;
-    const raw = card.dataset.tplId;
-    const chosen = raw === '__auto__' ? null : raw;
+    const raw = card.dataset.paletteId;
+    state.selectedPalette = raw === '__auto__' ? null : raw;
+    document.querySelectorAll('.palette-card').forEach((c) => {
+      const cid = c.dataset.paletteId === '__auto__' ? null : c.dataset.paletteId;
+      c.classList.toggle('selected', cid === state.selectedPalette);
+      c.setAttribute('aria-pressed', String(cid === state.selectedPalette));
+    });
+  }
+
+  function selectArchitecture(chosen) {
     state.selectedTemplate = chosen;
-    document.querySelectorAll('.tpl-card').forEach((c) => {
+    if (chosen) state.selectedPalette = null;
+    document.querySelectorAll('.architecture-section .tpl-card').forEach((c) => {
       const cid = c.dataset.tplId === '__auto__' ? null : c.dataset.tplId;
-      c.classList.toggle('selected', cid === chosen);
-      c.setAttribute('aria-pressed', String(cid === chosen));
+      const on = cid === chosen;
+      c.classList.toggle('selected', on);
+      c.setAttribute('aria-pressed', String(on));
+      if (c.hasAttribute('aria-selected')) c.setAttribute('aria-selected', String(on));
+      const useBtn = c.querySelector('.tpl-use-btn');
+      if (useBtn) useBtn.textContent = on ? 'Selected' : 'Use this';
     });
     updateTemplateBadges();
+    syncPaletteSlot();
+    syncCloneInjectOptions();
+  }
+
+  document.getElementById('catalogue-grid')?.addEventListener('click', (e) => {
+    const useBtn = e.target.closest('.tpl-use-btn');
+    if (useBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      selectArchitecture(useBtn.dataset.tplSelect || null);
+      return;
+    }
+    // Clicks on the live iframe stay inside the iframe — only info bar / chrome select
+    if (e.target.closest('.tpl-live-box, .tpl-live-iframe')) return;
   });
-  document.getElementById('catalogue-grid').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') e.target.closest('.tpl-card')?.click();
+  document.querySelector('.architecture-section .tpl-card.auto-card')?.addEventListener('click', () => {
+    selectArchitecture(null);
   });
+  document.querySelector('.architecture-section .tpl-card.auto-card')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      selectArchitecture(null);
+    }
+  });
+  if (state.selectedTemplate === 'firebird-landing') {
+    state.selectedTemplate = null;
+  }
   updateTemplateBadges();
+  syncCloneInjectOptions();
+  wireCatalogueLiveFrames(el.querySelector('.architecture-section'));
+
+  // Hide loading label once iframe paints
+  el.querySelectorAll('.tpl-live-iframe').forEach((iframe) => {
+    iframe.addEventListener('load', () => {
+      iframe.classList.add('is-loaded');
+      iframe.closest('.tpl-live-box')?.querySelector('.tpl-live-loading')?.remove();
+    });
+  });
+
+  // ── Palette selection (Auto-detect only) ─────────────────
+  document.getElementById('palette-grid')?.addEventListener('click', onPaletteClick);
 
   // ── Tab switching ──────────────────────────────
   const tabUrl  = document.getElementById('tab-url');
@@ -696,10 +964,16 @@ function renderNewBuild(el) {
   const optTb    = document.getElementById('opt-trusted-brands');
   const optRs    = document.getElementById('opt-report-slider');
 
-  const readBuildOptions = () => ({
-    trusted_brands: Boolean(optTb?.checked),
-    report_slider: Boolean(optRs?.checked)
-  });
+  const readBuildOptions = () => {
+    const cloneLocked = Boolean(state.selectedTemplate);
+    return {
+      // Clone architecture: never send palette / Trusted Brands / Report Slider —
+      // live webtemplate already includes brands, counts, and report-slider shells + JS.
+      trusted_brands: cloneLocked ? false : Boolean(optTb?.checked),
+      report_slider: cloneLocked ? false : Boolean(optRs?.checked),
+      palette_id: cloneLocked ? null : (state.selectedPalette || null)
+    };
+  };
 
   const startBuild = async () => {
     err.textContent = '';
@@ -715,7 +989,8 @@ function renderNewBuild(el) {
           writer_doc_url: url,
           trusted_brands: opts.trusted_brands,
           report_slider: opts.report_slider,
-          template_id: state.selectedTemplate
+          template_id: state.selectedTemplate,
+          palette_id: opts.palette_id
         }
       });
       state.runs.unshift(run);
@@ -781,6 +1056,7 @@ function renderNewBuild(el) {
       fd.append('report_slider', opts.report_slider ? 'true' : 'false');
       fd.append('doc_title', selectedFile.name.replace(/\.docx$/i, ''));
       if (state.selectedTemplate) fd.append('template_id', state.selectedTemplate);
+      if (opts.palette_id) fd.append('palette_id', opts.palette_id);
 
       const res = await fetch('/api/runs/docx', { method: 'POST', body: fd });
       const data = await res.json();
@@ -804,6 +1080,7 @@ function renderNewBuild(el) {
       <div class="t-title">${esc(r.page_title || r.slug || 'Untitled')}${
         r.trusted_brands ? ' <span class="chip tb-chip">Trusted Brands</span>' : ''}${
         r.report_slider ? ' <span class="chip rs-chip">Report Slider</span>' : ''}${
+        r.palette_id ? ` <span class="chip palette-chip">🎨 ${esc(r.palette_id)}</span>` : ''}${
         r.writer_doc_url?.startsWith('docx://') ? ' <span class="chip docx-chip">DOCX</span>' : ''}${
         r.template_id ? ` <span class="chip tpl-chip">📐 ${esc(TEMPLATES.find((t)=>t.id===r.template_id)?.name||r.template_id)}</span>` : ''}</div>
       <div class="t-meta"><span class="chip ${r.status}">${r.status.replace(/_/g, ' ')}</span><span>${fmtTime(r.created_at)}</span></div>
@@ -934,6 +1211,7 @@ function renderRun(el) {
         <div class="url">${esc(run.writer_doc_url)}</div>
         ${run.trusted_brands ? '<span class="chip tb-chip" title="Trusted Brands inject — variant from architecture (marquee or branding-section)">★ Trusted Brands</span>' : ''}
         ${run.report_slider ? '<span class="chip rs-chip" title="Empty report-slider shell injected before closing Ready to build banner">★ Report Slider</span>' : ''}
+        ${run.palette_id ? `<span class="chip palette-chip" title="Page colour palette override">🎨 ${esc((state.pagePalettes.find((p) => p.id === run.palette_id)?.label) || run.palette_id)}</span>` : ''}
         ${run.template_id ? `<span class="chip tpl-chip" title="Built with ${esc(TEMPLATES.find((t)=>t.id===run.template_id)?.name||run.template_id)} template">📐 ${esc(TEMPLATES.find((t)=>t.id===run.template_id)?.name||run.template_id)}</span>` : ''}
       </div>
       <span class="chip ${run.status}">${run.status.replace(/_/g, ' ')}</span>

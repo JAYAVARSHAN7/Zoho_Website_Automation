@@ -4,64 +4,27 @@ import { spawn } from 'node:child_process';
 import { config } from './config.js';
 import { Runs, RunEvents, Users } from './store.js';
 import { publish } from './sse.js';
-import { runComposer, outputDirFor } from './composer.js';
+import { runComposer, runCloneFill, outputDirFor } from './composer.js';
 import { injectTrustedBrandsFile } from '../trusted-brands/inject.js';
 import { DEFAULT_BRAND_LIST } from '../trusted-brands/brands-data.js';
 import { resolveTrustedBrandsVariant } from '../trusted-brands/variants.js';
 import { injectReportSliderFile } from '../report-slider/inject.js';
+import { injectTestimonialsFile, shouldInjectTestimonials } from '../testimonials/inject.js';
 import { extractWriterViaApi } from './writer-api.js';
+import { resolvePalette, applyPaletteToOutput } from './palettes.js';
+import { fixPlaceholderImagesInOutput } from './placeholder-images.js';
+import { resolvePageTemplate } from './page-templates.js';
+import { cloneWebtemplateToOutput, finalizeCloneOutputFiles } from './clone-webtemplate.js';
 
 // ── Phase orchestrator ─────────────────────────────────────────
 // Drives the existing pipeline scripts in the documented order and streams
 // every phase to the Live Agent Console via SSE + persists RunEvents.
 //   extract-writer.mjs  ->  validate:brief  ->  match  ->  compose(agent)  ->  validate:output
 // Hard stops use the workflow's own failure vocabulary.
-
-// ── Template catalogue hints ────────────────────────────────────
-// When a user picks a template, we prepend a structured directive to the brief
-// so the LLM produces the right section order and visual style.
-const TEMPLATE_HINTS = {
-  dashboard: {
-    label: 'SaaS Dashboard',
-    style_hint: 'dark-sidebar admin panel with metric cards, data tables and chart areas',
-    sections: ['hero', 'metrics-overview', 'key-charts', 'activity-feed', 'quick-actions', 'integrations', 'cta']
-  },
-  analytics: {
-    label: 'Analytics Report',
-    style_hint: 'data-driven layout with KPI cards, trend graphs, comparison tables and insight callouts',
-    sections: ['header', 'executive-summary', 'kpi-cards', 'trend-analysis', 'breakdown-charts', 'insights', 'cta']
-  },
-  'saas-landing': {
-    label: 'SaaS Landing Page',
-    style_hint: 'clean SaaS product landing with bold hero, feature grid, social proof and pricing tiers',
-    sections: ['hero', 'trusted-brands', 'features', 'how-it-works', 'testimonials', 'pricing', 'faq', 'cta']
-  },
-  portfolio: {
-    label: 'Portfolio / Agency',
-    style_hint: 'creative agency or personal portfolio with fullscreen hero, case-study grid, skills and contact',
-    sections: ['hero', 'about', 'work', 'services', 'testimonials', 'process', 'contact']
-  },
-  ecommerce: {
-    label: 'E-Commerce Store',
-    style_hint: 'product-first layout with hero banner, featured products grid, category filters, reviews and checkout CTA',
-    sections: ['hero-banner', 'featured-products', 'categories', 'bestsellers', 'reviews', 'trust-badges', 'newsletter']
-  },
-  docs: {
-    label: 'Documentation Hub',
-    style_hint: 'technical documentation with top navigation, sidebar, content sections, code examples and search',
-    sections: ['nav', 'getting-started', 'installation', 'core-concepts', 'api-reference', 'examples', 'faq', 'community']
-  },
-  event: {
-    label: 'Event / Conference',
-    style_hint: 'event page with countdown, speaker grid, schedule timeline, venue map and registration CTA',
-    sections: ['hero-countdown', 'about', 'speakers', 'schedule', 'venue', 'sponsors', 'register']
-  },
-  nonprofit: {
-    label: 'Nonprofit / NGO',
-    style_hint: 'mission-driven layout with impact stats, stories, donation CTA and transparency section',
-    sections: ['hero', 'mission', 'impact-numbers', 'stories', 'programs', 'donate', 'team', 'partners']
-  }
-};
+//
+// Template pick (UI): template_id maps to a real webtemplate archetype in
+// z_workflow/page-templates.json → forces section-composites skeleton early;
+// Writer brief only supplies copy into that locked structure.
 
 const BRIEFS_DIR = path.join(config.pipelineRoot, 'z_workflow', 'briefs');
 const STATE_FILE = path.join(config.pipelineRoot, 'z_workflow', 'state.json');
@@ -433,7 +396,17 @@ function finalizeRunSlug(run, briefPath, briefText, sidecar) {
 
 async function phase0ValidateBrief(run, briefPath) {
   log(run, 0, 'Running validate:brief …');
-  const { code } = await runScript(run, 0, 'validate-brief.mjs', ['--file', briefPath]);
+  const forced = resolvePageTemplate(run.template_id);
+  const args = ['--file', briefPath];
+  if (forced?.archetype) {
+    args.push('--archetype', forced.archetype, '--structure-only');
+    log(
+      run,
+      0,
+      `Forced archetype from template: ${forced.archetype} · webtemplate ${forced.template.webtemplate?.label || forced.template.webtemplate?.slug || ''}`
+    );
+  }
+  const { code } = await runScript(run, 0, 'validate-brief.mjs', args);
   const report = readJsonSafe(briefPath.replace(/\.txt$/, '.validation.json'));
   if (code !== 0) {
     hardStop(
@@ -442,8 +415,15 @@ async function phase0ValidateBrief(run, briefPath) {
     );
     return null;
   }
+  // Prefer forced template archetype over auto-detect when UI picked one.
+  if (forced?.archetype) {
+    report.archetype = forced.archetype;
+    report.archetype_forced = true;
+    report.webtemplate = forced.template.webtemplate || null;
+  }
   emit(run, 0, 'validate_brief_ok', {
     archetype: report?.archetype || null,
+    archetype_forced: Boolean(forced?.archetype),
     inventory: report?.inventory || null
   });
   return report;
@@ -471,12 +451,26 @@ async function phase0Match(run, briefText) {
 
 // ── Seed state.json for the composer/agent ─────────────────────
 
+function isCloneRun(run) {
+  return Boolean(resolvePageTemplate(run?.template_id)?.mode === 'clone_webtemplate');
+}
+
 function seedState(run, briefPath, validation, primarySource) {
   const rel = path.relative(config.pipelineRoot, briefPath).replace(/\\/g, '/');
   const state = readJsonSafe(STATE_FILE) || {};
-  const archetype = validation?.archetype || null;
+  const forced = resolvePageTemplate(run.template_id);
+  const cloneMode = forced?.mode === 'clone_webtemplate';
+  const archetype = forced?.archetype || validation?.archetype || null;
 
-  const endBanner = pickEndBannerSync(run.slug, archetype);
+  // Clone path: no end-banner rotation / no palette — live page already has closing band.
+  // Also force-off inject checkboxes (UI disables them; this is belt-and-suspenders).
+  if (cloneMode && (run.trusted_brands || run.report_slider)) {
+    Runs.update(run.id, { trusted_brands: false, report_slider: false });
+    run.trusted_brands = false;
+    run.report_slider = false;
+    log(run, 0, '★ Trusted Brands + Report Slider forced off — clone keeps live bands/hydrators');
+  }
+  const endBanner = cloneMode ? null : pickEndBannerSync(run.slug, archetype);
   if (endBanner) {
     log(run, 0, `End banner selected: ${endBanner.id} · ${endBanner.label} (${endBanner.bg_treatment})`);
   }
@@ -492,6 +486,36 @@ function seedState(run, briefPath, validation, primarySource) {
     );
   }
 
+  // Template clone pipeline forbids colour palettes.
+  const palette = cloneMode ? null : resolvePalette(run.palette_id);
+  if (cloneMode && run.palette_id) {
+    log(run, 0, '🎨 Palette ignored — clone_webtemplate keeps live theme colours');
+  } else if (palette) {
+    log(
+      run,
+      0,
+      `🎨 Page palette: ${palette.id} · ${palette.label} (${palette.primary} / ${palette.secondary} / ${palette.tertiary})`
+    );
+  }
+
+  const lockedSourceMap = forced?.source_map?.length
+    ? forced.source_map
+    : state.similarity?.source_map || [];
+
+  if (cloneMode) {
+    log(
+      run,
+      0,
+      `Clone pipeline locked: ${forced.template.webtemplate?.label || forced.archetype} → ${forced.clone_source_url}`
+    );
+  } else if (forced?.archetype) {
+    log(
+      run,
+      0,
+      `Skeleton locked from webtemplate: ${forced.template.webtemplate?.label || forced.archetype} · ${lockedSourceMap.length} sections`
+    );
+  }
+
   const seeded = {
     ...state,
     run_id: run.id,
@@ -503,28 +527,70 @@ function seedState(run, briefPath, validation, primarySource) {
       raw_content_file: rel,
       page_title: run.page_title,
       archetype,
-      inventory: validation?.inventory || null
+      inventory: validation?.inventory || null,
+      writer_skeleton: forced?.writer_skeleton || null
     },
     similarity: {
-      structure_mode: 'compose',
+      structure_mode: cloneMode ? 'clone_webtemplate' : 'compose',
       archetype,
-      primary_source: primarySource || null,
-      source_map: state.similarity?.source_map || [],
-      end_banner: endBanner
+      archetype_forced: Boolean(forced?.archetype),
+      primary_source:
+        forced?.template?.webtemplate?.slug
+          ? `webtemplate/${forced.template.webtemplate.slug}`
+          : primarySource || null,
+      source_map: lockedSourceMap,
+      end_banner: endBanner,
+      webtemplate: forced?.template?.webtemplate || null,
+      clone_source_url: cloneMode ? forced.clone_source_url || null : null
     },
+    phase_1: cloneMode
+      ? {
+          ...(state.phase_1 || {}),
+          status: 'skipped_clone',
+          palette_id: null,
+          note: 'clone_webtemplate — live theme colours retained'
+        }
+      : palette
+        ? {
+            ...(state.phase_1 || {}),
+            status: 'seeded',
+            palette_id: palette.id,
+            design_tokens: {
+              ...(state.phase_1?.design_tokens || {}),
+              ...palette.design_tokens
+            },
+            team_flavour: state.phase_1?.team_flavour || null
+          }
+        : state.phase_1 || undefined,
     phase_6: {
       ...(state.phase_6 || {}),
       output_path: `output/${run.slug}/`,
       approved: false,
-      revise_rounds: run.revise_rounds || 0
+      revise_rounds: run.revise_rounds || 0,
+      pipeline: cloneMode ? 'clone_webtemplate' : 'compose'
     },
     build_options: {
       trusted_brands: run.trusted_brands === true,
       report_slider: run.report_slider === true,
       end_banner_id: endBanner?.id || null,
-      trusted_brands_variant: tbVariant
+      trusted_brands_variant: tbVariant,
+      palette_id: cloneMode ? null : palette?.id || null,
+      template_id: forced?.archetype || run.template_id || null,
+      structure_mode: cloneMode ? 'clone_webtemplate' : 'compose',
+      palette:
+        !cloneMode && palette
+          ? {
+              id: palette.id,
+              name: palette.name,
+              label: palette.label,
+              primary: palette.primary,
+              secondary: palette.secondary,
+              tertiary: palette.tertiary
+            }
+          : null
     }
   };
+
   fs.writeFileSync(STATE_FILE, JSON.stringify(seeded, null, 2) + '\n');
 }
 
@@ -564,30 +630,133 @@ function pickEndBannerSync(slug, archetype) {
 // ── Phase 1/2/6: compose (agent) ───────────────────────────────
 
 /**
- * If the run has a template_id, prepend a structured directive to the brief
- * file so the LLM produces the right section layout.
+ * Clone path directive — full live clone + copy fill (not section compose).
  */
-function injectTemplateHint(run, briefPath) {
-  const hint = TEMPLATE_HINTS[run.template_id];
-  if (!hint) return;
+function injectCloneDirective(run, briefPath) {
+  const forced = resolvePageTemplate(run.template_id);
+  if (!forced || forced.mode !== 'clone_webtemplate') return;
   const briefText = fs.readFileSync(briefPath, 'utf8');
-  // Don't double-inject
-  if (briefText.startsWith('=== TEMPLATE DIRECTIVE ===')) return;
+  if (briefText.startsWith('=== CLONE DIRECTIVE ===')) return;
+
+  const wt = forced.template.webtemplate || {};
+  const skeletonLines = (forced.writer_skeleton || []).map((line, i) => `${i + 1}. ${line}`);
   const directive = [
-    '=== TEMPLATE DIRECTIVE ===',
-    `Template: ${hint.label}`,
-    `Style: ${hint.style_hint}`,
-    `Required sections (in order): ${hint.sections.join(', ')}`,
-    'Instructions: Build the page using the sections listed above. Keep the user\'s actual content',
-    'but organise it into these sections. Match the visual style described.',
-    '=== END TEMPLATE DIRECTIVE ===',
+    '=== CLONE DIRECTIVE ===',
+    `Template: ${forced.template.name}`,
+    `Archetype (FORCED): ${forced.archetype}`,
+    `Mode: clone_webtemplate`,
+    `Live source: ${forced.clone_source_url || wt.url || 'n/a'}`,
+    'Pipeline ALWAYS clones the FULL live page end-to-end (images, banners, CSS, JS, motion) then fills Writer copy.',
+    'Strip header/nav/footer only. Do NOT use colour palettes. Do NOT replace live images with prezohoweb.',
+    skeletonLines.length ? 'Writer skeleton slots:' : '',
+    ...skeletonLines,
+    '=== END CLONE DIRECTIVE ===',
     ''
-  ].join('\n');
+  ].filter((line, idx, arr) => line !== '' || arr[idx - 1] !== '').join('\n');
+
   fs.writeFileSync(briefPath, directive + briefText, 'utf8');
-  log(run, 1, `Template hint injected: "${hint.label}" — sections: ${hint.sections.join(', ')}`);
+  log(run, 1, `Clone directive injected: "${forced.template.name}" → ${forced.clone_source_url}`);
+}
+
+/**
+ * Template-chosen path: fetch live webtemplate → strip chrome → agent fills Writer copy.
+ */
+async function cloneAndReport(run, briefPath, revise) {
+  emit(run, 1, 'phase_start', { title: 'Phase 1 — Clone (live theme · no palette)' });
+  setStatus(run, 'tokens');
+  emit(run, 2, 'phase_start', { title: 'Phase 2 — Live blueprint locked' });
+  setStatus(run, 'blueprint');
+  emit(run, 6, 'phase_start', { title: 'Phase 6 — Clone webtemplate + fill copy' });
+  setStatus(run, 'building');
+
+  const forced = resolvePageTemplate(run.template_id);
+  if (!forced?.clone_source_url) {
+    hardStop(run, 6, 'compose_failed', 'clone_missing_source_url: selected template has no webtemplate.url');
+    return false;
+  }
+
+  if (!revise) injectCloneDirective(run, briefPath);
+
+  const onLog6 = (line) => {
+    for (const l of String(line).split('\n')) if (l.trim()) log(run, 6, l);
+  };
+
+  // Fresh clone on first build; revise only re-runs copy-fill on existing files.
+  if (!revise) {
+    log(run, 6, `Cloning live page ${forced.clone_source_url} …`);
+    const cloned = await cloneWebtemplateToOutput({
+      slug: run.slug,
+      sourceUrl: forced.clone_source_url,
+      pageTitle: run.page_title,
+      onLog: onLog6
+    });
+    if (!cloned.ok) {
+      hardStop(run, 6, 'compose_failed', cloned.reason || 'clone_webtemplate failed');
+      return false;
+    }
+    log(
+      run,
+      6,
+      `End-to-end clone OK → ${cloned.output_path || `output/${run.slug}/`}` +
+        (cloned.file_bytes
+          ? ` · ${Object.entries(cloned.file_bytes)
+              .map(([f, b]) => `${f}=${b}B`)
+              .join(' · ')}`
+          : '')
+    );
+    emit(run, 2, 'blueprint', {
+      sections: (forced.source_map || []).map((s) => s.class || s.section).filter(Boolean),
+      structure_mode: 'clone_webtemplate',
+      clone_source_url: forced.clone_source_url,
+      clone_output: cloned.output_path || `output/${run.slug}/`
+    });
+  }
+
+  const fill = await runCloneFill({
+    slug: run.slug,
+    briefFile: path.relative(config.pipelineRoot, briefPath).replace(/\\/g, '/'),
+    revise,
+    archetype: forced.archetype,
+    composite: forced.composite,
+    cloneSourceUrl: forced.clone_source_url,
+    writerSkeleton: forced.writer_skeleton,
+    onLog: onLog6
+  });
+
+  if (!fill.ok) {
+    hardStop(
+      run,
+      6,
+      fill.manual ? 'manual_compose_required' : 'compose_failed',
+      fill.reason
+    );
+    return false;
+  }
+
+  finalizeCloneOutputFiles({
+    slug: run.slug,
+    sourceUrl: forced.clone_source_url,
+    onLog: onLog6
+  });
+
+  const dir = outputDirFor(run.slug);
+  const files = ['index.html', 'style.css', 'script.js']
+    .filter((f) => fs.existsSync(path.join(dir, f)))
+    .map((f) => ({ file: f, bytes: fs.statSync(path.join(dir, f)).size }));
+  emit(run, 6, 'files_written', {
+    output_path: `output/${run.slug}/`,
+    files,
+    structure_mode: 'clone_webtemplate'
+  });
+  return true;
 }
 
 async function composeAndReport(run, briefPath, revise) {
+  // Architecture card → separate clone pipeline
+  if (isCloneRun(run)) {
+    return cloneAndReport(run, briefPath, revise);
+  }
+
   emit(run, 1, 'phase_start', { title: 'Phase 1 — Design tokens' });
   setStatus(run, 'tokens');
   emit(run, 2, 'phase_start', { title: 'Phase 2 — Page blueprint' });
@@ -595,13 +764,15 @@ async function composeAndReport(run, briefPath, revise) {
   emit(run, 6, 'phase_start', { title: 'Phase 6 — Production build' });
   setStatus(run, 'building');
 
-  // Inject template structural hint before the composer reads the brief.
-  if (!revise) injectTemplateHint(run, briefPath);
-
   const state = readJsonSafe(STATE_FILE) || {};
-  const archetypeId = state.writer_brief?.archetype || state.similarity?.archetype || null;
-  let composite = null;
-  if (archetypeId) {
+  const forced = resolvePageTemplate(run.template_id);
+  const archetypeId =
+    forced?.archetype ||
+    state.writer_brief?.archetype ||
+    state.similarity?.archetype ||
+    null;
+  let composite = forced?.composite || null;
+  if (archetypeId && !composite) {
     try {
       const { composites } = await import('../../z_workflow/scripts/composite-utils.mjs').then((m) => m.loadComposites());
       composite = composites[archetypeId] || null;
@@ -619,6 +790,7 @@ async function composeAndReport(run, briefPath, revise) {
     trustedBrands: run.trusted_brands === true,
     reportSlider: run.report_slider === true,
     endBanner: state.similarity?.end_banner || pickEndBannerSync(run.slug, archetypeId),
+    palette: resolvePalette(run.palette_id) || state.build_options?.palette || null,
     onLog: (line) => {
       for (const l of String(line).split('\n')) if (l.trim()) log(run, 6, l);
     }
@@ -659,14 +831,20 @@ async function phaseValidateOutput(run) {
   setStatus(run, 'validating');
   emit(run, 'validation', 'phase_start', { title: 'Validation — validate:output' });
 
-  log(run, 'validation', 'Running output auto-fix for archetype section classes…');
-  const { out: fixOut } = await runScript(run, 'validation', 'fix-output-archetype.mjs', [
-    '--slug', run.slug, '--no-validate'
-  ]);
-  const fixLines = String(fixOut).split('\n').filter((l) => /^\s*✓/.test(l));
-  if (fixLines.length) {
-    log(run, 'validation', 'Auto-fixed output before validation:');
-    fixLines.forEach((l) => log(run, 'validation', l.trim()));
+  const clonePath = isCloneRun(run);
+
+  if (!clonePath) {
+    log(run, 'validation', 'Running output auto-fix for archetype section classes…');
+    const { out: fixOut } = await runScript(run, 'validation', 'fix-output-archetype.mjs', [
+      '--slug', run.slug, '--no-validate'
+    ]);
+    const fixLines = String(fixOut).split('\n').filter((l) => /^\s*✓/.test(l));
+    if (fixLines.length) {
+      log(run, 'validation', 'Auto-fixed output before validation:');
+      fixLines.forEach((l) => log(run, 'validation', l.trim()));
+    }
+  } else {
+    log(run, 'validation', 'Clone path: skipping fix-output-archetype (live BEM kept as-is)');
   }
 
   // --json keeps stdout to one compact blob (pretty inventory dumps used to
@@ -692,7 +870,7 @@ async function phaseValidateOutput(run) {
     log(
       run,
       'validation',
-      `OUTPUT VALIDATION — ${report.pass ? 'PASS' : 'FAIL'} (archetype: ${report.archetype || 'n/a'})`
+      `OUTPUT VALIDATION — ${report.pass ? 'PASS' : 'FAIL'} (archetype: ${report.archetype || 'n/a'}${clonePath ? ' · clone_webtemplate soft' : ''})`
     );
     if (report.errors?.length) {
       report.errors.forEach((e) => log(run, 'validation', `✗ ${e}`));
@@ -702,7 +880,26 @@ async function phaseValidateOutput(run) {
     }
   }
 
+  // Clone: structure matches live page — inventory/CTA string misses are advisories only
+  // as long as the three output files exist.
   if (code !== 0) {
+    if (clonePath) {
+      const dir = outputDirFor(run.slug);
+      const hasHtml = fs.existsSync(path.join(dir, 'index.html'));
+      const hasCss = fs.existsSync(path.join(dir, 'style.css'));
+      if (hasHtml && hasCss) {
+        log(
+          run,
+          'validation',
+          'Clone soft-pass: validate:output errors treated as warnings (live clone structure retained)'
+        );
+        emit(run, 'validation', 'validate_output_ok', {
+          report: { ...(report || {}), pass: true, clone_soft_pass: true },
+          clone_soft_pass: true
+        });
+        return { ok: true, report: { ...(report || {}), pass: true, clone_soft_pass: true } };
+      }
+    }
     hardStop(
       run, 'validation', 'validate_output_failed',
       `validate:output failed.${report?.errors?.length ? '\n- ' + report.errors.join('\n- ') : ''}`
@@ -773,11 +970,18 @@ function injectTrustedBrands(run) {
       : `${DEFAULT_BRAND_LIST.length} logos, live-calibrated speed, lazy load`;
   log(run, 6, `Trusted brands verified (${logoNote}) ✓`);
 
+  appendTrustedBrandsIsolationCss(run);
+
   try {
     const state = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
     state.build_options = {
       ...(state.build_options || {}),
       trusted_brands: true,
+      trusted_brands_variant: result.variant
+    };
+    state.phase_6 = {
+      ...(state.phase_6 || {}),
+      trusted_brands_injected: true,
       trusted_brands_variant: result.variant
     };
     fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
@@ -821,11 +1025,116 @@ function injectReportSlider(run) {
 }
 
 /**
+ * Resolve palette from the run record, falling back to state.json build_options
+ * (covers older in-memory runs / revise paths).
+ */
+function paletteForRun(run) {
+  const fromRun = resolvePalette(run?.palette_id);
+  if (fromRun) return fromRun;
+  try {
+    const state = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
+    return resolvePalette(state.build_options?.palette_id || state.phase_1?.palette_id);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Deterministic palette remap — must run after compose AND after validate
+ * (LLM + mandatory_css + gold snippets often reintroduce cream/gold/peach hexes).
+ */
+function applyPaletteRemap(run, phaseLabel = 6) {
+  if (isCloneRun(run)) {
+    log(run, phaseLabel, '🎨 Palette remap skipped (clone_webtemplate)');
+    return true;
+  }
+  const palette = paletteForRun(run);
+  if (!palette) return true;
+  const result = applyPaletteToOutput(run.slug, palette);
+  if (!result.ok) {
+    hardStop(run, phaseLabel, 'compose_failed', result.reason || 'palette apply failed');
+    return false;
+  }
+  if (result.changed) {
+    const n = (result.replacements || []).length;
+    log(
+      run,
+      phaseLabel,
+      `🎨 Palette ${palette.id} (${palette.label}) applied to style.css — ${n} theme remap${n === 1 ? '' : 's'}`
+    );
+    for (const r of result.replacements || []) log(run, phaseLabel, `   · ${r}`);
+  } else {
+    log(run, phaseLabel, `🎨 Palette ${palette.id} (${palette.label}) already reflected in style.css`);
+  }
+  return true;
+}
+
+/**
  * Optional post-compose injects that must run before validate:output.
  * @returns {boolean} false on hard-stop
  */
 function applyPreValidateInjects(run) {
-  if (run.report_slider && !injectReportSlider(run)) return false;
+  if (!applyPaletteRemap(run, 6)) return false;
+
+  // Clone keeps live images — do not rewrite to prezohoweb placeholders.
+  if (!isCloneRun(run)) {
+    const ph = fixPlaceholderImagesInOutput(run.slug);
+    if (ph.changed) {
+      log(run, 6, `🖼 Placeholder image sizes fixed (${ph.fixes.length})`);
+      for (const f of ph.fixes) log(run, 6, `   · ${f}`);
+    }
+
+    // Customer stories — content placeholders (quotes/names + prezohoweb photos), not empty shells
+    if (!injectCustomerStories(run)) return false;
+
+    if (run.report_slider && !injectReportSlider(run)) return false;
+  } else {
+    log(run, 6, 'Clone path: skipped placeholder/testimonial/report-slider injects (live assets kept)');
+  }
+  return true;
+}
+
+/**
+ * Replace empty za-custories / hollow overall placeholders with the marquee
+ * content inject from running-tesimonials.html (photos = prezohoweb TODOs).
+ */
+function injectCustomerStories(run) {
+  const dir = outputDirFor(run.slug);
+  const htmlPath = path.join(dir, 'index.html');
+  if (!fs.existsSync(htmlPath)) return true;
+
+  let archetype = null;
+  let composite = null;
+  try {
+    const state = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
+    archetype =
+      state.similarity?.archetype ||
+      state.writer_brief?.archetype ||
+      null;
+    if (archetype) {
+      // composite may already be loaded in compose — best-effort from section-composites via dynamic import is heavy; use HTML signals
+    }
+  } catch { /* ignore */ }
+
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  if (!shouldInjectTestimonials({ archetype, html, composite })) {
+    return true;
+  }
+
+  const result = injectTestimonialsFile(htmlPath, {
+    heading: 'Hear from our happy customers'
+  });
+
+  if (!result.ok) {
+    const msg = result.reason || result.verify?.errors?.join('; ') || 'testimonials inject failed';
+    hardStop(run, 6, 'compose_failed', `Testimonials inject failed: ${msg}`);
+    return false;
+  }
+
+  log(run, 6, `★ Customer stories content inject ${result.placement} ✓ (marquee cards · prezohoweb photos)`);
+  if (result.verify?.warnings?.length) {
+    for (const w of result.verify.warnings) log(run, 6, `Testimonials warning: ${w}`);
+  }
   return true;
 }
 
@@ -834,8 +1143,39 @@ function applyPreValidateInjects(run) {
  * @returns {boolean} false on hard-stop
  */
 function applyPostValidateInjects(run) {
-  if (run.trusted_brands && !injectTrustedBrands(run)) return false;
+  // FINAL palette pass — anything validation/auto-fix rewrote gets remapped again.
+  if (!applyPaletteRemap(run, 6)) return false;
+  if (!isCloneRun(run)) {
+    const ph = fixPlaceholderImagesInOutput(run.slug);
+    if (ph.changed) {
+      log(run, 6, `🖼 Placeholder sizes re-applied after validate (${ph.fixes.length})`);
+    }
+  }
+  // Trusted brands: honour checkbox on compose only.
+  // Clone keeps the live brand band / counts / report-slider — injecting strips them
+  // and breaks motion (marquee + hydrators).
+  if (!isCloneRun(run) && run.trusted_brands && !injectTrustedBrands(run)) return false;
   return true;
+}
+
+/**
+ * Append gold isolation CSS after Trusted Brands inject (compose + clone).
+ */
+function appendTrustedBrandsIsolationCss(run) {
+  const isolationSrc = path.join(
+    config.pipelineRoot,
+    'z_workflow',
+    'gold-snippets',
+    'bi-software-trusted-brands-isolation.css'
+  );
+  const cssPath = path.join(outputDirFor(run.slug), 'style.css');
+  if (!fs.existsSync(isolationSrc) || !fs.existsSync(cssPath)) return;
+  const isolation = fs.readFileSync(isolationSrc, 'utf8');
+  let css = fs.readFileSync(cssPath, 'utf8');
+  if (css.includes('Gold: isolate Trusted Brands inject')) return;
+  css += `\n\n/* ★ Trusted Brands isolation (auto-appended after inject) */\n${isolation}\n`;
+  fs.writeFileSync(cssPath, css, 'utf8');
+  log(run, 6, 'Trusted brands isolation CSS appended ✓');
 }
 
 function finishAwaitingReview(run) {

@@ -1,0 +1,1067 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Global typography — matched to live spreadsheet-reporting.html / 40836.css */
+.page-container h1 {
+    font-size: 42px;
+    line-height: 50.4px;
+    letter-spacing: -0.1px;
+    font-family: Zoho_Puvi_Bold;
+    margin: 0 0 15px;
+}
+
+.page-container h2 {
+    font-size: 32px;
+    line-height: 40px;
+    text-align: center;
+    font-family: Zoho_Puvi_Bold;
+    margin: 0 0 15px;
+}
+
+.page-container h3 {
+    font-size: 24px;
+    line-height: 31.2px;
+    width: 100%;
+    font-family: Zoho_Puvi_SemiBold, var(--zf-primary-semibold);
+    margin: 0 0 15px;
+}
+
+.page-container h4 {
+    font-size: 18px;
+    line-height: 25.2px;
+    font-family: Zoho_Puvi_SemiBold, var(--zf-primary-semibold);
+}
+
+.page-container p,
+.page-container li {
+    font-size: 17px;
+    line-height: 25.5px;
+}
+
+.t-left { text-align: left !important; }
+.t-center { text-align: center; }
+.p-90 { padding: 90px 0; }
+
+.title-desc,
+.page-container p.title-desc,
+.page-container .title-desc {
+    font-size: 20px;
+    line-height: 32px;
+    width: 80%;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    font-family: Zoho_Puvi_Regular, var(--zf-primary-regular);
+}
+
+/* P-10 Coral Rose + inventory mandatory tokens */
+:root {
+    --color-primary: #FE95B0;
+    --color-secondary: #fff0f4;
+    --color-tertiary: #e85a7a;
+    --primary-color: #FE95B0;
+    --secondary-color: #e85a7a;
+    --primary-font-color: #262626;
+    --secondary-font-color: #ffffff;
+    --primary-bg: #fff0f4;
+    --secondary-bg: #fff0f4;
+    --teritary-bg: #f8f9fc;
+    --color-brand-cta: #e42527;
+    --primary-btn-color: #e42527;
+}
+
+.page-container .cta-btn.act-btn {
+    display: inline-block;
+    visibility: visible;
+    opacity: 1;
+    background: var(--primary-btn-color);
+    color: #fff;
+    padding: 13px 30px;
+    border-radius: 4px;
+    font-family: Zoho_Puvi_SemiBold, var(--zf-primary-semibold);
+    font-size: 16px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    margin-top: 20px;
+    text-decoration: none;
+    border: 0;
+}
+
+.page-container .cta-btn.act-btn:hover {
+    opacity: 0.92;
+}
+
+.page-container .act-btn.cal-btn-secondary,
+.page-container .act-btn.dwnload-btn {
+    display: inline-block;
+    visibility: visible;
+    opacity: 1;
+    margin-top: 20px;
+    margin-inline-start: 10px;
+    padding: 13px 30px;
+    border-radius: 4px;
+    font-size: 17px;
+    text-decoration: none;
+    text-transform: none;
+}
+
+.page-container .act-btn.cal-btn-secondary {
+    border: 1px solid #000;
+    color: #000;
+    background-color: transparent;
+}
+
+.page-container .act-btn.dwnload-btn {
+    background: var(--primary-btn-color);
+    color: #fff;
+    border: 0;
+}
+
+/* No focus rings on interactive controls — team scaffold rule */
+.page-container button:focus,
+.page-container button:focus-visible,
+.page-container a.act-btn:focus,
+.page-container a.act-btn:focus-visible,
+.page-container a.cta-btn:focus,
+.page-container a.cta-btn:focus-visible,
+.page-container [role="button"]:focus,
+.page-container [role="button"]:focus-visible,
+.page-container .acc-wrap:focus,
+.page-container .acc-wrap:focus-visible,
+.page-container .z-accordianBox h4:focus,
+.page-container .z-accordianBox h4:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Hero — Coral Rose soft wash (var(--color-secondary)) */
+.banner-section {
+    /* TODO: replace with final background asset */
+    background-color: var(--color-secondary);
+    background-image:
+        radial-gradient(circle at 88% -10%, color-mix(in srgb, var(--color-primary) 22%, transparent) 0, transparent 50%),
+        radial-gradient(circle at 12% 120%, color-mix(in srgb, var(--color-tertiary) 14%, transparent) 0, transparent 45%),
+        url('https://prezohoweb.zoho.com/');
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin-top: -70px;
+    padding: 120px 0 75px;
+}
+
+.banner-section .content-wrap {
+    display: flex;
+    align-items: center;
+    column-gap: 40px;
+    flex-wrap: wrap;
+}
+
+.banner-section .left-wrapper,
+.banner-section .right-wrapper {
+    flex: 1;
+}
+
+.banner-section .left-wrapper span.comparison-title {
+    font: 24px Zoho_Puvi_Bold;
+    color: var(--color-tertiary);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.banner-section .left-wrapper h1 {
+    font-size: 42px;
+    line-height: 50.4px;
+    letter-spacing: -0.1px;
+    margin: 0 0 15px;
+}
+
+.banner-section .left-wrapper p {
+    font-size: 20px;
+    line-height: 32px;
+    margin: 0 0 20px;
+}
+
+.banner-section .right-wrapper .bimg {
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+}
+
+/* Progress — accordion + image panel (live 40836.css) */
+.progress-section .table-wrap {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-top: 64px;
+}
+
+.progress-section .table-wrap .column.left {
+    width: 43%;
+}
+
+.progress-section .table-wrap .column.right {
+    width: 57%;
+}
+
+.progress-section .acc-wrap {
+    padding: 15px 0 0 40px;
+    position: relative;
+    cursor: pointer;
+    margin-bottom: 30px;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+}
+
+.progress-section .acc-wrap.current {
+    opacity: 1;
+}
+
+.progress-section .acc-wrap:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: #e9ecf0;
+    height: 100%;
+    width: 2px;
+}
+
+.progress-section .acc-wrap.current:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: var(--color-primary);
+    height: 0;
+    width: 2px;
+    animation: progressHeight 8s linear forwards;
+    z-index: 2;
+}
+
+.progress-section .acc-wrap .acc-img {
+    display: none;
+}
+
+.progress-section .acc-wrap h3 {
+    margin: 0 0 15px;
+    text-align: left;
+    font-size: 24px;
+    line-height: 31.2px;
+}
+
+.progress-section .acc-wrap ul {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    list-style: disc;
+    padding-inline-start: 16px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 25.5px;
+}
+
+.progress-section .acc-wrap.current ul {
+    max-height: 160px;
+    opacity: 1;
+}
+
+.progress-section .acc-wrap.current ul li:not(:last-child) {
+    margin-bottom: 6px;
+}
+
+.progress-section .image-part {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background-color: var(--color-tertiary);
+    border-radius: 18px;
+}
+
+.progress-section .image-part img {
+    border-radius: 12px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: none;
+    height: auto;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    transform: translate(-50%, -50%);
+}
+
+.progress-section .image-part img.active {
+    display: block;
+    opacity: 1;
+}
+
+.progress-section .image-part img:nth-child(1),
+.progress-section .image-part img:nth-child(2) {
+    width: 80%;
+}
+
+.progress-section .image-part img:nth-child(3) {
+    width: 70%;
+}
+
+@keyframes progressHeight {
+    0% { height: 0; }
+    100% { height: 100%; }
+}
+
+/* Limits — 2-col cards */
+.limits-section {
+    background-color: #f8f9fc;
+}
+
+.limits-section .limits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 50px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.limits-section .limit-item {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.limits-section .limit-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.limits-section .limit-item p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0;
+    color: var(--primary-font-color);
+}
+
+.limits-section .limits-closing {
+    font-size: 20px;
+    line-height: 1.6;
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    font-family: Zoho_Puvi_SemiBold, var(--zf-primary-semibold);
+}
+
+/* Dashboard zigzag — cream var(--color-secondary) placeholder cards (gold snippet) */
+.dashboard-wrapper {
+    background: #ffffff;
+    color: var(--primary-font-color);
+    overflow: visible;
+}
+
+.dashboard-wrapper .header-content {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.dashboard-wrapper .header-content .title-desc {
+    margin-top: 0;
+}
+
+.dashboard-wrapper .content-wrap {
+    overflow: visible;
+}
+
+.dashboard-wrapper .main-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 100px 0;
+    margin-bottom: 50px;
+    gap: 40px;
+    isolation: isolate;
+    overflow: visible;
+    min-height: 570px;
+}
+
+.dashboard-wrapper .main-wrapper:last-child {
+    margin-bottom: 0;
+}
+
+.dashboard-wrapper .main-wrapper.right-content::before,
+.dashboard-wrapper .main-wrapper.left-content::before {
+    content: "";
+    position: absolute;
+    width: 871px;
+    max-width: 68%;
+    height: 570px;
+    background: var(--color-secondary);
+    border-radius: 30px;
+    z-index: 0;
+    top: 50%;
+    pointer-events: none;
+}
+
+.dashboard-wrapper .main-wrapper.right-content::before {
+    right: 0;
+    left: auto;
+    transform: translateY(-50%);
+}
+
+.dashboard-wrapper .main-wrapper.left-content::before {
+    left: 0;
+    right: auto;
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.dashboard-wrapper .main-wrapper .image-wrapper {
+    width: 55%;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 1s ease-in-out;
+}
+
+.dashboard-wrapper .main-wrapper.right-content .image-wrapper {
+    transform: translateX(30px);
+}
+
+.dashboard-wrapper .main-wrapper.left-content .image-wrapper {
+    transform: translateX(-30px);
+}
+
+.dashboard-wrapper .main-wrapper.right-content.zwe-om .image-wrapper,
+.dashboard-wrapper .main-wrapper.left-content.zwe-om .image-wrapper {
+    transform: translateX(0);
+}
+
+.dashboard-wrapper .main-wrapper .content-wrapper {
+    width: 45%;
+    padding: 0 30px;
+    position: relative;
+    z-index: 1;
+    transform: translateY(20px);
+    transition: 1s ease-in-out;
+}
+
+.dashboard-wrapper .main-wrapper.zwe-om .content-wrapper {
+    transform: translateY(0);
+}
+
+.dashboard-wrapper .main-wrapper .content-wrapper h3 {
+    color: var(--color-tertiary);
+    margin: 0 0 15px;
+    text-align: left;
+    font-size: 24px;
+    line-height: 31.2px;
+}
+
+.dashboard-wrapper .main-wrapper .content-wrapper p {
+    text-align: left;
+    font-size: 17px;
+    line-height: 27.2px;
+    margin: 0 0 20px;
+}
+
+.dashboard-wrapper .main-wrapper .content-wrapper ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dashboard-wrapper .main-wrapper .content-wrapper ul + p {
+    margin-top: 10px;
+}
+
+.dashboard-wrapper .main-wrapper .content-wrapper ul li {
+    padding: 3px 0;
+    display: flex;
+    text-align: left;
+    font-size: 17px;
+    line-height: 25.5px;
+}
+
+.dashboard-wrapper .main-wrapper .content-wrapper ul li .check {
+    height: 16px;
+    width: 8px;
+    border-bottom: 3px solid var(--color-tertiary);
+    border-right: 3px solid var(--color-tertiary);
+    transform: rotate(45deg);
+    margin-right: 13px;
+    display: inline-block;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.dashboard-wrapper .main-wrapper .dashboard-image {
+    border: 5px solid #000;
+    border-radius: 20px;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    min-height: 300px;
+    object-fit: cover;
+    display: block;
+    background: #fff;
+}
+
+/* Comparison — Zoho-highlighted middle column */
+.comparison-table-section {
+    background: #fff;
+}
+
+.comparison-table {
+    margin-top: 70px;
+    overflow-x: auto;
+}
+
+.comparison-table table {
+    width: 100%;
+    border-spacing: 0;
+    background: #fff;
+    word-break: normal;
+}
+
+.comparison-table table tbody td,
+.comparison-table table thead th {
+    padding: 18px;
+    text-align: left;
+    font-size: 17px;
+    line-height: 25.5px;
+    width: 33%;
+}
+
+.comparison-table table thead th {
+    font-size: 24px;
+    line-height: 36px;
+    font-family: Zoho_Puvi_SemiBold, var(--zf-primary-semibold);
+}
+
+.comparison-table table tr td:nth-child(1) {
+    font-family: var(--zf-primary-semibold);
+}
+
+.comparison-table table tbody tr:nth-child(odd) {
+    background-color: #f8f9fc;
+}
+
+.comparison-table table .analytics-dark {
+    background-color: var(--color-secondary);
+}
+
+.comparison-table table .analytics-light {
+    background-color: var(--color-secondary);
+}
+
+.comparison-table table tr td:nth-child(2) {
+    border-left: 2px solid var(--color-primary);
+    border-right: 2px solid var(--color-primary);
+}
+
+.comparison-table table thead th.analytics-light {
+    border-left: 2px solid var(--color-primary);
+    border-right: 2px solid var(--color-primary);
+    border-top: 2px solid var(--color-primary);
+    border-radius: 10px 10px 0 0;
+}
+
+.comparison-table table tr td:nth-child(2).analytics-light.bottom,
+.comparison-table table tr td:nth-child(2).analytics-dark.bottom {
+    border-bottom: 2px solid var(--color-primary);
+    border-radius: 0 0 10px 10px;
+}
+
+/* Excel migration — live split */
+.excel-migration-section {
+    background-color: #f8f9fc;
+}
+
+.excel-migration-section .migration-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.excel-migration-section .migration-wrapper.left-content::before {
+    content: "";
+    position: absolute;
+    width: 871px;
+    height: 674px;
+    z-index: -1;
+    clip-path: polygon(0 var(--p), 100% 0, 100% 100%, 0 78%);
+    background: var(--color-secondary);
+    --p: 116px;
+    border-radius: 30px;
+    left: 0;
+    top: -42px;
+    transform: rotate(180deg);
+}
+
+.excel-migration-section .migration-wrapper .image-wrapper,
+.excel-migration-section .migration-wrapper .content-wrapper {
+    width: 50%;
+}
+
+.excel-migration-section .migration-wrapper .content-wrapper {
+    padding: 0 30px;
+    transform: translateY(20px);
+    transition: 1s ease-in-out;
+}
+
+.excel-migration-section .migration-wrapper.zwe-om .content-wrapper {
+    transform: translateY(0);
+}
+
+.excel-migration-section .migration-wrapper .migration-image {
+    border: 5px solid #00000014;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.excel-migration-section .migration-wrapper .content-wrapper h2 {
+    color: var(--color-tertiary);
+    text-align: left;
+    font-size: 32px;
+    line-height: 40px;
+    margin: 0 0 15px;
+}
+
+.excel-migration-section .migration-subtitle {
+    font-size: 22px;
+    line-height: 1.5;
+    font-family: Zoho_Puvi_SemiBold, var(--zf-primary-semibold);
+    margin-bottom: 20px;
+}
+
+.excel-migration-section .migration-description {
+    font-size: 17px;
+    line-height: 27.2px;
+    margin: 0 0 20px;
+}
+
+.excel-migration-section .migration-steps {
+    margin: 35px 0;
+}
+
+.excel-migration-section .migration-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.excel-migration-section .migration-step .step-icon {
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary) 0, var(--secondary-color) 100%);
+    position: relative;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.excel-migration-section .migration-step .step-icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 6px;
+    height: 10px;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+}
+
+.excel-migration-section .migration-step .step-content h4 {
+    font-size: 18px;
+    line-height: 25.2px;
+    margin: 0;
+    text-align: left;
+    font-family: Zoho_Puvi_SemiBold, var(--zf-primary-semibold);
+}
+
+.excel-migration-section .migration-closing {
+    font-size: 20px;
+    line-height: 32px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    font-family: Zoho_Puvi_SemiBold, var(--zf-primary-semibold);
+    padding: 20px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 8%, transparent) 0, color-mix(in srgb, var(--color-secondary) 40%, transparent) 100%);
+    border-radius: 12px;
+    border-left: 4px solid var(--color-primary);
+}
+
+/* Mid + closing pre-banners */
+.pre-banner-section {
+    padding: 90px 0;
+    text-align: center;
+    background-color: #fff;
+}
+
+.pre-banner-section .content-wrapper h2 {
+    font-family: Zoho_Puvi_Bold;
+    font-size: 32px;
+    line-height: 40px;
+    margin: 0 0 20px;
+}
+
+.pre-banner-section .content-wrapper .title-desc {
+    font-size: 20px;
+    line-height: 32px;
+    margin-bottom: 10px;
+}
+
+/* EB-06 Warm pastel diagonal — closing only (comparison light) */
+.pre-banner-section.light {
+    background-image: linear-gradient(34deg, color-mix(in srgb, var(--color-secondary) 92%, #fff) 25%, color-mix(in srgb, var(--color-primary) 16%, var(--color-secondary)) 56%, color-mix(in srgb, var(--color-primary) 22%, #fff) 73%);
+}
+
+.pre-banner-section.light .content-wrapper h2 {
+    color: #000;
+}
+
+#conclusion.pre-banner-section {
+    background-image: linear-gradient(34deg, color-mix(in srgb, var(--color-secondary) 92%, #fff) 25%, color-mix(in srgb, var(--color-primary) 16%, var(--color-secondary)) 56%, color-mix(in srgb, var(--color-primary) 22%, #fff) 73%);
+    padding: 90px 0;
+    text-align: center;
+}
+
+/* Customer stories placeholder */
+.za-custories-section {
+    padding: 90px 0;
+    background: #fff;
+}
+
+.za-custories-section h2 {
+    margin-bottom: 40px;
+}
+
+.za-custories-data {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.za-custories-data li {
+    background: var(--teritary-bg);
+    border: 1px dashed #c5ced9;
+    border-radius: 12px;
+    padding: 40px 24px;
+    width: calc(33.333% - 14px);
+    min-width: 260px;
+    text-align: center;
+    min-height: 160px;
+}
+
+.za-custories-data .za-custimg {
+    margin-bottom: 16px;
+    min-height: 40px;
+}
+
+.za-custories-data .za-custimg img {
+    max-width: 100%;
+    height: auto;
+}
+
+.za-custories-data h4 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.za-custories-data p {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* FAQ accordion — live 80px section pad */
+.faq-section {
+    background: #fff;
+    padding: 80px 0;
+}
+
+.faq-section .content-wrap {
+    max-width: 940px;
+}
+
+.z-accordian {
+    text-align: left;
+    margin-top: 70px;
+}
+
+.z-accordianBox {
+    border-bottom: 1px solid #ccc;
+}
+
+.z-accordianBox h4 {
+    margin: 0;
+    padding: 25px 40px 25px 0;
+    font-size: 18px;
+    line-height: 25.2px;
+    font-family: Zoho_Puvi_SemiBold, var(--zf-primary-semibold);
+    cursor: pointer;
+    position: relative;
+    text-align: left;
+}
+
+.z-accordianBox h4::before {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    height: 25px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #000;
+}
+
+.z-accordianBox h4.active::before {
+    content: "-";
+    right: 2px;
+}
+
+.z-accordianBox > ul {
+    display: none;
+    margin: 0;
+    padding: 0 40px 25px 0;
+    list-style: none;
+    text-align: left;
+}
+
+.z-accordianBox > ul > li {
+    position: relative;
+    font-size: 17px;
+    line-height: 25.5px;
+    margin-bottom: 8px;
+}
+
+/* Responsive — 1240 · 1080 · 991 · 767 · 565 · 480 · 350 */
+@media (max-width: 1240px) {
+    .dashboard-wrapper .main-wrapper.right-content::before,
+    .dashboard-wrapper .main-wrapper.left-content::before {
+        max-width: 72%;
+    }
+}
+
+@media (max-width: 1080px) {
+    .progress-section .table-wrap {
+        gap: 40px;
+    }
+
+    .banner-section .left-wrapper,
+    .banner-section .right-wrapper {
+        flex: auto;
+        width: 100%;
+        text-align: center;
+    }
+
+    .banner-section .right-wrapper {
+        padding-top: 45px;
+    }
+
+    .banner-section .right-wrapper .bimg {
+        width: 50%;
+        margin: 0 auto;
+    }
+
+    .page-container .act-btn.cal-btn-secondary {
+        margin-inline-start: 0;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 991px) {
+    .page-container h2 { font-size: 26px; line-height: 34px; }
+    .page-container h3 { font-size: 20px; line-height: 28px; }
+    .page-container p,
+    .page-container li { font-size: 15px; line-height: 24px; }
+    .title-desc { font-size: 17px; line-height: 27px; width: 100%; }
+
+    .limits-section .limits-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 40px;
+    }
+
+    .limits-section .limit-item p { font-size: 17px; }
+    .limits-section .limits-closing { font-size: 18px; margin-top: 40px; }
+
+    .dashboard-wrapper .main-wrapper {
+        gap: 30px;
+        padding: 40px 20px;
+        flex-direction: column;
+        background-color: #f8f9fc;
+        margin-top: 20px;
+        border-radius: 12px;
+    }
+
+    .dashboard-wrapper .main-wrapper .image-wrapper,
+    .dashboard-wrapper .main-wrapper .content-wrapper {
+        width: 100%;
+    }
+
+    .dashboard-wrapper .main-wrapper .image-wrapper { order: 1; }
+    .dashboard-wrapper .main-wrapper .content-wrapper { order: 2; }
+
+    .dashboard-wrapper .main-wrapper.left-content::before,
+    .dashboard-wrapper .main-wrapper.right-content::before {
+        display: none;
+    }
+
+    .dashboard-wrapper .header-content {
+        margin-bottom: 40px;
+    }
+
+    .excel-migration-section .migration-wrapper {
+        gap: 30px;
+        padding: 40px 20px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .excel-migration-section .migration-wrapper .image-wrapper,
+    .excel-migration-section .migration-wrapper .content-wrapper {
+        width: 100%;
+    }
+
+    .excel-migration-section .migration-wrapper .image-wrapper { order: 1; }
+    .excel-migration-section .migration-wrapper .content-wrapper { order: 2; }
+
+    .excel-migration-section .migration-wrapper.left-content::before {
+        display: none;
+    }
+
+    .excel-migration-section .migration-wrapper .content-wrapper h2 {
+        text-align: center;
+        font-size: 28px;
+    }
+
+    .excel-migration-section .migration-subtitle {
+        text-align: center;
+        font-size: 20px;
+    }
+
+    .excel-migration-section .migration-description {
+        text-align: center;
+        font-size: 17px;
+    }
+
+    .za-custories-data li {
+        width: calc(50% - 10px);
+    }
+}
+
+@media (max-width: 767px) {
+    .page-container h2 { font-size: 22px; line-height: 30px; }
+    .page-container h3 { font-size: 18px; line-height: 26px; }
+    .p-90 { padding: 50px 0; }
+    .title-desc { font-size: 17px; line-height: 27px; }
+
+    .banner-section .left-wrapper h1 { font-size: 34px; line-height: 42px; }
+    .banner-section .left-wrapper span.comparison-title { font: 20px Zoho_Puvi_Bold; }
+    .banner-section .left-wrapper p { font-size: 17px; line-height: 27px; }
+
+    .progress-section .table-wrap .column.left { width: 100%; }
+    .progress-section .table-wrap .column.right,
+    .progress-section .acc-wrap.current:after,
+    .progress-section .acc-wrap:before {
+        display: none;
+    }
+
+    .progress-section .acc-wrap {
+        padding: 15px 0 0;
+        opacity: 1;
+    }
+
+    .progress-section .acc-wrap ul {
+        opacity: 1;
+        max-height: none;
+    }
+
+    .progress-section .acc-wrap .acc-img {
+        display: block;
+        margin-top: 20px;
+        width: 100%;
+        height: auto;
+    }
+
+    .progress-section .table-wrap {
+        margin-top: 25px;
+    }
+
+    .limits-section .limits-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .limits-section .limit-item p { font-size: 16px; }
+    .limits-section .limits-closing { font-size: 17px; margin-top: 30px; }
+
+    .comparison-table table thead th { font-size: 20px; }
+
+    .za-custories-data li {
+        width: 100%;
+    }
+}
+
+@media (max-width: 565px) {
+    .p-90 { padding: 40px 0; }
+    .banner-section { padding: 90px 0 50px; }
+    .banner-section .left-wrapper h1 { font-size: 27px; line-height: 34px; }
+    .banner-section .left-wrapper p { font-size: 17px; }
+    .banner-section .right-wrapper .bimg { width: 90%; }
+    .limits-section .limit-item p { font-size: 15px; }
+    .limits-section .limits-closing { font-size: 16px; }
+    .excel-migration-section .migration-wrapper .content-wrapper h2 { font-size: 24px; }
+    .excel-migration-section .migration-subtitle { font-size: 18px; }
+    .excel-migration-section .migration-description { font-size: 16px; }
+    .excel-migration-section .migration-step .step-content h4 { font-size: 16px; }
+    .excel-migration-section .migration-closing { font-size: 17px; padding: 15px; }
+    .z-accordianBox h4 { font-size: 16px; }
+    .page-container .act-btn.cal-btn-secondary,
+    .page-container .act-btn.dwnload-btn {
+        margin-inline-start: 0;
+        display: block;
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .comparison-table table thead th {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 350px) {
+    .page-container .cta-btn.act-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}

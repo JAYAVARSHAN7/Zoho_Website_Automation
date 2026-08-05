@@ -1,0 +1,333 @@
+{
+  "version": 2,
+  "description": "Manual page theme palettes for new Web Page Builder runs. Each palette has three theme colours tuned with IxDF color theory (https://ixdf.org/literature/topics/color-theory): primary = heading/accent hue, secondary = high-value tint for hero/section backgrounds, tertiary = deeper shade for checks/bands. Brand CTA #e42527 and testimonial peach/mint/blue stay immutable. Omit palette_id to keep reference-derived colours.",
+  "source": {
+    "theory": "IxDF Color Theory — hue/value/saturation + harmony schemes (monochromatic, analogous, complementary, split-complementary, triadic) and warm/cool temperature",
+    "url": "https://ixdf.org/literature/topics/color-theory"
+  },
+  "token_map": {
+    "primary": "--color-primary",
+    "secondary": "--color-secondary",
+    "tertiary": "--color-tertiary"
+  },
+  "roles": {
+    "primary": "Heading & strong accent — saturated hue with enough value contrast on secondary wash",
+    "secondary": "Soft hero / section backgrounds — high-value tint (readable dark body text)",
+    "tertiary": "Deep support — checks, strong headings, gradient mid-stops"
+  },
+  "immutable": {
+    "brand_cta": "#e42527",
+    "notes": "Never replace --color-brand-cta / --primary-btn-color or testimonial card pastels with palette colours."
+  },
+  "palettes": [
+    {
+      "id": "P-01",
+      "name": "ocean-blue",
+      "label": "Ocean Blue",
+      "scheme": "monochromatic",
+      "temperature": "cool",
+      "primary": "#008EF5",
+      "secondary": "#E8F4FC",
+      "tertiary": "#0052A3"
+    },
+    {
+      "id": "P-02",
+      "name": "peach-red",
+      "label": "Peach Red",
+      "scheme": "monochromatic",
+      "temperature": "warm",
+      "primary": "#d83d3e",
+      "secondary": "#fef2f2",
+      "tertiary": "#b91c1c"
+    },
+    {
+      "id": "P-03",
+      "name": "violet-dual",
+      "label": "Violet Dual",
+      "scheme": "analogous",
+      "temperature": "cool",
+      "primary": "#9914FF",
+      "secondary": "#F5EBFF",
+      "tertiary": "#5B6CFF"
+    },
+    {
+      "id": "P-04",
+      "name": "teal-bi",
+      "label": "Teal BI",
+      "scheme": "monochromatic",
+      "temperature": "cool",
+      "primary": "#0e7490",
+      "secondary": "#e6f7f5",
+      "tertiary": "#053643"
+    },
+    {
+      "id": "P-05",
+      "name": "soft-cyan",
+      "label": "Soft Cyan",
+      "scheme": "monochromatic",
+      "temperature": "cool",
+      "primary": "#03a9f5",
+      "secondary": "#e0f7fa",
+      "tertiary": "#0288d1"
+    },
+    {
+      "id": "P-06",
+      "name": "indigo-deep",
+      "label": "Indigo Deep",
+      "scheme": "monochromatic",
+      "temperature": "cool",
+      "primary": "#504acd",
+      "secondary": "#eef0ff",
+      "tertiary": "#1007bf"
+    },
+    {
+      "id": "P-07",
+      "name": "mint-green",
+      "label": "Mint Green",
+      "scheme": "monochromatic",
+      "temperature": "cool",
+      "primary": "#0CB24B",
+      "secondary": "#e8f8ef",
+      "tertiary": "#067a32"
+    },
+    {
+      "id": "P-08",
+      "name": "amber-gold",
+      "label": "Amber Gold",
+      "scheme": "monochromatic",
+      "temperature": "warm",
+      "primary": "#eca91c",
+      "secondary": "#fff8e8",
+      "tertiary": "#c4860a"
+    },
+    {
+      "id": "P-09",
+      "name": "slate-navy",
+      "label": "Slate Navy",
+      "scheme": "monochromatic",
+      "temperature": "cool",
+      "primary": "#1a3c6e",
+      "secondary": "#eff1f5",
+      "tertiary": "#121621"
+    },
+    {
+      "id": "P-10",
+      "name": "coral-rose",
+      "label": "Coral Rose",
+      "scheme": "monochromatic",
+      "temperature": "warm",
+      "primary": "#FE95B0",
+      "secondary": "#fff0f4",
+      "tertiary": "#e85a7a"
+    },
+    {
+      "id": "P-11",
+      "name": "azure-mono",
+      "label": "Azure Mono",
+      "scheme": "monochromatic",
+      "temperature": "cool",
+      "notes": "One blue hue — tint bg + shade heading (IxDF monochromatic)",
+      "primary": "#2563EB",
+      "secondary": "#EFF6FF",
+      "tertiary": "#1E3A8A"
+    },
+    {
+      "id": "P-12",
+      "name": "forest-mono",
+      "label": "Forest Mono",
+      "scheme": "monochromatic",
+      "temperature": "cool",
+      "notes": "Deep green family — calm, nature (monochromatic)",
+      "primary": "#15803D",
+      "secondary": "#F0FDF4",
+      "tertiary": "#14532D"
+    },
+    {
+      "id": "P-13",
+      "name": "sunset-analogous",
+      "label": "Sunset Analogous",
+      "scheme": "analogous",
+      "temperature": "warm",
+      "notes": "Orange · amber · peach neighbours on the wheel",
+      "primary": "#EA580C",
+      "secondary": "#FFF7ED",
+      "tertiary": "#C2410C"
+    },
+    {
+      "id": "P-14",
+      "name": "lagoon-analogous",
+      "label": "Lagoon Analogous",
+      "scheme": "analogous",
+      "temperature": "cool",
+      "notes": "Blue-green · teal · cyan side-by-side",
+      "primary": "#0D9488",
+      "secondary": "#F0FDFA",
+      "tertiary": "#115E59"
+    },
+    {
+      "id": "P-15",
+      "name": "berry-analogous",
+      "label": "Berry Analogous",
+      "scheme": "analogous",
+      "temperature": "warm",
+      "notes": "Magenta · violet · rose neighbours",
+      "primary": "#C026D3",
+      "secondary": "#FDF4FF",
+      "tertiary": "#86198F"
+    },
+    {
+      "id": "P-16",
+      "name": "sky-analogous",
+      "label": "Sky Analogous",
+      "scheme": "analogous",
+      "temperature": "cool",
+      "notes": "Blue · sky · periwinkle neighbours",
+      "primary": "#3B82F6",
+      "secondary": "#F0F7FF",
+      "tertiary": "#1D4ED8"
+    },
+    {
+      "id": "P-17",
+      "name": "blue-orange-comp",
+      "label": "Blue–Orange Comp",
+      "scheme": "complementary",
+      "temperature": "mixed",
+      "notes": "Opposite pair softened: cool blue heading on warm peach wash",
+      "primary": "#1D4ED8",
+      "secondary": "#FFF4E8",
+      "tertiary": "#C2410C"
+    },
+    {
+      "id": "P-18",
+      "name": "purple-gold-comp",
+      "label": "Purple–Gold Comp",
+      "scheme": "complementary",
+      "temperature": "mixed",
+      "notes": "Violet accent on soft gold wash — high contrast, soft bg",
+      "primary": "#7C3AED",
+      "secondary": "#FFFBEB",
+      "tertiary": "#B45309"
+    },
+    {
+      "id": "P-19",
+      "name": "teal-coral-split",
+      "label": "Teal–Coral Split",
+      "scheme": "split-complementary",
+      "temperature": "mixed",
+      "notes": "Teal dominant + coral support (split-comp softens harsh opposites)",
+      "primary": "#0F766E",
+      "secondary": "#FFF1F2",
+      "tertiary": "#BE123C"
+    },
+    {
+      "id": "P-20",
+      "name": "green-magenta-split",
+      "label": "Green–Magenta Split",
+      "scheme": "split-complementary",
+      "temperature": "mixed",
+      "notes": "Fresh green heading on soft magenta wash",
+      "primary": "#16A34A",
+      "secondary": "#FDF2F8",
+      "tertiary": "#9D174D"
+    },
+    {
+      "id": "P-21",
+      "name": "royal-split",
+      "label": "Royal Split",
+      "scheme": "split-complementary",
+      "temperature": "mixed",
+      "notes": "Royal blue + soft amber support",
+      "primary": "#1E40AF",
+      "secondary": "#FFFBEB",
+      "tertiary": "#D97706"
+    },
+    {
+      "id": "P-22",
+      "name": "triadic-citrus",
+      "label": "Triadic Citrus",
+      "scheme": "triadic",
+      "temperature": "warm",
+      "notes": "Yellow-green · coral · soft lemon — 120° harmony, one dominant",
+      "primary": "#65A30D",
+      "secondary": "#FEFCE8",
+      "tertiary": "#E11D48"
+    },
+    {
+      "id": "P-23",
+      "name": "triadic-jewel",
+      "label": "Triadic Jewel",
+      "scheme": "triadic",
+      "temperature": "cool",
+      "notes": "Sapphire · emerald tip · soft lilac wash",
+      "primary": "#4F46E5",
+      "secondary": "#F5F3FF",
+      "tertiary": "#059669"
+    },
+    {
+      "id": "P-24",
+      "name": "warm-ember",
+      "label": "Warm Ember",
+      "scheme": "analogous",
+      "temperature": "warm",
+      "notes": "Warm temperature — passion/energy (IxDF warm half)",
+      "primary": "#DC2626",
+      "secondary": "#FEF2F2",
+      "tertiary": "#9A3412"
+    },
+    {
+      "id": "P-25",
+      "name": "cool-glacier",
+      "label": "Cool Glacier",
+      "scheme": "analogous",
+      "temperature": "cool",
+      "notes": "Cool temperature — calm/trust (IxDF cool half)",
+      "primary": "#0284C7",
+      "secondary": "#F0F9FF",
+      "tertiary": "#0C4A6E"
+    },
+    {
+      "id": "P-26",
+      "name": "plum-mono",
+      "label": "Plum Mono",
+      "scheme": "monochromatic",
+      "temperature": "cool",
+      "notes": "Single plum hue — tint bg, shade headings",
+      "primary": "#7E22CE",
+      "secondary": "#FAF5FF",
+      "tertiary": "#581C87"
+    },
+    {
+      "id": "P-27",
+      "name": "copper-warm",
+      "label": "Copper Warm",
+      "scheme": "analogous",
+      "temperature": "warm",
+      "notes": "Copper · bronze · cream sand",
+      "primary": "#B45309",
+      "secondary": "#FFF7ED",
+      "tertiary": "#7C2D12"
+    },
+    {
+      "id": "P-28",
+      "name": "seafoam-cool",
+      "label": "Seafoam Cool",
+      "scheme": "monochromatic",
+      "temperature": "cool",
+      "notes": "Soft seafoam — soothing cool mono",
+      "primary": "#14B8A6",
+      "secondary": "#F0FDFA",
+      "tertiary": "#0F766E"
+    },
+    {
+      "id": "P-29",
+      "name": "sand-neutral",
+      "label": "Sand Neutral",
+      "scheme": "monochromatic",
+      "temperature": "warm",
+      "notes": "Warm neutral sand — soft bg, ink headings",
+      "primary": "#78716C",
+      "secondary": "#FAFAF9",
+      "tertiary": "#44403C"
+    }
+  ]
+}

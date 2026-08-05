@@ -10,6 +10,9 @@ import { parseMultipart } from './multipart.js';
 import { extractDocx } from '../../z_workflow/scripts/extract-docx.mjs';
 import { createZip } from './zip.js';
 import { buildDownloadEntries, rewriteSitesUrls } from './download-package.js';
+import { loadPagePalettes, resolvePalette } from './palettes.js';
+import { loadPageTemplates, resolvePageTemplate } from './page-templates.js';
+import { lookupLiveTemplate, registerTemplateFromInput } from './template-register.js';
 
 const OUTPUT_ROOT = path.join(config.pipelineRoot, 'output');
 const CODE_FILES = ['index.html', 'style.css', 'script.js'];
@@ -47,24 +50,101 @@ export function registerApiRoutes(app) {
   const api = express.Router();
   api.use(requireAuth);
 
+  // ── Page colour palettes (new-build picker) ──────────────────
+  api.get('/palettes', (_req, res) => {
+    res.json(loadPagePalettes());
+  });
+
+  // ── Webtemplate archetype catalogue (new-build picker) ───────
+  api.get('/templates', (_req, res) => {
+    res.json(loadPageTemplates());
+  });
+
+  // ── Template integration: lookup live URL (no write) ─────────
+  api.get('/templates/lookup', (req, res) => {
+    const url = String(req.query?.url || '').trim();
+    if (!url) {
+      return res.status(400).json({ error: 'invalid_url', message: 'Provide ?url= with a live marketing page URL.' });
+    }
+    try {
+      res.json(lookupLiveTemplate(url));
+    } catch (err) {
+      const status = err.code === 'writer_url_not_allowed' ? 400 : 400;
+      res.status(status).json({ error: err.code || 'lookup_failed', message: err.message });
+    }
+  });
+
+  // ── Template integration: one-shot register clone architecture ─
+  // Accepts live marketing URL OR Writer URL (extract → match live → register).
+  api.post('/templates/register', async (req, res) => {
+    const url = String(req.body?.url || '').trim();
+    if (!url) {
+      return res.status(400).json({
+        error: 'invalid_url',
+        message: 'Paste a live Zoho Analytics page URL or a Writer document URL.'
+      });
+    }
+    try {
+      const result = await registerTemplateFromInput(url, {
+        user: req.user,
+        name: req.body?.name || undefined,
+        id: req.body?.id || undefined,
+        slug: req.body?.slug || undefined
+      });
+      return res.json(result);
+    } catch (err) {
+      console.error('[templates/register]', err?.code || err?.name, err?.message);
+      if (err?.stack) console.error(err.stack.split('\n').slice(0, 6).join('\n'));
+      const status =
+        err.code === 'live_fetch_failed' ||
+        err.code === 'no_sections' ||
+        err.code === 'clone_probe_failed'
+          ? 502
+          : err.code === 'writer_api_auth' || err.code === 'auth_required'
+            ? 401
+            : 400;
+      return res.status(status).json({
+        error: err.code || 'register_failed',
+        message: err.message || 'Registration failed',
+        steps: err.steps || undefined,
+        candidates: err.candidates || undefined,
+        archetype: err.archetype || undefined
+      });
+    }
+  });
+
   // ── New build ────────────────────────────────────────────────
   api.post('/runs', (req, res) => {
-    const { writer_doc_url, trusted_brands, report_slider, template_id } = req.body || {};
+    const { writer_doc_url, trusted_brands, report_slider, template_id, palette_id } = req.body || {};
     if (!writer_doc_url || !isWriterUrl(writer_doc_url)) {
       return res.status(400).json({ error: 'invalid_writer_url', message: 'Provide a writer.zoho.* document URL.' });
     }
+    const resolvedTpl = resolvePageTemplate(template_id || null);
+    if (template_id && !resolvedTpl) {
+      return res.status(400).json({
+        error: 'invalid_template_id',
+        message: `Unknown template_id "${template_id}". Use a catalogue id from GET /api/templates.`
+      });
+    }
+    // Clone architecture: never accept a colour palette or inject checkboxes —
+    // live page already has brands / counts / report-slider; injecting strips them.
+    const cloneMode = resolvedTpl?.mode === 'clone_webtemplate';
+    const resolvedPalette = cloneMode ? null : resolvePalette(palette_id || null);
     const run = Runs.create({
       user_id: req.user.id,
       writer_doc_url,
-      trusted_brands: trusted_brands === true,
-      report_slider: report_slider === true,
-      template_id: template_id || null
+      trusted_brands: cloneMode ? false : trusted_brands === true,
+      report_slider: cloneMode ? false : report_slider === true,
+      template_id: resolvedTpl?.archetype || null,
+      palette_id: resolvedPalette?.id || null
     });
     RunEvents.append(run.id, 'system', 'run_created', {
       writer_doc_url,
       trusted_brands: run.trusted_brands,
       report_slider: run.report_slider,
-      template_id: run.template_id
+      template_id: run.template_id,
+      palette_id: run.palette_id,
+      structure_mode: resolvedTpl?.mode || 'compose'
     });
     // Kick off async; console streams via SSE.
     setImmediate(() => startRun(run.id));
@@ -90,7 +170,7 @@ export function registerApiRoutes(app) {
 
   // ── DOCX file upload build ───────────────────────────────
   // POST /api/runs/docx  multipart/form-data  field: "docx"
-  // Optional text fields: trusted_brands ("true"), report_slider ("true"), doc_title
+  // Optional text fields: trusted_brands ("true"), report_slider ("true"), palette_id, doc_title
   api.post('/runs/docx', async (req, res) => {
     try {
       const upload = await parseMultipart(req, { maxBytes: 52_428_800 });
@@ -102,6 +182,17 @@ export function registerApiRoutes(app) {
       const trusted_brands = upload.fields?.trusted_brands === 'true';
       const report_slider = upload.fields?.report_slider === 'true';
       const template_id = upload.fields?.template_id || null;
+      const resolvedTpl = resolvePageTemplate(template_id);
+      if (template_id && !resolvedTpl) {
+        return res.status(400).json({
+          error: 'invalid_template_id',
+          message: `Unknown template_id "${template_id}". Use a catalogue id from GET /api/templates.`
+        });
+      }
+      const cloneMode = resolvedTpl?.mode === 'clone_webtemplate';
+      const resolvedPalette = cloneMode
+        ? null
+        : resolvePalette(upload.fields?.palette_id || null);
       const docTitle = upload.fields?.doc_title || path.basename(upload.originalname, '.docx');
 
       // Write the uploaded buffer to a temp file for extraction
@@ -114,16 +205,19 @@ export function registerApiRoutes(app) {
       const run = Runs.create({
         user_id: req.user.id,
         writer_doc_url: `docx://${upload.originalname}`,
-        trusted_brands,
-        report_slider,
-        template_id
+        trusted_brands: cloneMode ? false : trusted_brands,
+        report_slider: cloneMode ? false : report_slider,
+        template_id: resolvedTpl?.archetype || null,
+        palette_id: resolvedPalette?.id || null
       });
       RunEvents.append(run.id, 'system', 'run_created', {
         writer_doc_url: `docx://${upload.originalname}`,
         source: 'docx_upload',
         trusted_brands,
         report_slider,
-        template_id
+        template_id: run.template_id,
+        palette_id: run.palette_id,
+        structure_mode: resolvedTpl?.mode || 'compose'
       });
 
       // Extract DOCX in-process (fast, no browser) → briefs/<slug>.txt

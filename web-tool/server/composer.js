@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { config } from './config.js';
+import { applyPaletteToCss } from './palettes.js';
 
 // ── Phase 1 / 2 / 6 composer ───────────────────────────────────
 // IMPORTANT: page composition (design tokens -> blueprint -> writing the 3
@@ -39,7 +40,7 @@ function compositeUsesDashboardZigzag(composite) {
 }
 
 /** Build the exact instruction the agent must follow (mirrors the workflow). */
-export function buildComposerPrompt({ slug, briefFile, revise, archetype, composite, trustedBrands, reportSlider, endBanner }) {
+export function buildComposerPrompt({ slug, briefFile, revise, archetype, composite, trustedBrands, reportSlider, endBanner, palette }) {
   const base = [
     'You are the Zoho Web Page Builder agent operating inside the Web-pages repo.',
     'Follow z_workflow/AGENT-PROJECT-WORKFLOW.md (Phases 1, 2, 6), z_workflow/Rulesbook.md,',
@@ -53,6 +54,10 @@ export function buildComposerPrompt({ slug, briefFile, revise, archetype, compos
     `Write exactly three files into output/${slug}/: index.html, style.css, script.js.`,
     'Link ../../source/zohocustom.css + ../../source/product.css. Images from',
     'https://prezohoweb.zoho.com/ with <!-- TODO: replace with final asset --> markers.',
+    'PLACEHOLDER IMG SIZE (mandatory): prezohoweb has NO intrinsic dimensions — never use',
+    '  width="100%" alone or height:auto without min-height. Every content <img> needs NUMERIC',
+    '  width AND height attrs (e.g. width="720" height="405") PLUS CSS min-height (dashboard ≥300px,',
+    '  migration-image ≥360px, aspect-ratio + object-fit:cover). Otherwise the box collapses to a thin strip.',
     'Nav/footer are comment placeholders only. Include the CTA visibility override.',
     'CTA LABELS: every string in section-composites.json → cta_strings_required MUST appear',
     'as visible button text (a.cta-btn.act-btn OR a.act-btn.cal-btn-secondary / .dwnload-btn).',
@@ -64,6 +69,32 @@ export function buildComposerPrompt({ slug, briefFile, revise, archetype, compos
     'Update z_workflow/state.json phase_1 / phase_2 / phase_6 as you go.',
     'Do NOT run validate:output — the tool does that afterward.'
   ];
+
+  if (palette?.id && !revise) {
+    base.push('');
+    base.push('PAGE COLOUR PALETTE (mandatory — user-selected for this NEW build):');
+    base.push(`- Selected: ${palette.id} · ${palette.label} (${palette.name})`);
+    base.push(`- primary   → --color-primary:   ${palette.primary}`);
+    base.push(`- secondary → --color-secondary: ${palette.secondary}`);
+    base.push(`- tertiary  → --color-tertiary:  ${palette.tertiary}`);
+    base.push('- Write these into state.json → phase_1.design_tokens AND :root in style.css.');
+    base.push('- REPLACE theme hexes from the matched reference / archetype gold CSS with these three colours.');
+    base.push('- Apply to hero backgrounds, section washes, value bands, soft radials, and end-banner');
+    base.push('  treatments that use var(--color-primary) / var(--color-secondary) (e.g. EB-01, EB-04).');
+    base.push('- Same archetype structure/BEM still applies — only the THEME COLOURS are overridden.');
+    base.push('- Do NOT invent alternate primaries from the reference folder when a palette is selected.');
+    base.push(`- IMMUTABLE: --color-brand-cta / --primary-btn-color stay ${palette.brand_cta || '#e42527'};`);
+    base.push('  testimonial peach/mint/blue card tokens stay fixed (Rulesbook §2.2.1 / §2.2.2).');
+    base.push('- Hardcoded archetype hero hexes (e.g. Firebird peach, Shopify cream) MUST be remapped:');
+    base.push(`  soft hero/bg → ${palette.secondary}; strong band/accent → ${palette.primary}; mid → ${palette.tertiary}.`);
+    base.push('- SPREADSHEET / GOLD SNIPPET COLOUR OVERRIDES (palette wins over live cream/gold/peach):');
+    base.push(`  · Zigzag cream panels #fef8eb → background: var(--color-secondary)  (NOT literal #fef8eb)`);
+    base.push(`  · Comparison Zoho col #eca91c borders + #fff6e2/#fffbf3 cells → var(--color-primary) / var(--color-secondary)`);
+    base.push(`  · Closing peach gradient EB-06 → soft wash from palette secondary+primary (no yellow/pink rgba)`);
+    base.push(`  · Migration cream ::before #fef8eb → var(--color-secondary)`);
+    base.push('  · Keep black #000 image borders and brand-red CTAs unchanged.');
+    base.push('- The pipeline also remaps leftover gold hexes after compose — still write vars yourself.');
+  }
 
   const hasTabsection = Boolean(
     composite?.section_order?.some((s) => s.class === 'tabsection' || s.type === 'toc-content')
@@ -109,6 +140,15 @@ export function buildComposerPrompt({ slug, briefFile, revise, archetype, compos
       composite.section_order.forEach((s, i) => {
         if (reportSlider && (s.class === 'reported-section' || s.type === 'recognition')) {
           base.push(`  ${i + 1}. ${s.type}: SKIP — pipeline injects .reported-section (report slider)`);
+          return;
+        }
+        if (
+          s.source_type === 'inject' &&
+          (s.class === 'testimonials-section' || s.type === 'testimonials')
+        ) {
+          base.push(
+            `  ${i + 1}. ${s.type}: SKIP — pipeline injects .testimonials-section (customer stories content placeholders)`
+          );
           return;
         }
         const id = s.id ? ` id="${s.id}"` : '';
@@ -160,6 +200,10 @@ export function buildComposerPrompt({ slug, briefFile, revise, archetype, compos
       base.push('MANDATORY CSS (paste into style.css — inventory validates these):');
       for (const rule of composite.mandatory_css) {
         base.push(`  ${rule}`);
+      }
+      if (palette?.id) {
+        base.push('PAGE PALETTE is on — mandatory_css already uses var(--color-*). Do NOT replace those');
+        base.push('  vars with literal cream #fef8eb, gold #eca91c, or peach rgba gradients.');
       }
     }
     if (composite.cta_strings_required?.length) {
@@ -336,7 +380,12 @@ export function buildComposerPrompt({ slug, briefFile, revise, archetype, compos
     base.push('Gold CSS: https://www.zohowebstatic.com/sites/zweb/css/translation/analytics/40836.css');
     base.push('Gold CSS snippet (COPY wholesale into style.css): z_workflow/gold-snippets/spreadsheet-reporting-layout.css');
     base.push('Gold output: output/excel-spreadsheet-reporting-lp-3/');
-    base.push('Do NOT use testing-3 clip-path / 55% zigzag panels — use cream #fef8eb 871×570 cards from the snippet.');
+    if (palette?.id) {
+      base.push('Do NOT use testing-3 clip-path / 55% zigzag panels — use cream CARD SHAPE from the snippet,');
+      base.push(`  but fill with var(--color-secondary) (${palette.secondary}) — palette overrides literal #fef8eb.`);
+    } else {
+      base.push('Do NOT use testing-3 clip-path / 55% zigzag panels — use cream #fef8eb 871×570 cards from the snippet.');
+    }
     base.push('');
     base.push('1) .progress-section — accordion + image panel (NEVER .progress-timeline / .progress-card):');
     base.push('   <div class="table-wrap"><div class="column left"><div class="text-wrapper">');
@@ -351,18 +400,43 @@ export function buildComposerPrompt({ slug, briefFile, revise, archetype, compos
     base.push('2) .limits-section — .limits-grid > .limit-item > p ×6 + p.limits-closing (not <ul><li>).');
     base.push('');
     base.push('3) .dashboard-wrapper — zigzag .main-wrapper; each li = <span class="check"></span> text;');
-    base.push('   cream cards: isolation:isolate; ::before #fef8eb 871×570 radius 30px z-index:0 (NEVER -1);');
-    base.push('   image/content z-index:1; img.dashboard-image border 5px #000 radius 20px.');
+    if (palette?.id) {
+      base.push(`   soft cards: isolation:isolate; ::before var(--color-secondary) 871×570 radius 30px z-index:0 (NEVER -1);`);
+      base.push(`   checks/accents: var(--color-tertiary) or var(--color-primary) — NOT #1644b3 / #eca91c.`);
+    } else {
+      base.push('   cream cards: isolation:isolate; ::before #fef8eb 871×570 radius 30px z-index:0 (NEVER -1);');
+    }
+    base.push('   image/content z-index:1; img.dashboard-image border 5px #000 radius 20px');
+    base.push('   width="720" height="405" + CSS min-height:300px; aspect-ratio:16/9; object-fit:cover.');
     base.push('');
     base.push('4) .comparison-table-section — column ORDER Features | Zoho Analytics | Excel;');
-    base.push('   .comparison-table > table; th/td.analytics-light + td.analytics-dark; Zoho col gold border #eca91c.');
+    if (palette?.id) {
+      base.push('   .comparison-table > table; th/td.analytics-light + td.analytics-dark;');
+      base.push(`   Zoho col border var(--color-primary); cell fills var(--color-secondary) (NOT #eca91c / #fff6e2).`);
+    } else {
+      base.push('   .comparison-table > table; th/td.analytics-light + td.analytics-dark; Zoho col gold border #eca91c.');
+    }
     base.push('');
     base.push('5) .excel-migration-section — .migration-wrapper.left-content > image + content;');
     base.push('   .migration-steps > .migration-step > .step-icon + .step-content > h4 (not bare <ul><li>).');
+    base.push('   IMG: <img class="bimg migration-image" src="https://prezohoweb.zoho.com/" width="720" height="480"');
+    base.push('        alt="…"> — NEVER width="100%" without height. CSS: min-height:360px; aspect-ratio:3/2; object-fit:cover.');
+    base.push('   FORBIDDEN: .migration-wrapper::before / left-content::before soft rose/cream/clip-path panels behind the image.');
+    base.push('   No decorative background blob — image placeholder box only on the section bg (#f8f9fc / white).');
+    base.push('');
+    base.push('5b) CUSTOMER STORIES — pipeline-injected (do NOT compose empty za-custories overall placeholders):');
+    base.push('   Do NOT emit .za-custories-section with empty &nbsp; cards.');
+    base.push('   Do NOT invent hollow overall placeholder shells for testimonials.');
+    base.push('   Server injects .testimonials-section marquee with CONTENT placeholders (quotes/names + prezohoweb photos).');
+    base.push('   Skip composing testimonials/customer-stories section entirely when brief has Customer stories.');
     base.push('');
     base.push('6) Mid .pre-banner-section AFTER migration: h2 \"Switch to Zoho Analytics today!\"');
     base.push('   primary \"Sign up for free\" (.cta-btn.act-btn) + \"Get a personalized Demo\" (.dwnload-btn).');
-    base.push('7) Closing #conclusion.pre-banner-section.light — peach gradient 34deg (EB-06).');
+    if (palette?.id) {
+      base.push('7) Closing #conclusion.pre-banner-section.light — palette soft wash (34deg), NOT peach yellow/pink.');
+    } else {
+      base.push('7) Closing #conclusion.pre-banner-section.light — peach gradient 34deg (EB-06).');
+    }
     base.push('   primary \"Start your free trial today!\" (.cta-btn.act-btn) + \"Sign up for free\" (.dwnload-btn).');
     base.push('CTA ANTI-PATTERN: ❌ same \"Try Zoho Analytics for free\" on hero + mid + closing.');
     base.push('Hero keeps \"Try Zoho Analytics for free\" + \"Watch demo\" only.');
@@ -468,9 +542,19 @@ export function buildComposerPrompt({ slug, briefFile, revise, archetype, compos
     } else {
       base.push('- Text on this band is DARK — keep headings readable on the light wash');
     }
+    let skeleton = endBanner.css_skeleton || '';
+    if (palette?.id && skeleton) {
+      const remapped = applyPaletteToCss(
+        `#conclusion.pre-banner-section {\n${skeleton}\n}`,
+        palette
+      );
+      const m = remapped.css.match(/\{([\s\S]*)\}\s*$/);
+      if (m) skeleton = m[1].trim();
+      base.push('- PAGE PALETTE is on — tint this closing band with palette tokens (no leftover peach/gold hexes).');
+    }
     base.push('- Copy this CSS skeleton onto #conclusion.pre-banner-section (adapt tokens; keep fingerprints distinct from hero):');
     base.push('```css');
-    base.push(`#conclusion.pre-banner-section {\n${endBanner.css_skeleton}\n}`);
+    base.push(`#conclusion.pre-banner-section {\n${skeleton}\n}`);
     base.push('```');
     base.push('- Never default every build to blue-shadow-with-texture.png — only use it when this selected type is EB-01');
   } else {
@@ -493,12 +577,109 @@ export function buildComposerPrompt({ slug, briefFile, revise, archetype, compos
 }
 
 /**
+ * Clone-fill prompt: live DOM/CSS/JS already written — only swap Writer copy.
+ */
+export function buildCloneFillPrompt({ slug, briefFile, revise, archetype, composite, cloneSourceUrl, writerSkeleton }) {
+  const base = [
+    'You are the Zoho Web Page Builder agent on the CLONE_WEBTEMPLATE pipeline.',
+    'structure_mode is clone_webtemplate — this is NOT structure-first compose.',
+    'The live webtemplate has ALREADY been cloned into the output folder.',
+    '',
+    `Brief file (ONLY copy source): ${briefFile}`,
+    `Cloned files (already on disk): output/${slug}/index.html, style.css, script.js`,
+    `Live source URL: ${cloneSourceUrl || 'n/a'}`,
+    archetype ? `Archetype (forced): ${archetype}` : '',
+    '',
+    'YOUR JOB — copy fill only:',
+    '1. Read the Writer brief and the existing output HTML.',
+    '2. REPLACE visible text (headings, paragraphs, list items, CTA labels, FAQ Q&A) with brief copy.',
+    '3. KEEP every BEM class, nesting, banner treatment, image src, background-image, and layout.',
+    '4. KEEP live image/banner URLs exactly as cloned — do NOT swap to prezohoweb placeholders.',
+    '5. Do NOT rebuild sections from scratch. Do NOT invent new sections. Do NOT change style.css theme colours.',
+    '5b. NEVER change <link> / <script> paths in <head>/<body> — keep exactly:',
+    '    ../../source/zohocustom.css · ../../source/product.css · ./style.css · ./script.js',
+    '    (Do not absolutize them to www.zoho.com — that breaks local CSS and CSS-backed images.)',
+    '5c. Do NOT add/remove Trusted Brands (.za-brandsCounts / .marquee-wrapper / .za-counts-section) — clone keeps live bands; injects are OFF.',
+    '5d. Keep .sticky-section / .scroll-card markup intact — dashboard stack motion needs those classes.',
+    '5e. Keep empty .report-slider + .rating-table shells — cloned JS hydrates them; do not delete reported-section.',
+    '6. Nav/footer must stay comment placeholders only (already stripped).',
+    '7. If brief has fewer blocks than the clone (e.g. fewer FAQ / zigzag rows), remove surplus cloned blocks.',
+    '8. If brief has more blocks, duplicate an existing cloned block pattern and fill copy.',
+    '9. Update z_workflow/state.json phase_6 only (mark clone_fill done). Skip Phase 1 palette work.',
+    '10. Do NOT run validate:output — the tool does that afterward.',
+    'NO FOCUS RINGS: keep outline:none on interactive controls if you touch CSS.',
+    'NO COLOUR PALETTE: never remap theme hexes on this path.'
+  ].filter(Boolean);
+
+  if (writerSkeleton?.length) {
+    base.push('');
+    base.push('Writer document skeleton (map brief into these slots on the cloned page):');
+    writerSkeleton.forEach((line, i) => base.push(`  ${i + 1}. ${line}`));
+  }
+
+  if (composite?.section_order?.length) {
+    base.push('');
+    base.push('Expected BEM section classes (already present in clone — do not rename):');
+    composite.section_order.forEach((s, i) => {
+      base.push(`  ${i + 1}. ${s.type} · class=${s.class}`);
+    });
+  }
+
+  if (revise) {
+    base.push('');
+    if (revise.scope === 'section' && revise.section_name) {
+      base.push(`REVISE (section-scoped): rewrite ONLY the "${revise.section_name}" section copy; keep structure.`);
+    } else {
+      base.push('REVISE (general): apply this change; keep cloned structure/images.');
+    }
+    base.push(`REVISE instruction: ${revise.instruction}`);
+  }
+
+  return base.join('\n');
+}
+
+/**
+ * Run clone-fill agent after cloneWebtemplateToOutput has written files.
+ */
+export function runCloneFill({ slug, briefFile, revise, archetype, composite, cloneSourceUrl, writerSkeleton, onLog }) {
+  return new Promise((resolve) => {
+    const prompt = buildCloneFillPrompt({
+      slug,
+      briefFile,
+      revise,
+      archetype,
+      composite,
+      cloneSourceUrl,
+      writerSkeleton
+    });
+
+    if (!config.composerSpawn) {
+      onLog?.(
+        'No COMPOSER_CMD configured. Clone DOM is on disk; copy-fill is agent work and cannot run automatically.'
+      );
+      onLog?.('Clone-fill context for a human/agent:');
+      onLog?.(prompt);
+      return resolve({
+        ok: false,
+        manual: true,
+        reason:
+          'manual_compose_required: set COMPOSER_CMD so the tool can fill Writer copy into the cloned page, ' +
+          'or edit output/' + slug + '/ by hand then Revise.'
+      });
+    }
+
+    onLog?.(`Invoking clone-fill: ${config.composerSpawn.label}`);
+    runComposerProcess({ prompt, slug, onLog }).then(resolve);
+  });
+}
+
+/**
  * Run the external composer command.
  * @returns {Promise<{ok:boolean, reason?:string, manual?:boolean}>}
  */
-export function runComposer({ slug, briefFile, revise, archetype, composite, trustedBrands, reportSlider, endBanner, onLog }) {
+export function runComposer({ slug, briefFile, revise, archetype, composite, trustedBrands, reportSlider, endBanner, palette, onLog }) {
   return new Promise((resolve) => {
-    const prompt = buildComposerPrompt({ slug, briefFile, revise, archetype, composite, trustedBrands, reportSlider, endBanner });
+    const prompt = buildComposerPrompt({ slug, briefFile, revise, archetype, composite, trustedBrands, reportSlider, endBanner, palette });
 
     if (!config.composerSpawn) {
       onLog?.(

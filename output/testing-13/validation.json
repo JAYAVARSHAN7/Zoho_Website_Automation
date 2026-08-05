@@ -1,0 +1,105 @@
+{
+  "pass": false,
+  "output_dir": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\output\\testing-13",
+  "slug": "testing-13",
+  "archetype": "dashboard-examples-landing-sales",
+  "inventory": {
+    "example_row": 0,
+    "impl_step": 0,
+    "feature_block": 0,
+    "persona_block": 0,
+    "benefit_block": 0,
+    "za_inner_testimonials": 0,
+    "z_accordian_box": 5,
+    "cont_sec": 0,
+    "banner": 3,
+    "tabsection": 0,
+    "faq_section": 1,
+    "cta_button_count": 2,
+    "cta_texts": [
+      "Build Sales Dashboards Now",
+      "START FOR FREE"
+    ],
+    "h1_count": 1,
+    "has_page_container": true,
+    "has_nav_placeholder": false,
+    "has_footer_placeholder": true,
+    "has_zoho_placeholder": false,
+    "has_placehold_co": false,
+    "has_local_assets": false,
+    "has_cta_visibility_override": true,
+    "has_brand_cta_token": true,
+    "pre_banner_section": 2,
+    "has_pre_banner_background": true
+  },
+  "brief_inventory": {
+    "step_count": 4,
+    "step_numbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "faq_count": 5,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 7932,
+    "example_row_count": 0,
+    "example_row_missing": [],
+    "impl_step_count": 4,
+    "impl_step_missing": [],
+    "feature_block_count": 0,
+    "feature_block_missing": [],
+    "persona_block_count": 0,
+    "persona_block_missing": [],
+    "benefit_block_count": 0,
+    "benefit_block_missing": [],
+    "customer_story_count": 0,
+    "customer_story_missing": []
+  },
+  "banner_audit": {
+    "hero_bg_fingerprint": "background-color:#fdfcfc;background-image:radial-gradient(circle at 90% -10%,rgba(153,20,255,0.18) 0,transparent 55%),radial-gradient(circle at 40% 120%,rgba(0,142,245,0.12) 0,transparent 50%),radial-gradient(circle at -20% 90%,rgba(153,20,255,0.10) 0,transparent 50%)",
+    "closing_bg_fingerprint": "background-color:#fdfcfc;background-image:radial-gradient(circle at 88% -20%,rgba(153,20,255,0.18) 0,transparent 55%),radial-gradient(circle at 25% 130%,rgba(0,142,245,0.12) 0,transparent 50%),radial-gradient(circle at -25% 55%,rgba(153,20,255,0.10) 0,transparent 50%)",
+    "mid_white_bg_fingerprint": null,
+    "slots": [
+      {
+        "type": "hero",
+        "class": "banner-section",
+        "banner_slot": "hero",
+        "bg_treatment": "gradient-hero"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner-section",
+        "banner_slot": "mid-cta",
+        "bg_treatment": "bg-white",
+        "id": "one-click-cta"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner-section",
+        "banner_slot": "closing-cta",
+        "bg_treatment": "end-banner-pool",
+        "id": "conclusion"
+      }
+    ]
+  },
+  "errors": [
+    "Mid-page one-click CTA must be `pre-banner-section bg-white` with id=\"one-click-cta\""
+  ],
+  "warnings": [
+    "Mandatory CSS snippet may be missing or altered: .testimonials-section .content-wrap a { color: var(--primary…",
+    "Mandatory CSS snippet may be missing or altered: .testimonials-section .content-wrap a .arrow { border-color:…",
+    "Mandatory CSS snippet may be missing or altered: .zwc-nav-box:nth-child(1), .zwc-nav-box:nth-child(4) { backg…",
+    "Mandatory CSS snippet may be missing or altered: .zwc-nav-box:nth-child(2), .zwc-nav-box:nth-child(5) { backg…",
+    "Mandatory CSS snippet may be missing or altered: .zwc-nav-box:nth-child(3), .zwc-nav-box:nth-child(6) { backg…",
+    "Add `.pre-banner-section.bg-white { background-color: #fff; }` for one-click CTA band",
+    "Closing CTA should use id=\"conclusion\" on pre-banner-section"
+  ],
+  "validated_at": "2026-08-04T06:22:28.984Z"
+}

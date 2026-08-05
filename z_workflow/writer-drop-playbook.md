@@ -91,6 +91,8 @@ npm run validate:brief -- --file z_workflow/briefs/{slug}.txt
 
 Archetypes: `dashboard-examples-landing` · `agency-landing` · `comparison-guide` (cloud / AI / BI long-form guides) · `what-is-business-intelligence` (BI definitional guide) · `bi-software-landing` (Best BI Software product LP) · `white-label-reporting-landing` · `spreadsheet-reporting-landing` (Excel reporting LP) · `database-connector-landing` (SQLite / Athena / DB connector LPs) · `app-connector-landing` (Shopify / SaaS app connector LPs) · `mobile-apps-landing` (Zoho Analytics Mobile Apps main page)
 
+**UI catalogue (`page-templates.json`) full-clone cards:** Spreadsheet · Database Connector · App Connector · White Label · Mobile Apps · **Dashboard Examples** (`sales.html`)
+
 ### `app-connector-landing`
 
 **Brief signals:** `Shopify Analytics Page`, `shopify-advanced-analytics.html`, `Why choose Zoho Analytics for your Shopify store`, `Try our native Shopify analytics`, `Advanced Shopify analytics - Key features`, `Join Zoho Analytics today`
@@ -304,6 +306,8 @@ Composer injects nest instructions + gold snippet. `cloud-analytics-2` failed wh
 **Brief signals:** `50+`, `dashboard examples`, `by type`, `Explore Examples`, `one-click`, `Connect popular`
 
 **Examples:** sales-dashboard-examples
+
+**Web Page Builder:** catalogue card **Dashboard Examples** → `clone_webtemplate` from live [`dashboard-examples/sales.html`](https://www.zoho.com/analytics/dashboard-examples/sales.html) (full live clone · no palette). Auto-detect still composes from brief signals.
 
 **Section order (strict — from Writer doc):**
 

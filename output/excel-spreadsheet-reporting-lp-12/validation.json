@@ -1,0 +1,109 @@
+{
+  "pass": false,
+  "output_dir": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\output\\excel-spreadsheet-reporting-lp-12",
+  "slug": "excel-spreadsheet-reporting-lp-12",
+  "archetype": "spreadsheet-reporting-landing",
+  "inventory": {
+    "example_row": 0,
+    "impl_step": 0,
+    "feature_block": 0,
+    "persona_block": 0,
+    "benefit_block": 0,
+    "za_inner_testimonials": 0,
+    "z_accordian_box": 4,
+    "cont_sec": 0,
+    "banner": 3,
+    "tabsection": 0,
+    "faq_section": 1,
+    "cta_button_count": 3,
+    "cta_texts": [
+      "Try Zoho Analytics for free",
+      "Sign up for free",
+      "Start your free trial today!"
+    ],
+    "h1_count": 1,
+    "has_page_container": true,
+    "has_nav_placeholder": false,
+    "has_footer_placeholder": true,
+    "has_zoho_placeholder": false,
+    "has_placehold_co": false,
+    "has_local_assets": false,
+    "has_cta_visibility_override": true,
+    "has_brand_cta_token": true,
+    "pre_banner_section": 2,
+    "has_pre_banner_background": true
+  },
+  "brief_inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 5,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 9747,
+    "example_row_count": 0,
+    "example_row_missing": [],
+    "impl_step_count": 0,
+    "impl_step_missing": [],
+    "feature_block_count": 0,
+    "feature_block_missing": [],
+    "persona_block_count": 0,
+    "persona_block_missing": [],
+    "benefit_block_count": 0,
+    "benefit_block_missing": [],
+    "customer_story_count": 0,
+    "customer_story_missing": []
+  },
+  "banner_audit": {
+    "hero_bg_fingerprint": "background:url('https://www.zohowebstatic.com/sites/zweb/images/analytics/za-comparison-bg.png') no-repeat",
+    "closing_bg_fingerprint": "background-image:linear-gradient(34deg,rgba(248,243,192,1) 25%,rgba(255,218,221,1) 56%,rgba(255,218,221,1) 73%)",
+    "mid_white_bg_fingerprint": null,
+    "slots": [
+      {
+        "type": "hero",
+        "class": "banner-section",
+        "banner_slot": "hero",
+        "bg_treatment": "comparison-hero-bg"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner-section",
+        "banner_slot": "mid-cta"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner-section",
+        "banner_slot": "closing-cta",
+        "bg_treatment": "peach-gradient-closing",
+        "id": "conclusion"
+      }
+    ]
+  },
+  "errors": [
+    "Spreadsheet cream panel: `.main-wrapper` needs `isolation: isolate` so z-index:0 panels stay visible",
+    "Spreadsheet cream panel: do NOT use z-index:-1 on dashboard ::before (panel hides behind page bg) — use z-index:0",
+    "Migration image: use numeric width AND height (e.g. width=\"720\" height=\"480\") — never width=\"100%\" alone; prezohoweb has no intrinsic size and collapses to a thin strip",
+    "Migration image CSS: require min-height ≥360px (or aspect-ratio 3/2 + object-fit:cover) on .migration-image",
+    "Spreadsheet type scale: h1 must be 42px and h2 32px (live 40836.css / gold-snippets/spreadsheet-reporting-layout.css)",
+    "Closing CTA (#conclusion) needs a real end-banner background from z_workflow/end-banner-types.json — not plain white"
+  ],
+  "warnings": [
+    "Spreadsheet dashboard-image: add min-height:300px (or aspect-ratio + object-fit:cover) so prezohoweb placeholders do not collapse",
+    "Mandatory CSS rule may be missing or altered: :root { --color-brand-cta: #e42527; --primary-btn-color: #e4…",
+    "Mandatory CSS snippet may be missing or altered: .pre-banner-section.light { background-image: linear-gradien…",
+    "Mandatory CSS rule may be missing or altered: .dashboard-wrapper .main-wrapper { isolation: isolate; }…",
+    "Mandatory CSS snippet may be missing or altered: .excel-migration-section .migration-wrapper .migration-image…",
+    "Mandatory CSS snippet may be missing or altered: .excel-migration-section .migration-wrapper.left-content::be…",
+    "Mandatory CSS snippet may be missing or altered: .comparison-table table tr td:nth-child(2) { border-left: 2p…",
+    "Mandatory CSS snippet may be missing or altered: .comparison-table table .analytics-light { background-color:…",
+    "Mandatory CSS snippet may be missing or altered: .comparison-table table .analytics-dark { background-color: …",
+    "Nav placeholder comment not found (expected dev handoff slot)",
+    "No prezohoweb.zoho.com placeholder images found",
+    "Closing CTA should use id=\"conclusion\" on pre-banner-section"
+  ],
+  "validated_at": "2026-07-27T11:43:26.954Z"
+}

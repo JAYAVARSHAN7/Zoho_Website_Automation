@@ -42,6 +42,21 @@ app.get('*', (req, res, next) => {
   sendSpaIndex(res);
 });
 
+// Always return JSON for API parse / unexpected errors (not HTML)
+app.use((err, req, res, next) => {
+  if (!err) return next();
+  const isApi = req.path.startsWith('/api') || req.originalUrl?.startsWith('/api');
+  if (!isApi) return next(err);
+  console.error('[api]', err.message);
+  const status = err.status || err.statusCode || 500;
+  res.status(status).json({
+    error: err.type === 'entity.parse.failed' ? 'invalid_json' : 'server_error',
+    message: err.type === 'entity.parse.failed'
+      ? 'Invalid JSON body.'
+      : err.message || 'Unexpected server error'
+  });
+});
+
 function preflight() {
   const warnings = [];
   if (!fs.existsSync(path.join(config.pipelineRoot, 'z_workflow', 'scripts'))) {

@@ -143,7 +143,7 @@ function buildSectionDescription(order, primary, classes, inner) {
   };
 }
 
-function analyzeHtml(html) {
+export function analyzeHtml(html) {
   const blocks = extractSectionBlocks(html);
   const sections = blocks.map((b, i) =>
     buildSectionDescription(i + 1, b.primary, b.classes, b.inner)
@@ -162,7 +162,7 @@ function analyzeHtml(html) {
   };
 }
 
-async function fetchHtml(url, retries = 2) {
+export async function fetchHtml(url, retries = 2) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(url, FETCH_OPTS);
@@ -173,6 +173,12 @@ async function fetchHtml(url, retries = 2) {
       await sleep(1000 * (attempt + 1));
     }
   }
+}
+
+/** One-shot: fetch a live marketing URL and return section audit fields. */
+export async function analyzeLiveWebtemplate(url) {
+  const html = await fetchHtml(url);
+  return analyzeHtml(html);
 }
 
 function sleep(ms) {

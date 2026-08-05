@@ -30,15 +30,72 @@
         "require_dresner": true
       },
       "section_order": [
-        { "type": "hero", "class": "banner-section", "best": "Executive-Dashboards", "banner_slot": "hero", "bg_treatment": "gradient-hero", "cta": "Explore Examples" },
-        { "type": "content-blocks", "class": "sticky-card-section", "best": "BI Finance", "repeat_from_brief": true, "layout": "sticky-stack", "pattern_notes": "scroll-card stacking per BI Finance — not dashboard-wrapper zigzag" },
-        { "type": "cta", "class": "pre-banner-section", "best": "Executive-Dashboards", "banner_slot": "mid-cta", "bg_treatment": "bg-white", "id": "one-click-cta", "cta_pattern": "Build * Dashboards Now", "pattern_notes": "Add class bg-white — flat white band; NOT same bg as hero or closing" },
-        { "type": "features", "class": "box-icon-section", "best": "sales-dashboard-examples", "repeat_from_brief": true },
-        { "type": "recognition", "class": "reported-section", "best": "BI-Marketing", "pattern_notes": "aem-report h5 + rating-left/rating-right cards" },
-        { "type": "testimonials", "class": "testimonials-section", "best": "BI-Marketing", "pattern_notes": "h2.t-left + See all testimonials link + dual zwc-nav-box-wrap" },
-        { "type": "steps", "class": "steps-section", "best": "Executive-Dashboards", "repeat_from_brief": true },
-        { "type": "cta", "class": "pre-banner-section", "best": "Marketing-Agencies", "banner_slot": "closing-cta", "bg_treatment": "end-banner-pool", "id": "conclusion", "cta": "START FOR FREE", "pattern_notes": "Pick from end-banner-types.json (state.similarity.end_banner) — must differ from hero + mid-cta" },
-        { "type": "faq", "class": "faq-section", "best": "Executive-Dashboards", "repeat_from_brief": true }
+        {
+          "type": "hero",
+          "class": "banner-section",
+          "best": "Executive-Dashboards",
+          "banner_slot": "hero",
+          "bg_treatment": "gradient-hero",
+          "cta": "Explore Examples"
+        },
+        {
+          "type": "content-blocks",
+          "class": "sticky-card-section",
+          "best": "BI Finance",
+          "repeat_from_brief": true,
+          "layout": "sticky-stack",
+          "pattern_notes": "scroll-card stacking per BI Finance — not dashboard-wrapper zigzag"
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Executive-Dashboards",
+          "banner_slot": "mid-cta",
+          "bg_treatment": "bg-white",
+          "id": "one-click-cta",
+          "cta_pattern": "Build * Dashboards Now",
+          "pattern_notes": "Add class bg-white — flat white band; NOT same bg as hero or closing"
+        },
+        {
+          "type": "features",
+          "class": "box-icon-section",
+          "best": "sales-dashboard-examples",
+          "repeat_from_brief": true
+        },
+        {
+          "type": "recognition",
+          "class": "reported-section",
+          "best": "BI-Marketing",
+          "pattern_notes": "aem-report h5 + rating-left/rating-right cards"
+        },
+        {
+          "type": "testimonials",
+          "class": "testimonials-section",
+          "best": "BI-Marketing",
+          "pattern_notes": "h2.t-left + See all testimonials link + dual zwc-nav-box-wrap"
+        },
+        {
+          "type": "steps",
+          "class": "steps-section",
+          "best": "Executive-Dashboards",
+          "repeat_from_brief": true
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Marketing-Agencies",
+          "banner_slot": "closing-cta",
+          "bg_treatment": "end-banner-pool",
+          "id": "conclusion",
+          "cta": "START FOR FREE",
+          "pattern_notes": "Pick from end-banner-types.json (state.similarity.end_banner) — must differ from hero + mid-cta"
+        },
+        {
+          "type": "faq",
+          "class": "faq-section",
+          "best": "Executive-Dashboards",
+          "repeat_from_brief": true
+        }
       ],
       "cta_strings_required": [
         "Explore Examples",
@@ -94,13 +151,59 @@
         "require_dresner": false
       },
       "section_order": [
-        { "type": "hero", "class": "banner-section", "best": "Executive-Dashboards", "banner_slot": "hero", "bg_treatment": "gradient-hero", "cta": "Explore Examples" },
-        { "type": "content-blocks", "class": "dashboard-wrapper", "best": "Executive-Dashboards", "repeat_from_brief": true, "layout": "zigzag" },
-        { "type": "cta", "class": "pre-banner-section", "best": "Executive-Dashboards", "banner_slot": "mid-cta", "bg_treatment": "bg-white", "id": "one-click-cta", "cta": "Build Sales Dashboards Now", "pattern_notes": "Add class bg-white — flat white band; NOT same bg as hero or closing" },
-        { "type": "features", "class": "box-icon-section", "best": "sales-dashboard-examples", "repeat_from_brief": true },
-        { "type": "steps", "class": "steps-section", "best": "Executive-Dashboards", "repeat_from_brief": true },
-        { "type": "cta", "class": "pre-banner-section", "best": "Marketing-Agencies", "banner_slot": "closing-cta", "bg_treatment": "end-banner-pool", "id": "conclusion", "cta": "START FOR FREE", "pattern_notes": "Pick from end-banner-types.json (state.similarity.end_banner) — must differ from hero + mid-cta" },
-        { "type": "faq", "class": "faq-section", "best": "Executive-Dashboards", "repeat_from_brief": true }
+        {
+          "type": "hero",
+          "class": "banner-section",
+          "best": "Executive-Dashboards",
+          "banner_slot": "hero",
+          "bg_treatment": "gradient-hero",
+          "cta": "Explore Examples"
+        },
+        {
+          "type": "content-blocks",
+          "class": "dashboard-wrapper",
+          "best": "Executive-Dashboards",
+          "repeat_from_brief": true,
+          "layout": "zigzag"
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Executive-Dashboards",
+          "banner_slot": "mid-cta",
+          "bg_treatment": "bg-white",
+          "id": "one-click-cta",
+          "cta": "Build Sales Dashboards Now",
+          "pattern_notes": "Add class bg-white — flat white band; NOT same bg as hero or closing"
+        },
+        {
+          "type": "features",
+          "class": "box-icon-section",
+          "best": "sales-dashboard-examples",
+          "repeat_from_brief": true
+        },
+        {
+          "type": "steps",
+          "class": "steps-section",
+          "best": "Executive-Dashboards",
+          "repeat_from_brief": true
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Marketing-Agencies",
+          "banner_slot": "closing-cta",
+          "bg_treatment": "end-banner-pool",
+          "id": "conclusion",
+          "cta": "START FOR FREE",
+          "pattern_notes": "Pick from end-banner-types.json (state.similarity.end_banner) — must differ from hero + mid-cta"
+        },
+        {
+          "type": "faq",
+          "class": "faq-section",
+          "best": "Executive-Dashboards",
+          "repeat_from_brief": true
+        }
       ],
       "output_inventory_checks": {
         "require_distinct_hero_closing_bg": true,
@@ -154,13 +257,63 @@
         "require_dresner": false
       },
       "section_order": [
-        { "type": "hero", "class": "banner-section", "best": "Executive-Dashboards", "banner_slot": "hero", "bg_treatment": "gradient-hero", "cta": "Explore Examples" },
-        { "type": "content-blocks", "class": "sticky-card-section", "best": "BI Finance", "repeat_from_brief": true, "layout": "sticky-stack", "banner_slot": "dark-showcase", "bg_treatment": "dark-showcase", "pattern_notes": "Dark radial sticky stack — NOT a CTA band" },
-        { "type": "cta", "class": "pre-banner-section", "best": "Executive-Dashboards", "banner_slot": "mid-cta", "bg_treatment": "bg-white", "id": "one-click-cta", "cta": "Build Finance Dashboards Now", "pattern_notes": "Add class bg-white — flat white band" },
-        { "type": "features", "class": "scroll-section", "best": "sales-dashboard-examples", "repeat_from_brief": true, "child_class": "integrations-grid" },
-        { "type": "steps", "class": "how-it-works-section", "best": "Executive-Dashboards", "repeat_from_brief": true },
-        { "type": "cta", "class": "pre-banner-section", "best": "Marketing-Agencies", "banner_slot": "closing-cta", "bg_treatment": "end-banner-pool", "id": "conclusion", "cta": "START FOR FREE", "pattern_notes": "end-banner-types.json pool — distinct from hero + white one-click" },
-        { "type": "faq", "class": "faq-section", "best": "Executive-Dashboards", "repeat_from_brief": true }
+        {
+          "type": "hero",
+          "class": "banner-section",
+          "best": "Executive-Dashboards",
+          "banner_slot": "hero",
+          "bg_treatment": "gradient-hero",
+          "cta": "Explore Examples"
+        },
+        {
+          "type": "content-blocks",
+          "class": "sticky-card-section",
+          "best": "BI Finance",
+          "repeat_from_brief": true,
+          "layout": "sticky-stack",
+          "banner_slot": "dark-showcase",
+          "bg_treatment": "dark-showcase",
+          "pattern_notes": "Dark radial sticky stack — NOT a CTA band"
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Executive-Dashboards",
+          "banner_slot": "mid-cta",
+          "bg_treatment": "bg-white",
+          "id": "one-click-cta",
+          "cta": "Build Finance Dashboards Now",
+          "pattern_notes": "Add class bg-white — flat white band"
+        },
+        {
+          "type": "features",
+          "class": "scroll-section",
+          "best": "sales-dashboard-examples",
+          "repeat_from_brief": true,
+          "child_class": "integrations-grid"
+        },
+        {
+          "type": "steps",
+          "class": "how-it-works-section",
+          "best": "Executive-Dashboards",
+          "repeat_from_brief": true
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Marketing-Agencies",
+          "banner_slot": "closing-cta",
+          "bg_treatment": "end-banner-pool",
+          "id": "conclusion",
+          "cta": "START FOR FREE",
+          "pattern_notes": "end-banner-types.json pool — distinct from hero + white one-click"
+        },
+        {
+          "type": "faq",
+          "class": "faq-section",
+          "best": "Executive-Dashboards",
+          "repeat_from_brief": true
+        }
       ],
       "output_inventory_checks": {
         "require_distinct_hero_closing_bg": true,
@@ -213,15 +366,73 @@
         "require_dresner": false
       },
       "section_order": [
-        { "type": "hero", "class": "banner-section", "best": "Executive-Dashboards", "banner_slot": "hero", "bg_treatment": "gradient-hero", "cta": "Explore Examples" },
-        { "type": "content-blocks", "class": "sticky-card-section", "best": "BI Finance", "repeat_from_brief": true, "layout": "sticky-stack", "banner_slot": "dark-showcase", "bg_treatment": "dark-showcase" },
-        { "type": "cta", "class": "pre-banner-section", "best": "Executive-Dashboards", "banner_slot": "mid-cta", "bg_treatment": "bg-white", "id": "one-click-cta", "cta": "Build HR Dashboards Now", "pattern_notes": "Add class bg-white — flat white band" },
-        { "type": "features", "class": "box-icon-section", "best": "sales-dashboard-examples", "repeat_from_brief": true },
-        { "type": "steps", "class": "steps-section", "best": "Executive-Dashboards", "repeat_from_brief": true },
-        { "type": "recognition", "class": "reported-section", "best": "BI-Marketing", "pattern_notes": "Trusted by teams worldwide heading + rating-left/rating-right — no Dresner" },
-        { "type": "testimonials", "class": "testimonials-section", "best": "BI-Marketing", "pattern_notes": "h2.t-left + dual zwc-nav-box-wrap — no See all link in brief" },
-        { "type": "cta", "class": "pre-banner-section", "best": "Marketing-Agencies", "banner_slot": "closing-cta", "bg_treatment": "end-banner-pool", "id": "conclusion", "cta": "START FOR FREE", "pattern_notes": "end-banner-types.json pool — distinct from hero" },
-        { "type": "faq", "class": "faq-section", "best": "Executive-Dashboards", "repeat_from_brief": true }
+        {
+          "type": "hero",
+          "class": "banner-section",
+          "best": "Executive-Dashboards",
+          "banner_slot": "hero",
+          "bg_treatment": "gradient-hero",
+          "cta": "Explore Examples"
+        },
+        {
+          "type": "content-blocks",
+          "class": "sticky-card-section",
+          "best": "BI Finance",
+          "repeat_from_brief": true,
+          "layout": "sticky-stack",
+          "banner_slot": "dark-showcase",
+          "bg_treatment": "dark-showcase"
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Executive-Dashboards",
+          "banner_slot": "mid-cta",
+          "bg_treatment": "bg-white",
+          "id": "one-click-cta",
+          "cta": "Build HR Dashboards Now",
+          "pattern_notes": "Add class bg-white — flat white band"
+        },
+        {
+          "type": "features",
+          "class": "box-icon-section",
+          "best": "sales-dashboard-examples",
+          "repeat_from_brief": true
+        },
+        {
+          "type": "steps",
+          "class": "steps-section",
+          "best": "Executive-Dashboards",
+          "repeat_from_brief": true
+        },
+        {
+          "type": "recognition",
+          "class": "reported-section",
+          "best": "BI-Marketing",
+          "pattern_notes": "Trusted by teams worldwide heading + rating-left/rating-right — no Dresner"
+        },
+        {
+          "type": "testimonials",
+          "class": "testimonials-section",
+          "best": "BI-Marketing",
+          "pattern_notes": "h2.t-left + dual zwc-nav-box-wrap — no See all link in brief"
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Marketing-Agencies",
+          "banner_slot": "closing-cta",
+          "bg_treatment": "end-banner-pool",
+          "id": "conclusion",
+          "cta": "START FOR FREE",
+          "pattern_notes": "end-banner-types.json pool — distinct from hero"
+        },
+        {
+          "type": "faq",
+          "class": "faq-section",
+          "best": "Executive-Dashboards",
+          "repeat_from_brief": true
+        }
       ],
       "output_inventory_checks": {
         "require_distinct_hero_closing_bg": true,
@@ -282,14 +493,64 @@
         "require_how_it_works": false
       },
       "section_order": [
-        { "type": "hero", "class": "banner", "best": "collaborative-bi", "banner_slot": "hero", "bg_treatment": "dark-card-hero", "cta": "Try Zoho Analytics for free today" },
-        { "type": "toc-content", "class": "tabsection", "best": "collaborative-bi", "css_gold": "output/cloud-analytics", "pattern_notes": "COPY CSS from output/cloud-analytics/style.css. sticky .left-tab 340px + .cont-sec margin-left 100px. h2 32px outside scroll; peach .banner LAST CHILD inside ul#tabs (scrolls with TOC). links 16px padding 12px 15px. NEVER FAQ in TOC. Live: cloud-reporting-tools.html" },
-        { "type": "comparison", "class": "comparison-table-section", "best": "Business-Intelligence", "layout": "tools-at-a-glance", "pattern_notes": "Nest as .cont-sec .table-wrap > table.comparison-table.comparison-table-7col (min-width 1200px, overflow-x scroll on wrap). Navy header, zebra, word-break:normal — not a sibling section. Gold: output/cloud-analytics" },
-        { "type": "content-blocks", "class": "tool-block", "best": "collaborative-bi", "repeat_count": 5, "pattern_notes": "Nest tool-block deep-dives inside tabsection .cont-sec#tools" },
-        { "type": "steps", "class": "cont-sec", "best": "collaborative-bi", "repeat_count": 5, "pattern_notes": "Keep how-to-choose as .cont-sec inside tabsection" },
-        { "type": "comparison", "class": "comparison-table", "best": "Business-Intelligence", "layout": "key-features", "pattern_notes": "Nest key-features table as .cont-sec inside tabsection" },
-        { "type": "cta", "class": "pre-banner", "best": "collaborative-bi", "banner_slot": "inline-cta", "bg_treatment": "inline-card", "pattern_notes": "Closing CTA may be .pre-banner inside last cont-sec or #conclusion" },
-        { "type": "faq", "class": "faq-section", "best": "Executive-Dashboards", "child_class": "z-accordian", "block_count": 6 }
+        {
+          "type": "hero",
+          "class": "banner",
+          "best": "collaborative-bi",
+          "banner_slot": "hero",
+          "bg_treatment": "dark-card-hero",
+          "cta": "Try Zoho Analytics for free today"
+        },
+        {
+          "type": "toc-content",
+          "class": "tabsection",
+          "best": "collaborative-bi",
+          "css_gold": "output/cloud-analytics",
+          "pattern_notes": "COPY CSS from output/cloud-analytics/style.css. sticky .left-tab 340px + .cont-sec margin-left 100px. h2 32px outside scroll; peach .banner LAST CHILD inside ul#tabs (scrolls with TOC). links 16px padding 12px 15px. NEVER FAQ in TOC. Live: cloud-reporting-tools.html"
+        },
+        {
+          "type": "comparison",
+          "class": "comparison-table-section",
+          "best": "Business-Intelligence",
+          "layout": "tools-at-a-glance",
+          "pattern_notes": "Nest as .cont-sec .table-wrap > table.comparison-table.comparison-table-7col (min-width 1200px, overflow-x scroll on wrap). Navy header, zebra, word-break:normal — not a sibling section. Gold: output/cloud-analytics"
+        },
+        {
+          "type": "content-blocks",
+          "class": "tool-block",
+          "best": "collaborative-bi",
+          "repeat_count": 5,
+          "pattern_notes": "Nest tool-block deep-dives inside tabsection .cont-sec#tools"
+        },
+        {
+          "type": "steps",
+          "class": "cont-sec",
+          "best": "collaborative-bi",
+          "repeat_count": 5,
+          "pattern_notes": "Keep how-to-choose as .cont-sec inside tabsection"
+        },
+        {
+          "type": "comparison",
+          "class": "comparison-table",
+          "best": "Business-Intelligence",
+          "layout": "key-features",
+          "pattern_notes": "Nest key-features table as .cont-sec inside tabsection"
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner",
+          "best": "collaborative-bi",
+          "banner_slot": "inline-cta",
+          "bg_treatment": "inline-card",
+          "pattern_notes": "Closing CTA may be .pre-banner inside last cont-sec or #conclusion"
+        },
+        {
+          "type": "faq",
+          "class": "faq-section",
+          "best": "Executive-Dashboards",
+          "child_class": "z-accordian",
+          "block_count": 6
+        }
       ],
       "cta_strings_required": [
         "Try Zoho Analytics for free today",
@@ -304,7 +565,14 @@
         ".cont-sec { margin: 0 0 45px 100px; }"
       ],
       "output_inventory_checks": {
-        "required_classes": ["banner", "tabsection", "left-tab", "right-content", "faq-section", "z-accordian"],
+        "required_classes": [
+          "banner",
+          "tabsection",
+          "left-tab",
+          "right-content",
+          "faq-section",
+          "z-accordian"
+        ],
         "min_cont_sec": 5,
         "require_article_toc_layout": true,
         "require_cta_visibility_override": true,
@@ -356,17 +624,78 @@
         "require_how_it_works": true
       },
       "section_order": [
-        { "type": "hero", "class": "banner", "best": "Marketing-Agencies", "banner_slot": "hero", "bg_treatment": "gradient-hero", "cta": "Book a free demo" },
-        { "type": "intro", "class": "agency-intro-section", "best": "Marketing-Agencies" },
-        { "type": "content-blocks", "class": "dashboard-wrapper", "best": "Executive-Dashboards", "repeat_from_brief": true, "layout": "zigzag-writer-tables" },
-        { "type": "benefits", "class": "icon-border-section", "best": "Marketing-Agencies", "repeat_count": 3 },
-        { "type": "comparison", "class": "integrations-grid-section", "best": "Marketing-Agencies", "repeat_from_brief": true, "layout": "3col-grid" },
-        { "type": "how-it-works", "class": "how-it-works-section", "best": "Marketing-Agencies", "repeat_count": 4, "layout": "hiw-timeline" },
-        { "type": "testimonials", "class": "testimonials-section", "best": "Marketing-Agencies", "pattern_notes": "h2.t-left + See all testimonials + zwc-nav-box ×3" },
-        { "type": "recognition", "class": "reported-section", "best": "BI-Marketing", "pattern_notes": "aem-report h5 + rating-left/rating-right" },
-        { "type": "cta", "class": "cta-intro-section", "best": "Marketing-Agencies" },
-        { "type": "cta", "class": "pre-banner-section", "best": "Marketing-Agencies", "banner_slot": "closing-cta", "bg_treatment": "end-banner-pool", "cta": "Book a free demo", "pattern_notes": "end-banner-types.json — hero ≠ closing colour treatment" },
-        { "type": "faq", "class": "faq-section", "best": "Marketing-Agencies", "repeat_from_brief": true }
+        {
+          "type": "hero",
+          "class": "banner",
+          "best": "Marketing-Agencies",
+          "banner_slot": "hero",
+          "bg_treatment": "gradient-hero",
+          "cta": "Book a free demo"
+        },
+        {
+          "type": "intro",
+          "class": "agency-intro-section",
+          "best": "Marketing-Agencies"
+        },
+        {
+          "type": "content-blocks",
+          "class": "dashboard-wrapper",
+          "best": "Executive-Dashboards",
+          "repeat_from_brief": true,
+          "layout": "zigzag-writer-tables"
+        },
+        {
+          "type": "benefits",
+          "class": "icon-border-section",
+          "best": "Marketing-Agencies",
+          "repeat_count": 3
+        },
+        {
+          "type": "comparison",
+          "class": "integrations-grid-section",
+          "best": "Marketing-Agencies",
+          "repeat_from_brief": true,
+          "layout": "3col-grid"
+        },
+        {
+          "type": "how-it-works",
+          "class": "how-it-works-section",
+          "best": "Marketing-Agencies",
+          "repeat_count": 4,
+          "layout": "hiw-timeline"
+        },
+        {
+          "type": "testimonials",
+          "class": "testimonials-section",
+          "best": "Marketing-Agencies",
+          "pattern_notes": "h2.t-left + See all testimonials + zwc-nav-box ×3"
+        },
+        {
+          "type": "recognition",
+          "class": "reported-section",
+          "best": "BI-Marketing",
+          "pattern_notes": "aem-report h5 + rating-left/rating-right"
+        },
+        {
+          "type": "cta",
+          "class": "cta-intro-section",
+          "best": "Marketing-Agencies"
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Marketing-Agencies",
+          "banner_slot": "closing-cta",
+          "bg_treatment": "end-banner-pool",
+          "cta": "Book a free demo",
+          "pattern_notes": "end-banner-types.json — hero ≠ closing colour treatment"
+        },
+        {
+          "type": "faq",
+          "class": "faq-section",
+          "best": "Marketing-Agencies",
+          "repeat_from_brief": true
+        }
       ],
       "cta_strings_required": [
         "Book a free demo",
@@ -418,12 +747,48 @@
         "require_how_it_works": false
       },
       "section_order": [
-        { "type": "hero", "class": "banner", "best": "Marketing-Agencies", "banner_slot": "hero", "bg_treatment": "gradient-hero", "cta": "Book a free demo" },
-        { "type": "intro", "class": "agency-intro-section", "best": "Marketing-Agencies" },
-        { "type": "content-blocks", "class": "dashboard-wrapper", "best": "Executive-Dashboards", "repeat_from_brief": true, "layout": "zigzag-writer-tables", "block_count": 4 },
-        { "type": "cta", "class": "cta-intro-section", "best": "Marketing-Agencies" },
-        { "type": "cta", "class": "pre-banner-section", "best": "Marketing-Agencies", "banner_slot": "closing-cta", "bg_treatment": "end-banner-pool", "cta": "Book a free demo", "pattern_notes": "end-banner-types.json — hero ≠ closing colour treatment" },
-        { "type": "faq", "class": "faq-section", "best": "Marketing-Agencies", "repeat_from_brief": true, "block_count": 6 }
+        {
+          "type": "hero",
+          "class": "banner",
+          "best": "Marketing-Agencies",
+          "banner_slot": "hero",
+          "bg_treatment": "gradient-hero",
+          "cta": "Book a free demo"
+        },
+        {
+          "type": "intro",
+          "class": "agency-intro-section",
+          "best": "Marketing-Agencies"
+        },
+        {
+          "type": "content-blocks",
+          "class": "dashboard-wrapper",
+          "best": "Executive-Dashboards",
+          "repeat_from_brief": true,
+          "layout": "zigzag-writer-tables",
+          "block_count": 4
+        },
+        {
+          "type": "cta",
+          "class": "cta-intro-section",
+          "best": "Marketing-Agencies"
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Marketing-Agencies",
+          "banner_slot": "closing-cta",
+          "bg_treatment": "end-banner-pool",
+          "cta": "Book a free demo",
+          "pattern_notes": "end-banner-types.json — hero ≠ closing colour treatment"
+        },
+        {
+          "type": "faq",
+          "class": "faq-section",
+          "best": "Marketing-Agencies",
+          "repeat_from_brief": true,
+          "block_count": 6
+        }
       ],
       "cta_strings_required": [
         "Book a free demo"
@@ -470,14 +835,62 @@
         "require_how_it_works": false
       },
       "section_order": [
-        { "type": "hero", "class": "banner", "best": "Marketing-Agencies", "banner_slot": "hero", "bg_treatment": "gradient-hero", "cta": "Book a free demo" },
-        { "type": "intro", "class": "agency-intro-section", "best": "Marketing-Agencies" },
-        { "type": "content-blocks", "class": "dashboard-wrapper", "best": "Executive-Dashboards", "repeat_from_brief": true, "layout": "zigzag-writer-tables", "block_count": 5 },
-        { "type": "benefits", "class": "icon-border-section", "best": "Marketing-Agencies", "repeat_count": 3 },
-        { "type": "comparison", "class": "integrations-grid-section", "best": "Marketing-Agencies", "repeat_from_brief": true, "layout": "3col-grid", "block_count": 6 },
-        { "type": "cta", "class": "cta-intro-section", "best": "Marketing-Agencies" },
-        { "type": "cta", "class": "pre-banner-section", "best": "Marketing-Agencies", "banner_slot": "closing-cta", "bg_treatment": "end-banner-pool", "cta": "Book a free demo", "pattern_notes": "end-banner-types.json — hero ≠ closing colour treatment" },
-        { "type": "faq", "class": "faq-section", "best": "Marketing-Agencies", "repeat_from_brief": true, "block_count": 7 }
+        {
+          "type": "hero",
+          "class": "banner",
+          "best": "Marketing-Agencies",
+          "banner_slot": "hero",
+          "bg_treatment": "gradient-hero",
+          "cta": "Book a free demo"
+        },
+        {
+          "type": "intro",
+          "class": "agency-intro-section",
+          "best": "Marketing-Agencies"
+        },
+        {
+          "type": "content-blocks",
+          "class": "dashboard-wrapper",
+          "best": "Executive-Dashboards",
+          "repeat_from_brief": true,
+          "layout": "zigzag-writer-tables",
+          "block_count": 5
+        },
+        {
+          "type": "benefits",
+          "class": "icon-border-section",
+          "best": "Marketing-Agencies",
+          "repeat_count": 3
+        },
+        {
+          "type": "comparison",
+          "class": "integrations-grid-section",
+          "best": "Marketing-Agencies",
+          "repeat_from_brief": true,
+          "layout": "3col-grid",
+          "block_count": 6
+        },
+        {
+          "type": "cta",
+          "class": "cta-intro-section",
+          "best": "Marketing-Agencies"
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Marketing-Agencies",
+          "banner_slot": "closing-cta",
+          "bg_treatment": "end-banner-pool",
+          "cta": "Book a free demo",
+          "pattern_notes": "end-banner-types.json — hero ≠ closing colour treatment"
+        },
+        {
+          "type": "faq",
+          "class": "faq-section",
+          "best": "Marketing-Agencies",
+          "repeat_from_brief": true,
+          "block_count": 7
+        }
       ],
       "cta_strings_required": [
         "Book a free demo"
@@ -518,15 +931,60 @@
       ],
       "section_inventory_checks": {},
       "section_order": [
-        { "type": "hero", "class": "banner-section", "best": "Coupon page", "cta": "Claim my $100 credit" },
-        { "type": "comparison", "class": "desk-connect-section", "best": "Coupon page", "layout": "two-column-table" },
-        { "type": "carousel", "class": "sampleDashboard-section", "best": "Coupon page" },
-        { "type": "steps", "class": "threeSimpleSteps-section", "best": "Coupon page", "repeat_count": 3 },
-        { "type": "features", "class": "everything-opens-section", "best": "Coupon page", "repeat_count": 6 },
-        { "type": "testimonials", "class": "testimonials-section", "best": "Coupon page", "pattern_notes": "INSERT TESTIMONIALS HERE — placeholder cards only" },
-        { "type": "recognition", "class": "recognition-cards-section", "best": "Coupon page", "block_count": 3 },
-        { "type": "cta", "class": "pre-banner-section", "best": "Coupon page", "cta": "Claim my $100 credit" },
-        { "type": "faq", "class": "faq-section", "best": "Coupon page", "repeat_from_brief": true, "block_count": 6 }
+        {
+          "type": "hero",
+          "class": "banner-section",
+          "best": "Coupon page",
+          "cta": "Claim my $100 credit"
+        },
+        {
+          "type": "comparison",
+          "class": "desk-connect-section",
+          "best": "Coupon page",
+          "layout": "two-column-table"
+        },
+        {
+          "type": "carousel",
+          "class": "sampleDashboard-section",
+          "best": "Coupon page"
+        },
+        {
+          "type": "steps",
+          "class": "threeSimpleSteps-section",
+          "best": "Coupon page",
+          "repeat_count": 3
+        },
+        {
+          "type": "features",
+          "class": "everything-opens-section",
+          "best": "Coupon page",
+          "repeat_count": 6
+        },
+        {
+          "type": "testimonials",
+          "class": "testimonials-section",
+          "best": "Coupon page",
+          "pattern_notes": "INSERT TESTIMONIALS HERE — placeholder cards only"
+        },
+        {
+          "type": "recognition",
+          "class": "recognition-cards-section",
+          "best": "Coupon page",
+          "block_count": 3
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Coupon page",
+          "cta": "Claim my $100 credit"
+        },
+        {
+          "type": "faq",
+          "class": "faq-section",
+          "best": "Coupon page",
+          "repeat_from_brief": true,
+          "block_count": 6
+        }
       ],
       "cta_strings_required": [
         "Claim my $100 credit"
@@ -622,15 +1080,76 @@
         ]
       },
       "section_order": [
-        { "type": "hero", "class": "banner", "best": "collaborative-bi", "banner_slot": "hero", "bg_treatment": "dark-card-hero", "cta": "Start Free Trial" },
-        { "type": "toc-content", "class": "tabsection", "best": "collaborative-bi", "css_gold": "output/cloud-analytics", "pattern_notes": "COPY CSS from output/cloud-analytics + gold-snippets/article-toc-layout.css. sticky left-tab 340px + cont-sec margin-left 100px; peach .banner LAST CHILD inside ul#tabs with copy \"Go from data to insights in minutes using Zoho Analytics\"; NEVER FAQ in TOC. Top-level roots ONLY: banner → tabsection → faq-section" },
-        { "type": "comparison", "class": "comparison-table", "best": "cloud-analytics-tools", "layout": "2-column", "pattern_notes": "NEST as .cont-sec .table-wrap > table (min-width 960px, overflow-x:auto on wrap) INSIDE #right-content — NEVER <section class=\"comparison-table-section\"> sibling" },
-        { "type": "content-blocks", "class": "example-row", "best": "sales-dashboard-examples", "repeat_from_brief": true, "block_count": 5, "layout": "zigzag", "pattern_notes": "NEST example-row / dashboard-wrapper zigzag rows as .cont-sec INSIDE #right-content — not a sibling section" },
-        { "type": "steps", "class": "impl-steps", "best": "cloud-analytics-tools", "repeat_from_brief": true, "block_count": 7, "pattern_notes": "NEST impl-steps as .cont-sec INSIDE #right-content" },
-        { "type": "features", "class": "feature-block", "best": "cloud-analytics-tools", "repeat_from_brief": true, "block_count": 7, "pattern_notes": "NEST feature-blocks as .cont-sec INSIDE #right-content" },
-        { "type": "testimonials", "class": "za-inner-testimonials", "best": "cloud-analytics-tools", "block_count": 2, "pattern_notes": "NEST customer stories as .cont-sec INSIDE #right-content" },
-        { "type": "cta", "class": "pre-banner", "best": "collaborative-bi", "banner_slot": "inline-cta", "bg_treatment": "inline-card", "cta": "Start Free Trial", "pattern_notes": "Closing CTA as .cont-sec#conclusion.pre-banner-section INSIDE #right-content (before faq) — never sibling <section> between tabsection and faq" },
-        { "type": "faq", "class": "faq-section", "best": "Executive-Dashboards", "child_class": "z-accordian", "block_count": 9 }
+        {
+          "type": "hero",
+          "class": "banner",
+          "best": "collaborative-bi",
+          "banner_slot": "hero",
+          "bg_treatment": "dark-card-hero",
+          "cta": "Start Free Trial"
+        },
+        {
+          "type": "toc-content",
+          "class": "tabsection",
+          "best": "collaborative-bi",
+          "css_gold": "output/cloud-analytics",
+          "pattern_notes": "COPY CSS from output/cloud-analytics + gold-snippets/article-toc-layout.css. sticky left-tab 340px + cont-sec margin-left 100px; peach .banner LAST CHILD inside ul#tabs with copy \"Go from data to insights in minutes using Zoho Analytics\"; NEVER FAQ in TOC. Top-level roots ONLY: banner → tabsection → faq-section"
+        },
+        {
+          "type": "comparison",
+          "class": "comparison-table",
+          "best": "cloud-analytics-tools",
+          "layout": "2-column",
+          "pattern_notes": "NEST as .cont-sec .table-wrap > table (min-width 960px, overflow-x:auto on wrap) INSIDE #right-content — NEVER <section class=\"comparison-table-section\"> sibling"
+        },
+        {
+          "type": "content-blocks",
+          "class": "example-row",
+          "best": "sales-dashboard-examples",
+          "repeat_from_brief": true,
+          "block_count": 5,
+          "layout": "zigzag",
+          "pattern_notes": "NEST example-row / dashboard-wrapper zigzag rows as .cont-sec INSIDE #right-content — not a sibling section"
+        },
+        {
+          "type": "steps",
+          "class": "impl-steps",
+          "best": "cloud-analytics-tools",
+          "repeat_from_brief": true,
+          "block_count": 7,
+          "pattern_notes": "NEST impl-steps as .cont-sec INSIDE #right-content"
+        },
+        {
+          "type": "features",
+          "class": "feature-block",
+          "best": "cloud-analytics-tools",
+          "repeat_from_brief": true,
+          "block_count": 7,
+          "pattern_notes": "NEST feature-blocks as .cont-sec INSIDE #right-content"
+        },
+        {
+          "type": "testimonials",
+          "class": "za-inner-testimonials",
+          "best": "cloud-analytics-tools",
+          "block_count": 2,
+          "pattern_notes": "NEST customer stories as .cont-sec INSIDE #right-content"
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner",
+          "best": "collaborative-bi",
+          "banner_slot": "inline-cta",
+          "bg_treatment": "inline-card",
+          "cta": "Start Free Trial",
+          "pattern_notes": "Closing CTA as .cont-sec#conclusion.pre-banner-section INSIDE #right-content (before faq) — never sibling <section> between tabsection and faq"
+        },
+        {
+          "type": "faq",
+          "class": "faq-section",
+          "best": "Executive-Dashboards",
+          "child_class": "z-accordian",
+          "block_count": 9
+        }
       ],
       "cta_strings_required": [
         "Start Free Trial",
@@ -643,7 +1162,14 @@
         ".cont-sec { margin: 0 0 45px 100px; }"
       ],
       "output_inventory_checks": {
-        "required_classes": ["banner", "tabsection", "left-tab", "right-content", "faq-section", "z-accordian"],
+        "required_classes": [
+          "banner",
+          "tabsection",
+          "left-tab",
+          "right-content",
+          "faq-section",
+          "z-accordian"
+        ],
         "min_cont_sec": 11,
         "require_article_toc_layout": true,
         "require_cta_visibility_override": true,
@@ -652,13 +1178,34 @@
         "require_nav_placeholder": true,
         "require_footer_placeholder": true,
         "selectors": {
-          "example_row": { "selector": ".example-row", "min": 5 },
-          "impl_step": { "selector": ".impl-step", "min": 7 },
-          "feature_block": { "selector": ".feature-block", "min": 7 },
-          "persona_block": { "selector": ".persona-block", "min": 4 },
-          "benefit_block": { "selector": ".benefit-block", "min": 4 },
-          "za_inner_testimonials": { "selector": ".za-inner-testimonials", "min": 2 },
-          "z_accordian_box": { "selector": ".z-accordianBox", "min": 9 }
+          "example_row": {
+            "selector": ".example-row",
+            "min": 5
+          },
+          "impl_step": {
+            "selector": ".impl-step",
+            "min": 7
+          },
+          "feature_block": {
+            "selector": ".feature-block",
+            "min": 7
+          },
+          "persona_block": {
+            "selector": ".persona-block",
+            "min": 4
+          },
+          "benefit_block": {
+            "selector": ".benefit-block",
+            "min": 4
+          },
+          "za_inner_testimonials": {
+            "selector": ".za-inner-testimonials",
+            "min": 2
+          },
+          "z_accordian_box": {
+            "selector": ".z-accordianBox",
+            "min": 9
+          }
         }
       },
       "toc_layout_gold": "output/cloud-analytics",
@@ -828,15 +1375,42 @@
           "z-accordian"
         ],
         "selectors": {
-          "acc_wrap": { "selector": ".progress-section .acc-wrap", "min": 3 },
-          "step_image": { "selector": ".progress-section .step-image", "min": 3 },
-          "limit_item": { "selector": ".limits-section .limit-item", "min": 6 },
-          "main_wrapper": { "selector": ".dashboard-wrapper .main-wrapper", "min": 5 },
-          "check_mark": { "selector": ".dashboard-wrapper .check", "min": 16 },
-          "migration_step": { "selector": ".excel-migration-section .migration-step", "min": 4 },
-          "analytics_light": { "selector": ".comparison-table .analytics-light", "min": 1 },
-          "pre_banner_light": { "selector": ".pre-banner-section.light", "min": 1 },
-          "z_accordian_box": { "selector": ".z-accordianBox", "min": 4 }
+          "acc_wrap": {
+            "selector": ".progress-section .acc-wrap",
+            "min": 3
+          },
+          "step_image": {
+            "selector": ".progress-section .step-image",
+            "min": 3
+          },
+          "limit_item": {
+            "selector": ".limits-section .limit-item",
+            "min": 6
+          },
+          "main_wrapper": {
+            "selector": ".dashboard-wrapper .main-wrapper",
+            "min": 5
+          },
+          "check_mark": {
+            "selector": ".dashboard-wrapper .check",
+            "min": 16
+          },
+          "migration_step": {
+            "selector": ".excel-migration-section .migration-step",
+            "min": 4
+          },
+          "analytics_light": {
+            "selector": ".comparison-table .analytics-light",
+            "min": 1
+          },
+          "pre_banner_light": {
+            "selector": ".pre-banner-section.light",
+            "min": 1
+          },
+          "z_accordian_box": {
+            "selector": ".z-accordianBox",
+            "min": 4
+          }
         },
         "require_distinct_hero_closing_bg": true,
         "require_distinct_banner_ctas": true,
@@ -857,9 +1431,21 @@
         "Start your free trial today!"
       ],
       "cta_banner_map": {
-        "hero": { "primary": "Try Zoho Analytics for free", "secondary": "Watch demo", "secondary_class": "cal-btn-secondary" },
-        "mid-cta": { "primary": "Sign up for free", "secondary": "Get a personalized Demo", "secondary_class": "dwnload-btn" },
-        "closing-cta": { "primary": "Start your free trial today!", "secondary": "Sign up for free", "secondary_class": "dwnload-btn" }
+        "hero": {
+          "primary": "Try Zoho Analytics for free",
+          "secondary": "Watch demo",
+          "secondary_class": "cal-btn-secondary"
+        },
+        "mid-cta": {
+          "primary": "Sign up for free",
+          "secondary": "Get a personalized Demo",
+          "secondary_class": "dwnload-btn"
+        },
+        "closing-cta": {
+          "primary": "Start your free trial today!",
+          "secondary": "Sign up for free",
+          "secondary_class": "dwnload-btn"
+        }
       },
       "mandatory_css": [
         ":root { --color-brand-cta: #e42527; --primary-btn-color: #e42527; --primary-color: #008ef5; --secondary-color: #9914ff; }",
@@ -909,19 +1495,92 @@
       ],
       "section_inventory_checks": {},
       "section_order": [
-        { "type": "hero", "class": "za-banner-section", "best": "webtemplate/white-label-reporting-tool", "source_type": "webtemplate", "source_url": "https://www.zoho.com/analytics/white-label-reporting-tool.html", "banner_slot": "hero", "bg_treatment": "za-banner-gradient", "cta": "Book my Demo" },
-        { "type": "general", "class": "webinar-section", "best": "webtemplate/white-label-reporting-tool", "source_type": "webtemplate" },
-        { "type": "features", "class": "za-insights-section", "best": "webtemplate/white-label-reporting-tool", "source_type": "webtemplate", "repeat_from_brief": true, "block_count": 5 },
-        { "type": "sticky-stack", "class": "sticky-section", "best": "webtemplate/white-label-reporting-tool", "source_type": "webtemplate", "repeat_from_brief": false, "block_count": 4, "layout": "split — image left, text right" },
-        { "type": "benefits", "class": "box-icon-section", "best": "webtemplate/white-label-reporting-tool", "source_type": "webtemplate", "repeat_from_brief": true, "block_count": 4 },
-        { "type": "testimonials", "class": "za-custories-section", "best": "webtemplate/white-label-reporting-tool", "source_type": "webtemplate", "child_class": "report-section" },
-        { "type": "recognition", "class": "za-rating-section", "best": "webtemplate/white-label-reporting-tool", "source_type": "webtemplate", "block_count": 6 },
-        { "type": "recognition", "class": "zwnew-testi-section", "best": "webtemplate/white-label-reporting-tool", "source_type": "webtemplate", "block_count": 3 },
-        { "type": "cta", "class": "pre-banner-section", "best": "Marketing-Agencies", "source_type": "reference", "banner_slot": "closing-cta", "bg_treatment": "end-banner-pool", "pattern_notes": "end-banner-types.json pool — hero za-banner ≠ closing pre-banner", "cta": "Book my Demo" },
-        { "type": "faq", "class": "faq-section", "best": "webtemplate/white-label-reporting-tool", "source_type": "webtemplate", "repeat_from_brief": true, "block_count": 3 }
+        {
+          "type": "hero",
+          "class": "za-banner-section",
+          "best": "webtemplate/white-label-reporting-tool",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/white-label-reporting-tool.html",
+          "banner_slot": "hero",
+          "bg_treatment": "za-banner-gradient",
+          "cta": "Book my Demo"
+        },
+        {
+          "type": "general",
+          "class": "webinar-section",
+          "best": "webtemplate/white-label-reporting-tool",
+          "source_type": "webtemplate"
+        },
+        {
+          "type": "features",
+          "class": "za-insights-section",
+          "best": "webtemplate/white-label-reporting-tool",
+          "source_type": "webtemplate",
+          "repeat_from_brief": true,
+          "block_count": 5
+        },
+        {
+          "type": "sticky-stack",
+          "class": "sticky-section",
+          "best": "webtemplate/white-label-reporting-tool",
+          "source_type": "webtemplate",
+          "repeat_from_brief": false,
+          "block_count": 4,
+          "layout": "split — image left, text right"
+        },
+        {
+          "type": "benefits",
+          "class": "box-icon-section",
+          "best": "webtemplate/white-label-reporting-tool",
+          "source_type": "webtemplate",
+          "repeat_from_brief": true,
+          "block_count": 4
+        },
+        {
+          "type": "testimonials",
+          "class": "za-custories-section",
+          "best": "webtemplate/white-label-reporting-tool",
+          "source_type": "webtemplate",
+          "child_class": "report-section"
+        },
+        {
+          "type": "recognition",
+          "class": "za-rating-section",
+          "best": "webtemplate/white-label-reporting-tool",
+          "source_type": "webtemplate",
+          "block_count": 6
+        },
+        {
+          "type": "recognition",
+          "class": "zwnew-testi-section",
+          "best": "webtemplate/white-label-reporting-tool",
+          "source_type": "webtemplate",
+          "block_count": 3
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Marketing-Agencies",
+          "source_type": "reference",
+          "banner_slot": "closing-cta",
+          "bg_treatment": "end-banner-pool",
+          "pattern_notes": "end-banner-types.json pool — hero za-banner ≠ closing pre-banner",
+          "cta": "Book my Demo"
+        },
+        {
+          "type": "faq",
+          "class": "faq-section",
+          "best": "webtemplate/white-label-reporting-tool",
+          "source_type": "webtemplate",
+          "repeat_from_brief": true,
+          "block_count": 3
+        }
       ],
       "output_inventory_checks": {
-        "required_classes": ["pre-banner-section", "faq-section"],
+        "required_classes": [
+          "pre-banner-section",
+          "faq-section"
+        ],
         "require_pre_banner_background": true,
         "require_nav_placeholder": true,
         "require_footer_placeholder": true
@@ -1058,7 +1717,9 @@
         "Access Zoho analytics"
       ],
       "cta_banner_map": {
-        "hero": { "primary": "Access Zoho analytics" }
+        "hero": {
+          "primary": "Access Zoho analytics"
+        }
       },
       "output_inventory_checks": {
         "required_classes": [
@@ -1076,11 +1737,26 @@
         "require_nav_placeholder": true,
         "require_footer_placeholder": true,
         "selectors": {
-          "feature_blocks": { "selector": ".zwc-feature-section .feature-cont h3", "min": 6 },
-          "top_tool_panels": { "selector": ".tab-sticky .cont-sec", "min": 4 },
-          "faq_items": { "selector": ".faq-section .z-accordianBox", "min": 8 },
-          "hero_arrow": { "selector": ".zwc-banner-section img.banner-arrow", "min": 1 },
-          "trusted_brands_inject": { "selector": ".za-brandsCounts .tb-track", "min": 1 }
+          "feature_blocks": {
+            "selector": ".zwc-feature-section .feature-cont h3",
+            "min": 6
+          },
+          "top_tool_panels": {
+            "selector": ".tab-sticky .cont-sec",
+            "min": 4
+          },
+          "faq_items": {
+            "selector": ".faq-section .z-accordianBox",
+            "min": 8
+          },
+          "hero_arrow": {
+            "selector": ".zwc-banner-section img.banner-arrow",
+            "min": 1
+          },
+          "trusted_brands_inject": {
+            "selector": ".za-brandsCounts .tb-track",
+            "min": 1
+          }
         }
       },
       "mandatory_css": [
@@ -1295,9 +1971,16 @@
         "See all testimonials"
       ],
       "cta_banner_map": {
-        "hero": { "primary": "Get Started" },
-        "mid-cta": { "primary": "Book a demo", "primary_class": "book-btn" },
-        "closing-cta": { "primary": "Start your BI journey today" }
+        "hero": {
+          "primary": "Get Started"
+        },
+        "mid-cta": {
+          "primary": "Book a demo",
+          "primary_class": "book-btn"
+        },
+        "closing-cta": {
+          "primary": "Start your BI journey today"
+        }
       },
       "output_inventory_checks": {
         "required_classes": [
@@ -1462,8 +2145,12 @@
         "ACCESS ZOHO ANALYTICS"
       ],
       "cta_banner_map": {
-        "hero": { "primary": "ACCESS ZOHO ANALYTICS" },
-        "closing-cta": { "primary": "ACCESS ZOHO ANALYTICS" }
+        "hero": {
+          "primary": "ACCESS ZOHO ANALYTICS"
+        },
+        "closing-cta": {
+          "primary": "ACCESS ZOHO ANALYTICS"
+        }
       },
       "output_inventory_checks": {
         "required_classes": [
@@ -1479,8 +2166,14 @@
         "require_nav_placeholder": true,
         "require_footer_placeholder": true,
         "selectors": {
-          "zdashboard_section": { "selector": ".zdashboard-section", "min": 4 },
-          "za_analyze_li": { "selector": ".za-analyze-section li", "min": 3 }
+          "zdashboard_section": {
+            "selector": ".zdashboard-section",
+            "min": 4
+          },
+          "za_analyze_li": {
+            "selector": ".za-analyze-section li",
+            "min": 3
+          }
         }
       },
       "mandatory_css": [
@@ -1689,8 +2382,12 @@
         "ACCESS ZOHO ANALYTICS"
       ],
       "cta_banner_map": {
-        "hero": { "primary": "ACCESS ZOHO ANALYTICS" },
-        "closing-cta": { "primary": "ACCESS ZOHO ANALYTICS" }
+        "hero": {
+          "primary": "ACCESS ZOHO ANALYTICS"
+        },
+        "closing-cta": {
+          "primary": "ACCESS ZOHO ANALYTICS"
+        }
       },
       "output_inventory_checks": {
         "required_classes": [
@@ -1713,11 +2410,26 @@
         "require_database_connector_feature_icons": true,
         "require_testimonials_placeholder": true,
         "selectors": {
-          "zdashboard_section": { "selector": ".zdashboard-section", "min": 4 },
-          "zconnecting_feature": { "selector": ".zconnecting-section h4", "min": 4 },
-          "zresrc_list": { "selector": ".zresrc-list", "min": 3 },
-          "learn_more_cta": { "selector": ".learn-more-cta", "min": 3 },
-          "zconnecting_icon": { "selector": ".zconnecting-icon", "min": 4 }
+          "zdashboard_section": {
+            "selector": ".zdashboard-section",
+            "min": 4
+          },
+          "zconnecting_feature": {
+            "selector": ".zconnecting-section h4",
+            "min": 4
+          },
+          "zresrc_list": {
+            "selector": ".zresrc-list",
+            "min": 3
+          },
+          "learn_more_cta": {
+            "selector": ".learn-more-cta",
+            "min": 3
+          },
+          "zconnecting_icon": {
+            "selector": ".zconnecting-icon",
+            "min": 4
+          }
         }
       },
       "mandatory_css": [
@@ -1899,10 +2611,18 @@
         "View more connectors"
       ],
       "cta_banner_map": {
-        "hero": { "primary": "ACCESS ZOHO ANALYTICS" },
-        "native-app": { "primary": "Get The App Now" },
-        "key-features": { "primary": "Explore more features" },
-        "closing-cta": { "primary": "ACCESS ZOHO ANALYTICS" }
+        "hero": {
+          "primary": "ACCESS ZOHO ANALYTICS"
+        },
+        "native-app": {
+          "primary": "Get The App Now"
+        },
+        "key-features": {
+          "primary": "Explore more features"
+        },
+        "closing-cta": {
+          "primary": "ACCESS ZOHO ANALYTICS"
+        }
       },
       "output_inventory_checks": {
         "require_cta_visibility_override": true,
@@ -1912,10 +2632,22 @@
         "require_footer_placeholder": true,
         "require_distinct_hero_closing_bg": true,
         "selectors": {
-          "feature_accordion": { "selector": ".feature-accordian-section", "min": 1 },
-          "key_feature_cards": { "selector": ".zcollaborate-section h3, .zcollaborate-section h4", "min": 6 },
-          "connectors_section": { "selector": ".connectors-section", "min": 1 },
-          "closing_bottom": { "selector": ".bottom-section#conclusion, #conclusion.bottom-section, .bottom-section", "min": 1 }
+          "feature_accordion": {
+            "selector": ".feature-accordian-section",
+            "min": 1
+          },
+          "key_feature_cards": {
+            "selector": ".zcollaborate-section h3, .zcollaborate-section h4",
+            "min": 6
+          },
+          "connectors_section": {
+            "selector": ".connectors-section",
+            "min": 1
+          },
+          "closing_bottom": {
+            "selector": ".bottom-section#conclusion, #conclusion.bottom-section, .bottom-section",
+            "min": 1
+          }
         }
       },
       "mandatory_css": [
@@ -2070,8 +2802,12 @@
         "ACCESS ZOHO ANALYTICS"
       ],
       "cta_banner_map": {
-        "hero": { "primary": "ACCESS ZOHO ANALYTICS" },
-        "closing-cta": { "primary": "ACCESS ZOHO ANALYTICS" }
+        "hero": {
+          "primary": "ACCESS ZOHO ANALYTICS"
+        },
+        "closing-cta": {
+          "primary": "ACCESS ZOHO ANALYTICS"
+        }
       },
       "output_inventory_checks": {
         "require_cta_visibility_override": true,
@@ -2080,11 +2816,26 @@
         "require_nav_placeholder": true,
         "require_footer_placeholder": true,
         "selectors": {
-          "feature_accordion": { "selector": ".feature-accordian-section", "min": 1 },
-          "product_apps": { "selector": ".third-party-section", "min": 1 },
-          "testimonials": { "selector": ".testimonial-section", "min": 1 },
-          "ratings": { "selector": ".trust-section .rating-table", "min": 1 },
-          "closing_bottom": { "selector": ".bottom-section#conclusion, #conclusion.bottom-section, .bottom-section", "min": 1 }
+          "feature_accordion": {
+            "selector": ".feature-accordian-section",
+            "min": 1
+          },
+          "product_apps": {
+            "selector": ".third-party-section",
+            "min": 1
+          },
+          "testimonials": {
+            "selector": ".testimonial-section",
+            "min": 1
+          },
+          "ratings": {
+            "selector": ".trust-section .rating-table",
+            "min": 1
+          },
+          "closing_bottom": {
+            "selector": ".bottom-section#conclusion, #conclusion.bottom-section, .bottom-section",
+            "min": 1
+          }
         }
       },
       "mandatory_css": [
@@ -2098,8 +2849,154 @@
       ],
       "primary_reference": "webtemplate/mobile-apps",
       "primary_url": "https://www.zoho.com/analytics/mobile-apps.html",
-      "gold_standard_outputs": ["output/za-bi-app-main-page-10"],
+      "gold_standard_outputs": [
+        "output/za-bi-app-main-page-10"
+      ],
       "playbook": "z_workflow/writer-drop-playbook.md"
+    },
+    "cloud-reporting-tools-landing": {
+      "description": "Embedded Sales Analytics — auto-registered clone architecture from live webtemplate",
+      "brief_signals": [
+        "5 best cloud reporting tools of 2026: a complete buyer's guide",
+        "embedded sales analytics",
+        "cloud reporting tools",
+        "cloud",
+        "reporting",
+        "tools"
+      ],
+      "writer_page_hints": "Clone gold: https://www.zoho.com/analytics/cloud-reporting-tools.html. Registered via Template integration (sitemap). Structure/classes from live page; copy from Writer brief at build time.",
+      "required_strings": [],
+      "section_inventory_checks": {
+        "require_testimonials_heading": false,
+        "require_see_all_testimonials": false,
+        "require_dresner": false
+      },
+      "section_order": [
+        {
+          "type": "hero",
+          "class": "banner",
+          "best": "webtemplate/cloud-reporting-tools",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/cloud-reporting-tools.html",
+          "layout": "split — text left, image right",
+          "pattern_notes": "§1 hero · banner · split — text left, image right · 1 CTA · 1 img"
+        },
+        {
+          "type": "tabs",
+          "class": "tabsection",
+          "best": "webtemplate/cloud-reporting-tools",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/cloud-reporting-tools.html",
+          "layout": "zigzag — alternating text/image rows",
+          "pattern_notes": "§2 tabs · tabsection · zigzag — alternating text/image rows · heading: \"In this article\" · 1 CTA · 12 img"
+        },
+        {
+          "type": "faq",
+          "class": "faq-section",
+          "best": "webtemplate/cloud-reporting-tools",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/cloud-reporting-tools.html",
+          "layout": "accordion FAQ list",
+          "pattern_notes": "§3 faq · faq-section · accordion FAQ list · heading: \"Frequently Asked Questions\""
+        }
+      ],
+      "cta_strings_required": [],
+      "auto_registered": true,
+      "registered_from": "sitemap",
+      "clone_source_url": "https://www.zoho.com/analytics/cloud-reporting-tools.html"
+    },
+    "firebird-landing": {
+      "description": "Firebird Db — auto-registered clone architecture from live webtemplate",
+      "brief_signals": [
+        "unleash the power of your firebird data with zoho analytics",
+        "firebird db",
+        "firebird"
+      ],
+      "writer_page_hints": "Clone gold: https://www.zoho.com/analytics/firebird.html. Registered via Template integration (sitemap). Structure/classes from live page; copy from Writer brief at build time.",
+      "required_strings": [],
+      "section_inventory_checks": {
+        "require_testimonials_heading": false,
+        "require_see_all_testimonials": false,
+        "require_dresner": false
+      },
+      "section_order": [
+        {
+          "type": "hero",
+          "class": "za-banner-section",
+          "best": "webtemplate/firebird",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/firebird.html",
+          "layout": "hero banner block",
+          "pattern_notes": "§1 hero · za-banner-section · hero banner block · 1 CTA · 1 img"
+        },
+        {
+          "type": "features",
+          "class": "za-features-section",
+          "best": "webtemplate/firebird",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/firebird.html",
+          "layout": "standard content section",
+          "pattern_notes": "§2 features · za-features-section · standard content section · heading: \"Maximize your Firebird data with the collaboration of Zoho Analytics\""
+        },
+        {
+          "type": "general",
+          "class": "zdashboard-section",
+          "best": "webtemplate/firebird",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/firebird.html",
+          "layout": "embedded video / media block",
+          "pattern_notes": "§3 general · zdashboard-section · embedded video / media block · heading: \"Data import\" · video"
+        },
+        {
+          "type": "general",
+          "class": "zdashboard-section",
+          "best": "webtemplate/firebird",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/firebird.html",
+          "layout": "embedded video / media block",
+          "pattern_notes": "§4 general · zdashboard-section · embedded video / media block · heading: \"Data preparation\" · video"
+        },
+        {
+          "type": "general",
+          "class": "zdashboard-section",
+          "best": "webtemplate/firebird",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/firebird.html",
+          "layout": "embedded video / media block",
+          "pattern_notes": "§5 general · zdashboard-section · embedded video / media block · heading: \"Data blending\" · video"
+        },
+        {
+          "type": "general",
+          "class": "zdashboard-section",
+          "best": "webtemplate/firebird",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/firebird.html",
+          "layout": "embedded video / media block",
+          "pattern_notes": "§6 general · zdashboard-section · embedded video / media block · heading: \"Live Connect\" · video"
+        },
+        {
+          "type": "general",
+          "class": "za-analyze-section",
+          "best": "webtemplate/firebird",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/firebird.html",
+          "layout": "standard content section",
+          "pattern_notes": "§7 general · za-analyze-section · standard content section · heading: \"Analyze your Firebird data even deeper with these features of Zoho Analytics\" · 3 img"
+        },
+        {
+          "type": "general",
+          "class": "za-bottom-section",
+          "best": "webtemplate/firebird",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/firebird.html",
+          "layout": "standard content section",
+          "pattern_notes": "§8 general · za-bottom-section · standard content section · heading: \"Analytics made Simple, Results Made Powerful\" · 1 CTA"
+        }
+      ],
+      "cta_strings_required": [],
+      "auto_registered": true,
+      "registered_from": "sitemap",
+      "clone_source_url": "https://www.zoho.com/analytics/firebird.html"
     }
   }
 }

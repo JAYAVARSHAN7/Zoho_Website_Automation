@@ -1,0 +1,96 @@
+{
+  "pass": true,
+  "output_dir": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\output\\testing-18",
+  "slug": "testing-18",
+  "archetype": "dashboard-examples-landing-sales",
+  "inventory": {
+    "example_row": 0,
+    "impl_step": 0,
+    "feature_block": 0,
+    "persona_block": 0,
+    "benefit_block": 0,
+    "za_inner_testimonials": 0,
+    "z_accordian_box": 5,
+    "cont_sec": 0,
+    "banner": 3,
+    "tabsection": 0,
+    "faq_section": 1,
+    "cta_button_count": 3,
+    "cta_texts": [
+      "Explore Examples",
+      "Build Sales Dashboards Now",
+      "START FOR FREE"
+    ],
+    "h1_count": 1,
+    "has_page_container": true,
+    "has_nav_placeholder": true,
+    "has_footer_placeholder": true,
+    "has_zoho_placeholder": true,
+    "has_placehold_co": false,
+    "has_local_assets": false,
+    "has_cta_visibility_override": true,
+    "has_brand_cta_token": true,
+    "pre_banner_section": 2,
+    "has_pre_banner_background": true
+  },
+  "brief_inventory": {
+    "step_count": 4,
+    "step_numbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "faq_count": 5,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 6991,
+    "example_row_count": 0,
+    "example_row_missing": [],
+    "impl_step_count": 4,
+    "impl_step_missing": [],
+    "feature_block_count": 0,
+    "feature_block_missing": [],
+    "persona_block_count": 0,
+    "persona_block_missing": [],
+    "benefit_block_count": 0,
+    "benefit_block_missing": [],
+    "customer_story_count": 0,
+    "customer_story_missing": []
+  },
+  "banner_audit": {
+    "hero_bg_fingerprint": "background-color:var(--color-secondary);background-image:radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--color-primary) 16%, transparent) 0, transparent 48%), radial-gradient(circle at 92% 70%, color-mix(in srgb, var(--color-tertiary) 12%, transparent) 0, transparent 52%)",
+    "closing_bg_fingerprint": "background-color:#eef5ff;background-image:radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--color-primary) 22%, transparent) 0, transparent 45%), radial-gradient(circle at 90% 80%, color-mix(in srgb, var(--color-secondary) 18%, transparent) 0, transparent 50%)",
+    "mid_white_bg_fingerprint": "background:#fff",
+    "slots": [
+      {
+        "type": "hero",
+        "class": "banner-section",
+        "banner_slot": "hero",
+        "bg_treatment": "gradient-hero"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner-section",
+        "banner_slot": "mid-cta",
+        "bg_treatment": "bg-white",
+        "id": "one-click-cta"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner-section",
+        "banner_slot": "closing-cta",
+        "bg_treatment": "end-banner-pool",
+        "id": "conclusion"
+      }
+    ]
+  },
+  "errors": [],
+  "warnings": [],
+  "validated_at": "2026-08-05T06:39:10.265Z"
+}

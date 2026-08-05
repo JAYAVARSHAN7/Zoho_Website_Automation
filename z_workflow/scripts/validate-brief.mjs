@@ -17,11 +17,12 @@ import { enrichBriefInventory, inventoryBrief, checkBriefInventory } from './inv
 import { ROOT, isScriptMain } from './workflow-paths.mjs';
 
 function parseArgs(argv) {
-  const args = { file: null, archetype: null, json: false, minSteps: null };
+  const args = { file: null, archetype: null, json: false, minSteps: null, structureOnly: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--file' && argv[i + 1]) args.file = argv[++i];
     else if (argv[i] === '--archetype' && argv[i + 1]) args.archetype = argv[++i];
     else if (argv[i] === '--json') args.json = true;
+    else if (argv[i] === '--structure-only') args.structureOnly = true;
     else if (argv[i] === '--min-steps' && argv[i + 1]) args.minSteps = parseInt(argv[++i], 10);
   }
   return args;
@@ -68,8 +69,12 @@ export function validateBriefFile(filePath, options = {}) {
   const errors = [];
   const warnings = [];
 
+  // When UI forces a webtemplate archetype (--structure-only), missing gold-copy
+  // strings become warnings — skeleton is locked; Writer may use different product copy.
   if (missing.length) {
-    errors.push(`Missing required strings (${missing.length}): ${missing.join(' · ')}`);
+    const msg = `Missing required strings (${missing.length}): ${missing.join(' · ')}`;
+    if (options.structureOnly && options.archetype) warnings.push(msg);
+    else errors.push(msg);
   }
   errors.push(...sectionCheck.issues);
   warnings.push(...sectionCheck.warnings);
@@ -88,6 +93,8 @@ export function validateBriefFile(filePath, options = {}) {
     file: filePath,
     archetype: id,
     archetype_score: score,
+    archetype_forced: Boolean(options.archetype),
+    structure_only: Boolean(options.structureOnly),
     required_found: found,
     required_missing: missing,
     inventory,
@@ -124,7 +131,7 @@ function printReport(report) {
 if (isScriptMain(import.meta.url)) {
   const args = parseArgs(process.argv.slice(2));
   if (!args.file) {
-    console.error('Usage: node z_workflow/scripts/validate-brief.mjs --file z_workflow/briefs/{slug}.txt [--archetype id] [--json]');
+    console.error('Usage: node z_workflow/scripts/validate-brief.mjs --file z_workflow/briefs/{slug}.txt [--archetype id] [--structure-only] [--json]');
     process.exit(1);
   }
 
@@ -139,7 +146,8 @@ if (isScriptMain(import.meta.url)) {
 
   const report = validateBriefFile(resolvedPath, {
     archetype: args.archetype,
-    minSteps: args.minSteps
+    minSteps: args.minSteps,
+    structureOnly: args.structureOnly
   });
 
   const outPath = resolvedPath.replace(/\.txt$/, '.validation.json');

@@ -1,0 +1,86 @@
+{
+  "pass": false,
+  "output_dir": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\output\\whitelabel-7",
+  "slug": "whitelabel-7",
+  "archetype": "white-label-reporting-landing",
+  "inventory": {
+    "example_row": 0,
+    "impl_step": 0,
+    "feature_block": 0,
+    "persona_block": 0,
+    "benefit_block": 0,
+    "za_inner_testimonials": 0,
+    "z_accordian_box": 3,
+    "cont_sec": 0,
+    "banner": 5,
+    "tabsection": 0,
+    "faq_section": 1,
+    "cta_button_count": 0,
+    "cta_texts": [],
+    "h1_count": 1,
+    "has_page_container": true,
+    "has_nav_placeholder": false,
+    "has_footer_placeholder": true,
+    "has_zoho_placeholder": false,
+    "has_placehold_co": false,
+    "has_local_assets": false,
+    "has_cta_visibility_override": true,
+    "has_brand_cta_token": true,
+    "pre_banner_section": 0,
+    "has_pre_banner_background": false
+  },
+  "brief_inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 4,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 10648,
+    "example_row_count": 0,
+    "example_row_missing": [],
+    "impl_step_count": 0,
+    "impl_step_missing": [],
+    "feature_block_count": 0,
+    "feature_block_missing": [],
+    "persona_block_count": 0,
+    "persona_block_missing": [],
+    "benefit_block_count": 0,
+    "benefit_block_missing": [],
+    "customer_story_count": 0,
+    "customer_story_missing": []
+  },
+  "banner_audit": {
+    "hero_bg_fingerprint": "background-color:var(--figma-dark-bg)",
+    "closing_bg_fingerprint": null,
+    "mid_white_bg_fingerprint": null,
+    "slots": [
+      {
+        "type": "hero",
+        "class": "za-banner-section",
+        "banner_slot": "hero",
+        "bg_treatment": "za-banner-gradient"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner-section",
+        "banner_slot": "closing-cta",
+        "bg_treatment": "end-banner-pool"
+      }
+    ]
+  },
+  "errors": [
+    "Missing required class `.pre-banner-section` in HTML",
+    "Missing `.pre-banner-section` — mid-page/closing red CTAs must sit inside a styled end-banner band",
+    "Closing CTA (#conclusion) needs a real end-banner background from z_workflow/end-banner-types.json — not plain white"
+  ],
+  "warnings": [
+    "Mandatory CSS rule may be missing or altered: :root { --color-brand-cta: #e42527; --primary-btn-color: #e4…",
+    "Nav placeholder comment not found (expected dev handoff slot)"
+  ],
+  "validated_at": "2026-07-27T10:23:28.796Z"
+}

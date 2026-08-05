@@ -1,0 +1,93 @@
+{
+  "pass": true,
+  "output_dir": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\output\\excel-spreadsheet-reporting-lp-10",
+  "slug": "excel-spreadsheet-reporting-lp-10",
+  "archetype": "spreadsheet-reporting-landing",
+  "inventory": {
+    "example_row": 0,
+    "impl_step": 0,
+    "feature_block": 0,
+    "persona_block": 0,
+    "benefit_block": 0,
+    "za_inner_testimonials": 0,
+    "z_accordian_box": 4,
+    "cont_sec": 0,
+    "banner": 3,
+    "tabsection": 0,
+    "faq_section": 1,
+    "cta_button_count": 3,
+    "cta_texts": [
+      "Try Zoho Analytics for free",
+      "Sign up for free",
+      "Start your free trial today!"
+    ],
+    "h1_count": 1,
+    "has_page_container": true,
+    "has_nav_placeholder": true,
+    "has_footer_placeholder": true,
+    "has_zoho_placeholder": true,
+    "has_placehold_co": false,
+    "has_local_assets": false,
+    "has_cta_visibility_override": true,
+    "has_brand_cta_token": true,
+    "pre_banner_section": 2,
+    "has_pre_banner_background": true
+  },
+  "brief_inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 4,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 8890,
+    "example_row_count": 0,
+    "example_row_missing": [],
+    "impl_step_count": 0,
+    "impl_step_missing": [],
+    "feature_block_count": 0,
+    "feature_block_missing": [],
+    "persona_block_count": 0,
+    "persona_block_missing": [],
+    "benefit_block_count": 0,
+    "benefit_block_missing": [],
+    "customer_story_count": 0,
+    "customer_story_missing": []
+  },
+  "banner_audit": {
+    "hero_bg_fingerprint": "background-color:var(--color-secondary);background-image:radial-gradient(circle at 88% -10%, color-mix(in srgb, var(--color-primary) 22%, transparent) 0, transparent 50%), radial-gradient(circle at 12% 120%, color-mix(in srgb, var(--color-tertiary) 14%, transparent) 0, transparent 45%), url('https://prezohoweb.zoho.com/')",
+    "closing_bg_fingerprint": "background-image:linear-gradient(34deg, color-mix(in srgb, var(--color-secondary) 92%, #fff) 25%, color-mix(in srgb, var(--color-primary) 16%, var(--color-secondary)) 56%, color-mix(in srgb, var(--color-primary) 22%, #fff) 73%)",
+    "mid_white_bg_fingerprint": "background-color:#fff",
+    "slots": [
+      {
+        "type": "hero",
+        "class": "banner-section",
+        "banner_slot": "hero",
+        "bg_treatment": "comparison-hero-bg"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner-section",
+        "banner_slot": "mid-cta"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner-section",
+        "banner_slot": "closing-cta",
+        "bg_treatment": "peach-gradient-closing",
+        "id": "conclusion"
+      }
+    ]
+  },
+  "errors": [],
+  "warnings": [
+    "Mandatory CSS snippet may be missing or altered: .comparison-table table tr td:nth-child(2) { border-left: 2p…",
+    "Mandatory CSS snippet may be missing or altered: .comparison-table table .analytics-light { background-color:…",
+    "Mandatory CSS snippet may be missing or altered: .comparison-table table .analytics-dark { background-color: …"
+  ],
+  "validated_at": "2026-07-23T09:56:40.900Z"
+}

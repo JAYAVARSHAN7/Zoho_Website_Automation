@@ -1,35 +1,39 @@
 {
-  "run_id": "run_P6nzmgZPlVJF",
-  "page_slug": "firebird-2",
-  "writer_url": "https://writer.zoho.in/writer/open/gis7f8867983c608d40ae9d1d942d77f3e561",
+  "run_id": "run_T-2kaN9-6Pbj",
+  "page_slug": "testing-18",
+  "writer_url": "https://writer.zoho.in/writer/open/qqpdy3997422f71654b0a84c1715933337c61",
   "writer_brief": {
-    "raw_content_file": "z_workflow/briefs/firebird-2.txt",
-    "page_title": "Firebird",
-    "page_type": "firebird-db-landing",
+    "raw_content_file": "z_workflow/briefs/testing-18.txt",
+    "page_title": "testing",
+    "page_type": "dashboard-examples-landing",
     "product_name": "Zoho Analytics",
-    "archetype": "firebird-db-landing",
+    "archetype": "dashboard-examples-landing-sales",
     "sections_required": [
       "hero",
-      "value-band",
-      "data-import",
-      "data-preparation",
-      "data-blending",
-      "live-connect",
-      "analyze-features",
-      "closing-cta"
+      "content-blocks",
+      "cta",
+      "features",
+      "steps",
+      "cta",
+      "faq"
     ],
-    "capability_count": 4,
-    "feature_card_count": 3,
-    "faq_count": 0,
-    "step_count": 0,
-    "char_count": 2251,
+    "capability_count": 8,
+    "feature_card_count": 6,
+    "faq_count": 5,
+    "step_count": 4,
+    "char_count": 8890,
     "source": "writer_api",
-    "source_url": "https://writer.zoho.in/writer/open/gis7f8867983c608d40ae9d1d942d77f3e561",
-    "notes": "Web Page Builder misclassified as Athena database-connector-landing (shared Data Import/Prep/Live Connect/Blending). Correct gold is live firebird.html (29667.css) — za-banner / za-features / za-analyze / za-bottom. Skip Athena Incremental fetch · Zia Insights · resources · testimony.",
+    "source_url": "https://writer.zoho.in/writer/open/qqpdy3997422f71654b0a84c1715933337c61",
+    "notes": "dashboard-examples-landing-sales · zigzag dashboard-wrapper · EB-04 theme-wash closing · skip recognition (report-slider inject) · trusted-brands marquee inject · CTAs Explore Examples / Build Sales Dashboards Now / START FOR FREE · P-02 Peach Red",
     "inventory": {
-      "step_count": 0,
-      "step_numbers": [],
-      "faq_count": 0,
+      "step_count": 4,
+      "step_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "faq_count": 5,
       "page_markers": [],
       "image_placeholder_count": 0,
       "has_testimonials_heading": false,
@@ -37,12 +41,12 @@
       "has_dresner": false,
       "has_how_it_works": false,
       "rating_platforms": [],
-      "char_count": 2251,
-      "example_row_count": 0,
+      "char_count": 6991,
+      "example_row_count": 8,
       "example_row_missing": [],
-      "impl_step_count": 0,
+      "impl_step_count": 4,
       "impl_step_missing": [],
-      "feature_block_count": 0,
+      "feature_block_count": 6,
       "feature_block_missing": [],
       "persona_block_count": 0,
       "persona_block_missing": [],
@@ -50,118 +54,164 @@
       "benefit_block_missing": [],
       "customer_story_count": 0,
       "customer_story_missing": []
-    }
+    },
+    "writer_skeleton": null
   },
   "similarity": {
     "structure_mode": "compose",
-    "archetype": "firebird-db-landing",
-    "primary_source": "Firebird",
+    "archetype": "dashboard-examples-landing-sales",
+    "archetype_forced": false,
+    "primary_source": "page-revamp",
     "source_map": [
       {
         "brief_section": "hero",
-        "source_folder": "webtemplate/firebird",
-        "bem_class": "za-banner-section",
-        "source_type": "webtemplate",
-        "source_url": "https://www.zoho.com/analytics/firebird.html",
-        "layout_style": "peach #fef2f2 split — h1 + What-is lead + ACCESS CTA · banner img 563×467",
-        "bg_treatment": "peach-hero #fef2f2",
+        "section": "hero",
+        "class": "banner-section",
+        "best": "Executive-Dashboards",
+        "source_type": "reference",
+        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
+        "layout": null,
         "banner_slot": "hero",
-        "cta": "ACCESS ZOHO ANALYTICS"
+        "bg_treatment": "gradient-hero",
+        "order": 1,
+        "pattern_notes": null
       },
       {
-        "brief_section": "value-band",
-        "source_folder": "webtemplate/firebird",
-        "bem_class": "za-features-section",
-        "source_type": "webtemplate",
-        "source_url": "https://www.zoho.com/analytics/firebird.html",
-        "layout_style": "red #d83d3e 95% rounded band · h2 Maximize… + .za-feature-title"
+        "brief_section": "content-blocks",
+        "section": "content-blocks",
+        "class": "dashboard-wrapper",
+        "best": "Executive-Dashboards",
+        "source_type": "reference",
+        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
+        "layout": "zigzag",
+        "banner_slot": null,
+        "bg_treatment": null,
+        "order": 2,
+        "pattern_notes": null
       },
       {
-        "brief_section": "data-import",
-        "source_folder": "webtemplate/firebird",
-        "bem_class": "zdashboard-section",
-        "source_type": "webtemplate",
-        "layout_style": "title + desc + media row"
+        "brief_section": "cta",
+        "section": "cta",
+        "class": "pre-banner-section",
+        "best": "Executive-Dashboards",
+        "source_type": "reference",
+        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
+        "layout": null,
+        "banner_slot": "mid-cta",
+        "bg_treatment": "bg-white",
+        "order": 3,
+        "pattern_notes": "Add class bg-white — flat white band; NOT same bg as hero or closing"
       },
       {
-        "brief_section": "data-preparation",
-        "source_folder": "webtemplate/firebird",
-        "bem_class": "zdashboard-section zdb2",
-        "source_type": "webtemplate",
-        "layout_style": "alt zigzag zdb2"
+        "brief_section": "features",
+        "section": "features",
+        "class": "box-icon-section",
+        "best": "sales-dashboard-examples",
+        "source_type": "reference",
+        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
+        "layout": null,
+        "banner_slot": null,
+        "bg_treatment": null,
+        "order": 4,
+        "pattern_notes": null
       },
       {
-        "brief_section": "data-blending",
-        "source_folder": "webtemplate/firebird",
-        "bem_class": "zdashboard-section",
-        "source_type": "webtemplate",
-        "layout_style": "title + desc + media row"
+        "brief_section": "steps",
+        "section": "steps",
+        "class": "steps-section",
+        "best": "Executive-Dashboards",
+        "source_type": "reference",
+        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
+        "layout": null,
+        "banner_slot": null,
+        "bg_treatment": null,
+        "order": 5,
+        "pattern_notes": null
       },
       {
-        "brief_section": "live-connect",
-        "source_folder": "webtemplate/firebird",
-        "bem_class": "zdashboard-section zdb2",
-        "source_type": "webtemplate",
-        "layout_style": "alt zigzag zdb2"
-      },
-      {
-        "brief_section": "analyze-features",
-        "source_folder": "webtemplate/firebird",
-        "bem_class": "za-analyze-section",
-        "source_type": "webtemplate",
-        "layout_style": "3-card ul>li img+h3+p (Visualization · Enhanced BI · Scalability)"
-      },
-      {
-        "brief_section": "closing-cta",
-        "source_folder": "webtemplate/firebird",
-        "bem_class": "za-bottom-section",
-        "source_type": "webtemplate",
+        "brief_section": "cta",
+        "section": "cta",
+        "class": "pre-banner-section",
+        "best": "Marketing-Agencies",
+        "source_type": "reference",
+        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
+        "layout": null,
         "banner_slot": "closing-cta",
-        "bg_treatment": "EB-07 soft-mint",
-        "cta": "ACCESS ZOHO ANALYTICS",
-        "layout_style": "Analytics made Simple… + lead + ACCESS CTA"
+        "bg_treatment": "end-banner-pool",
+        "order": 6,
+        "pattern_notes": "Pick from end-banner-types.json (state.similarity.end_banner) — must differ from hero + mid-cta"
+      },
+      {
+        "brief_section": "faq",
+        "section": "faq",
+        "class": "faq-section",
+        "best": "Executive-Dashboards",
+        "source_type": "reference",
+        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
+        "layout": null,
+        "banner_slot": null,
+        "bg_treatment": null,
+        "order": 7,
+        "pattern_notes": null
       }
     ],
     "end_banner": {
-      "id": "EB-07",
-      "name": "soft-mint",
-      "label": "Soft mint / cool green wash",
-      "bg_treatment": "soft-mint-closing",
+      "id": "EB-04",
+      "name": "soft-theme-wash",
+      "label": "Soft theme color wash (no texture asset)",
+      "bg_treatment": "theme-wash-closing",
       "html_modifier": "",
       "text_color": "dark",
-      "reference": "Reference-Site/Generative-ai",
+      "reference": "Reference-Site/data visualization software",
       "webtemplate_examples": [
-        "https://www.zoho.com/analytics/auto-reporting-tool.html"
+        "https://www.zoho.com/analytics/embed-api.html",
+        "https://www.zoho.com/analytics/embedded-analytics.html"
       ],
       "css_markers": [
-        "#e7f6f1",
-        "#d4efe8"
+        "radial-gradient",
+        "background-color"
       ],
-      "css_skeleton": "background-color: #e7f6f1;\nbackground-image:\n  radial-gradient(circle at 80% 0%, rgba(16, 185, 129, 0.16) 0, transparent 50%),\n  radial-gradient(circle at 10% 100%, rgba(6, 95, 70, 0.08) 0, transparent 45%);\npadding: 90px 0;\ntext-align: center;",
+      "css_skeleton": "background-color: #eef5ff;\nbackground-image:\n  radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--color-primary) 22%, transparent) 0, transparent 45%),\n  radial-gradient(circle at 90% 80%, color-mix(in srgb, var(--color-secondary) 18%, transparent) 0, transparent 50%);\npadding: 90px 0;\ntext-align: center;",
       "html_note": "",
       "pool": [
-        "EB-07",
-        "EB-02",
         "EB-04",
+        "EB-02",
+        "EB-08",
+        "EB-07",
+        "EB-06",
         "EB-01"
       ]
-    }
+    },
+    "webtemplate": null,
+    "clone_source_url": null
   },
   "phase_1": {
     "status": "complete",
     "design_tokens": {
       "--color-primary": "#d83d3e",
       "--color-secondary": "#fef2f2",
+      "--color-tertiary": "#b91c1c",
       "--color-brand-cta": "#e42527",
       "--primary-btn-color": "#e42527",
-      "hero_bg": "#fef2f2",
+      "--primary-color": "#d83d3e",
+      "--secondary-color": "#b91c1c",
+      "--primary-font-color": "#262626",
+      "--primary-bg": "#fef2f2",
+      "--teritary-bg": "#fef2f2",
+      "--testimonial-peach-bg": "#FFF4E8",
+      "--testimonial-peach-border": "#F0DCC8",
+      "--testimonial-mint-bg": "#EEF8F4",
+      "--testimonial-mint-border": "#C8E8D8",
+      "--testimonial-blue-bg": "#EEF4FC",
+      "--testimonial-blue-border": "#D4E4F5",
+      "hero_bg": "#fef2f2 + primary/tertiary radials (gradient-hero)",
+      "mid_cta_bg": "#fff bg-white",
+      "closing_bg": "EB-04 theme-wash #eef5ff + primary/secondary radials (no texture)",
+      "end_banner": "EB-04 soft-theme-wash",
       "value_band_bg": "#d83d3e",
-      "value_band_radius": "20px",
-      "value_band_width": "95%",
-      "closing_bg": "#e7f6f1",
-      "end_banner": "EB-07 soft-mint",
-      "type_scale": "firebird-db-type-scale (h1 50/60 · h2 32/42 · feature-title 26/40 · closing h2 46/56)",
-      "fonts": "var(--zf-primary-bold) / var(--zf-primary-regular)",
+      "accent_mid": "#b91c1c",
+      "type_scale": "h1 ~41 · h2 32 · h3 20 · p 16/1.75 · lead 20",
+      "fonts": "var(--zf-primary-bold) / var(--zf-primary-regular) / var(--zf-primary-semibold)",
       "breakpoints": [
         1240,
         1080,
@@ -172,149 +222,186 @@
         350
       ]
     },
-    "team_flavour": "Peach hero split + red rounded value band + centered Firebird capability stacks (not Athena side-by-side), soft-mint EB-07 closing."
+    "team_flavour": "Sales dashboard examples: soft peach-red hero radials, cream zigzag panels via --color-secondary, flat white one-click CTA, soft CRM grid wash, pastel how-it-works timeline, EB-04 soft theme-wash closing with dark text; brand CTA red immutable.",
+    "palette_id": "P-02",
+    "note": "compose — P-02 Peach Red overrides theme surfaces; brand CTA + testimonial pastels immutable"
   },
   "phase_2": {
     "status": "complete",
     "webpage_blueprint": {
-      "page_slug": "firebird-2",
-      "archetype": "firebird-db-landing",
+      "page_slug": "testing-18",
+      "archetype": "dashboard-examples-landing-sales",
       "structure_mode": "compose",
+      "palette_id": "P-02",
+      "end_banner_id": "EB-04",
       "sections": [
         {
           "brief_section": "hero",
-          "source_site": "webtemplate/firebird",
-          "source_section_id": "za-banner-section",
+          "source_site": "Executive-Dashboards",
+          "source_section_id": "banner-section",
+          "source_type": "reference",
           "repeat_count": 1,
-          "layout_style": "peach split — h1 + What-is lead + ACCESS CTA · img 563×467",
-          "bg_treatment": "peach-hero #fef2f2",
           "banner_slot": "hero",
-          "cta": "ACCESS ZOHO ANALYTICS",
+          "bg_treatment": "gradient-hero",
+          "cta": "Explore Examples",
           "copy": {
-            "h1": "Unleash the power of your Firebird data with Zoho Analytics",
-            "lead": "Firebird is a free and open-source relational database management system (RDBMS), recognized for its robust capabilities, outstanding efficiency, and trustworthiness . Its lean design is renowned for being suitable for both embedded applications and large-scale implementations."
-          },
-          "adaptation_notes": "Live firebird BEM; no Athena zbanner logos row."
-        },
-        {
-          "brief_section": "value-band",
-          "source_site": "webtemplate/firebird",
-          "source_section_id": "za-features-section",
-          "repeat_count": 1,
-          "layout_style": "red 95% rounded band · h2 + .za-feature-title",
-          "bg_treatment": "#d83d3e",
-          "copy": {
-            "h2": "Maximize your Firebird data with the collaboration of Zoho Analytics",
-            "lead": "By enhancing Firebird's capabilities with a range of advanced analytics tools created, Zoho Analytics uncovers valuable insights from unprocessed data."
-          },
-          "adaptation_notes": "::before peach bridge from hero; feature-title 26/40."
-        },
-        {
-          "brief_section": "data-import",
-          "source_site": "webtemplate/firebird",
-          "source_section_id": "zdashboard-section",
-          "id": "data-import",
-          "repeat_count": 1,
-          "layout_style": "centered title + desc + media",
-          "copy": {
-            "h2": "Data import",
-            "body": "Zoho Analytics can seamlessly import data from Firebird and other data sources, enabling easy extraction and integration for analysis."
-          },
-          "adaptation_notes": "Centered stack — not Athena side-by-side."
-        },
-        {
-          "brief_section": "data-preparation",
-          "source_site": "webtemplate/firebird",
-          "source_section_id": "zdashboard-section zdb2",
-          "id": "data-preparation",
-          "repeat_count": 1,
-          "layout_style": "alt zdb2 centered stack",
-          "copy": {
-            "h2": "Data preparation",
-            "body": "Unlock the potential of your Firebird data with the help of Zoho Analytics' in-built data preparation tool. Enrich, cleanse, and transform your data for better analysis."
-          },
-          "adaptation_notes": "Row 2 MUST include zdb2."
-        },
-        {
-          "brief_section": "data-blending",
-          "source_site": "webtemplate/firebird",
-          "source_section_id": "zdashboard-section",
-          "id": "data-blending",
-          "repeat_count": 1,
-          "layout_style": "centered title + desc + media",
-          "copy": {
-            "h2": "Data blending",
-            "body": "Combine data from multiple sources and create meaningful reports and dashboards. Blend data in various ways based on your data source, and get your data analysed effortlessly."
+            "h1": "Explore 50+ Sales Dashboard Examples & Templates",
+            "lead": "Browse real-world sales dashboard examples built for revenue teams. From pipeline tracking to rep performance, find a template that fits your data and get started in minutes."
           }
         },
         {
-          "brief_section": "live-connect",
-          "source_site": "webtemplate/firebird",
-          "source_section_id": "zdashboard-section zdb2",
-          "id": "live-connect",
-          "repeat_count": 1,
-          "layout_style": "alt zdb2 centered stack",
+          "brief_section": "content-blocks",
+          "source_site": "Executive-Dashboards",
+          "source_section_id": "dashboard-wrapper",
+          "source_type": "reference",
+          "layout_style": "zigzag alternating right-content / left-content",
+          "repeat_count": 8,
+          "adaptation_notes": "55% width ::before rectangles, border-radius 30px, NO clip-path; KPIs from brief tables; data-onscroll + zwe-om",
           "copy": {
-            "h2": "Live Connect",
-            "body": "The Live Connect feature in Zoho Analytics helps you to create reports and dashboards with real-time data from Firebird without actually storing your data in Zoho Analytics. Your reports will be updated automatically when your data updates."
-          },
-          "adaptation_notes": "Row 4 MUST include zdb2."
+            "h2": "Sales Dashboard Examples by Type",
+            "lead": "Explore ready-to-use sales dashboard templates for every use case, from pipeline tracking to sales rep performance. Each type includes multiple examples you can customize.",
+            "items": [
+              "Sales Overview Dashboard",
+              "Sales Deals Dashboard",
+              "Sales Activities Dashboard",
+              "Sales Leads Dashboard",
+              "Salesperson Performance Dashboard",
+              "Sales Opportunities Dashboard",
+              "Sales Products Dashboard",
+              "Sales Pipeline Dashboard"
+            ]
+          }
         },
         {
-          "brief_section": "analyze-features",
-          "source_site": "webtemplate/firebird",
-          "source_section_id": "za-analyze-section",
-          "repeat_count": 3,
-          "layout_style": "3-card ul>li img 479×280 + h3 + p",
+          "brief_section": "cta",
+          "source_site": "Executive-Dashboards",
+          "source_section_id": "pre-banner-section",
+          "source_type": "reference",
+          "id": "one-click-cta",
+          "banner_slot": "mid-cta",
+          "bg_treatment": "bg-white",
+          "cta": "Build Sales Dashboards Now",
           "copy": {
-            "h2": "Analyze your Firebird data even deeper with these features of Zoho Analytics",
-            "cards": [
+            "h2": "Create these dashboards in one-click",
+            "lead": "Simply authenticate your CRM, and Zoho Analytics will automatically generate a set of professional dashboards with all the essential metrics and KPIs.",
+            "bullets": [
+              "Takes only a few minutes",
+              "Automated data sync",
+              "Completely customizable"
+            ]
+          }
+        },
+        {
+          "brief_section": "features",
+          "source_site": "sales-dashboard-examples",
+          "source_section_id": "box-icon-section",
+          "source_type": "reference",
+          "repeat_count": 6,
+          "copy": {
+            "h2": "Connect popular CRMs you already use",
+            "lead": "Zoho Analytics integrates with the platforms your sales team relies on every day. Get these sales dashboards generated prebuilt for you as soon as you connect your CRM.",
+            "items": [
+              "Zoho CRM",
+              "Salesforce CRM",
+              "Microsoft Dynamics CRM",
+              "HubSpot CRM",
+              "Zoho Bigin",
+              "Pipedrive CRM"
+            ]
+          }
+        },
+        {
+          "brief_section": "steps",
+          "source_site": "Executive-Dashboards",
+          "source_section_id": "steps-section",
+          "source_type": "reference",
+          "repeat_count": 4,
+          "copy": {
+            "h2": "How to create sales dashboards using Zoho Analytics",
+            "lead": "Connect your data once. Your sales dashboards stay updated automatically.",
+            "items": [
               {
-                "h3": "Data Visualization and Reporting",
-                "p": "With powerful data visualization and reporting capabilities, Zoho Analytics can create interactive and understandable reports and dashboards, and can track Key Performance Indicators (KPIs)."
+                "h3": "STEP 1: Connect your CRM and sales tools",
+                "p": "Link Zoho CRM, Salesforce, HubSpot, Pipedrive, or any other sales tool you use. Data syncs automatically, so your dashboards always reflect current numbers."
               },
               {
-                "h3": "Enhanced Business Intelligence",
-                "p": "Zoho Analytics can enhance your Firebird data with its advanced AI capabilities by performing complex tasks like predictive analysis, what-if analysis and forecast future trends under a minute."
+                "h3": "STEP 2: Access prebuilt sales dashboards",
+                "p": "Get instant access to ready-made dashboards for deals, pipeline, rep performance, leads, and more. Just connect your data and the dashboards populate on their own."
               },
               {
-                "h3": "Scalability and Flexibility",
-                "p": "Both Zoho Analytics and Firebird are scalable solutions that can grow with your business. This feature ensures that your business can extract value from their data as the business grows."
+                "h3": "STEP 3: Build custom dashboards your way",
+                "p": "Drag and drop charts, KPI widgets, and tables to build dashboards that match exactly what your team tracks. Filter by rep, region, time period, or deal stage without writing a single query."
+              },
+              {
+                "h3": "STEP 4: Share dashboards with your team securely",
+                "p": "Share live dashboards with sales managers, executives, or external stakeholders. Control who can view, edit, or export, so the right people see the right data."
               }
             ]
-          },
-          "adaptation_notes": "NOT Athena .zconnecting-section."
+          }
         },
         {
-          "brief_section": "closing-cta",
-          "source_site": "webtemplate/firebird",
-          "source_section_id": "za-bottom-section",
+          "brief_section": "recognition",
+          "source_type": "inject",
+          "source_section_id": "reported-section",
+          "skip_compose": true,
+          "notes": "Report slider injected immediately BEFORE #conclusion"
+        },
+        {
+          "brief_section": "cta",
+          "source_site": "Marketing-Agencies",
+          "source_section_id": "pre-banner-section",
+          "source_type": "reference",
           "id": "conclusion",
-          "repeat_count": 1,
-          "layout_style": "centered h2 + lead + ACCESS CTA",
-          "bg_treatment": "EB-07 soft-mint-closing",
           "banner_slot": "closing-cta",
-          "cta": "ACCESS ZOHO ANALYTICS",
+          "bg_treatment": "theme-wash-closing",
+          "end_banner_id": "EB-04",
+          "cta": "START FOR FREE",
           "copy": {
-            "h2": "Analytics made Simple, Results Made Powerful",
-            "lead": "Use Zoho Analytics to enhance your Firebird data now"
-          },
-          "adaptation_notes": "Add .pre-banner-section; dark text on #e7f6f1 mint wash."
+            "h2": "Ready to build your sales dashboard?",
+            "lead": "Start with a prebuilt template or build from scratch. Connect your CRM, set up your key metrics, and share live dashboards with your team, all in one place."
+          }
+        },
+        {
+          "brief_section": "faq",
+          "source_site": "Executive-Dashboards",
+          "source_section_id": "faq-section",
+          "source_type": "reference",
+          "child_class": "z-accordian",
+          "repeat_count": 5,
+          "copy": {
+            "h2": "FAQs"
+          }
         }
       ]
     }
   },
   "phase_6": {
     "status": "complete",
-    "output_dir": "output/firebird-2",
-    "output_path": "output/firebird-2/",
+    "output_dir": "output/testing-18",
+    "output_path": "output/testing-18/",
     "revise_rounds": 0,
     "approved": true,
-    "notes": "firebird-db-landing compose · gold output/firebird · EB-07 soft-mint · firebird-db-type-scale.css · CTA ACCESS ZOHO ANALYTICS on hero + closing only"
+    "pipeline": "compose",
+    "trusted_brands_injected": true,
+    "trusted_brands_variant": "marquee",
+    "report_slider": true,
+    "notes": "compose done · dashboard-examples-landing-sales · Writer sections ×7 (hero · zigzag×8 · one-click CTA · CRM cards×6 · steps×4 · closing CTA · FAQ×5) · P-02 Peach Red · EB-04 soft theme-wash · no Trusted Brands / report-slider shells (pipeline inject) · no focus rings · CTAs Explore Examples / Build Sales Dashboards Now / START FOR FREE"
   },
   "build_options": {
-    "trusted_brands": false,
-    "report_slider": false,
-    "end_banner_id": "EB-07"
+    "trusted_brands": true,
+    "report_slider": true,
+    "end_banner_id": "EB-04",
+    "trusted_brands_variant": "marquee",
+    "palette_id": "P-02",
+    "template_id": null,
+    "structure_mode": "compose",
+    "palette": {
+      "id": "P-02",
+      "name": "peach-red",
+      "label": "Peach Red",
+      "primary": "#d83d3e",
+      "secondary": "#fef2f2",
+      "tertiary": "#b91c1c"
+    }
   }
 }

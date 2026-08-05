@@ -1,0 +1,31 @@
+{
+  "extracted_at": "2026-08-04T07:43:44.880Z",
+  "source_file": "C:\\Users\\jegap\\AppData\\Local\\Temp\\zwpb-writer-api\\writer-3m0rq5f8713942bba431395723ec18a983f83-1785829424648.docx",
+  "output_file": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\z_workflow\\briefs\\build-msecq9nl.txt",
+  "extraction_method": "writer_api",
+  "page_count": 1,
+  "merged_length": 5765,
+  "footer_chars": null,
+  "per_page_lengths": [],
+  "quality": {
+    "warnings": [],
+    "errors": []
+  },
+  "inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 8,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 5784
+  },
+  "archetype_guess": "integration-campaign-books",
+  "writer_doc_title": "integration page",
+  "source_url": "https://writer.zoho.in/writer/open/3m0rq5f8713942bba431395723ec18a983f83",
+  "document_id": "3m0rq5f8713942bba431395723ec18a983f83"
+}

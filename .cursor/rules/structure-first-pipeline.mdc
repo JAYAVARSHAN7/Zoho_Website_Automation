@@ -7,6 +7,8 @@ alwaysApply: true
 
 When building pages via `z_workflow/cursor-build-workflow.md`, **compose structure from section patterns** — do not clone a whole reference page.
 
+**Exception — UI architecture pick (`clone_webtemplate`):** When the Web Page Builder user selects a catalogue card from `z_workflow/page-templates.json` (not Auto-detect), `similarity.structure_mode` is `clone_webtemplate`. That path **always** runs an end-to-end live webtemplate clone (images, banners, CSS incl. `@import`, JS, motion harness). Still **strip header/nav/footer** (comment placeholders only). **No colour palette.** **★ Trusted Brands** and **★ Report Slider** are forced **off** — live brand band / counts / report-slider shells + hydrators stay intact (do not inject). Template Integration registration also runs this clone as a probe under `output/_tpl-probe/{slug}/` and refuses to save the card if the probe fails. Auto-detect remains compose-only — never whole-page clone.
+
 **New Writer doc?** Read `z_workflow/writer-drop-playbook.md` before Phase 0.
 
 **Writer brief gate:** Zoho **Writer API** only (`web-tool/server/writer-api.js` / Web Page Builder Phase 0). **Never** Chrome MCP or Puppeteer for Writer docs. API auth fail → hard stop; ask user to Sign in with Zoho in the tool.
@@ -33,9 +35,9 @@ Each new writer doc → new page composition. Similarity matching picks **sectio
 2. Set `similarity.primary_source` to the top-scoring reference folder for **tokens and flavour** — not for blind full-page copy.
 3. Build `similarity.source_map`: one entry per **brief section** → reference folder → BEM class → layout style.
 4. Use `section-index.json` alternates when the top site lacks a required section type. If still unmatched, pick from `webtemplate/sitemap-categorized.json` by reading each entry's **`sections[]` descriptions** (type + layout, e.g. `split — text left, image right`, `zigzag — alternating text/image rows`). Use `npm run find:webtemplate -- <type> "<layout keyword>"` to shortlist. Fetch only the matched section live via Chrome MCP in Phase 6 **(live marketing pages only — not Writer)**. Tag each `source_map` entry `source_type: "reference" | "webtemplate"`.
-5. Set `similarity.structure_mode: "compose"` in `state.json` (not `clone_mode`).
+5. Set `similarity.structure_mode: "compose"` in `state.json` for Auto-detect. When a catalogue architecture is selected, set `structure_mode: "clone_webtemplate"` and `clone_source_url` instead (orchestrator / `page-templates.js`).
 
-Synthesis is allowed for individual sections with no reference match — use `team-dna.json` + section-index alternates.
+Synthesis is allowed for individual sections with no reference match — use `team-dna.json` + section-index alternates. (Does not apply to `clone_webtemplate` — that path clones then fills copy.)
 
 ## Build steps (mandatory order)
 
@@ -45,9 +47,10 @@ Synthesis is allowed for individual sections with no reference match — use `te
    - Instantiate the pattern once per brief item (hero ×1, FAQ items ×N, zigzag blocks ×N, cards ×N).
    - Inject copy from `z_workflow/briefs/{slug}.txt` only — no invented sections or headings.
 3. **Write `style.css`** from scratch for this page:
-   - Global typography block at top (per Rulesbook / web-pages-frontend).
-   - `:root` tokens from Phase 1 design tokens.
-   - Copy **only** the CSS rules needed for classes on this page — from the mapped reference section(s), not the whole reference file.
+ - Global typography block at top (per Rulesbook / web-pages-frontend).
+ - `:root` tokens from Phase 1 design tokens.
+ - If `build_options.palette_id` is set (new builds), use that palette’s three colours for theme surfaces — not reference hexes. Brand CTA + testimonial pastels stay fixed.
+ - Copy **only** the CSS rules needed for classes on this page — from the mapped reference section(s), not the whole reference file.
 4. **Write `script.js`** with only behaviors this page uses — copy patterns from reference, trim everything else.
 5. **Link** `../../source/zohocustom.css` and `../../source/product.css`. Use `https://prezohoweb.zoho.com/` for all placeholder images, icons, and banner backgrounds.
 6. **Nav/footer** — comment placeholders only; team inserts templates separately.
@@ -89,6 +92,11 @@ Run `/review` (or checklist in `.cursor/rules/web-pages-frontend.mdc`). **Read `
 - ❌ Building when Writer API auth fails without stopping for Zoho re-sign-in in the Web Page Builder
 - ❌ Keeping reference sections not in the writer's doc
 - ❌ Cloning `output/*` pages as templates (use `section-index.json` + reference site folders)
+- ❌ Whole-page live clone on Auto-detect / compose builds — only when UI architecture pick sets `structure_mode: "clone_webtemplate"`
+- ❌ Applying colour palettes on `clone_webtemplate` runs (live theme colours must stay)
+- ❌ Enabling ★ Trusted Brands / ★ Report Slider on `clone_webtemplate` catalogue picks — UI disables both; clone keeps live brand band, counts, `.report-slider` shells + JS hydrators (injecting strips live motion)
+- ❌ Absolutizing clone scaffold `./style.css` / `../../source/*.css` against the live page URL (breaks local CSS, CTAs, sticky motion)
+- ❌ Leaving spreadsheet `.cta-btn.act-btn` visible beside `.dwnload-btn` twins, or skipping progress `.step-image` accordion swap JS on spreadsheet clones
 - ❌ Inventing section class names when `section-index.json` already has a pattern
 - ❌ Building nav or footer code
 - ❌ Skipping JS for accordion / slick / tabs when those sections are present
@@ -99,6 +107,7 @@ Run `/review` (or checklist in `.cursor/rules/web-pages-frontend.mdc`). **Read `
 - ❌ Skipping `z_workflow/gold-snippets/database-connector-zresrc-cards.css` on `database-connector-landing` — `.zresrc-list` must be BOX cards (35px pad · 12px radius · soft shadow) + `.learn-more-cta`
 - ❌ Omitting `<img class="zconnecting-icon">` placeholders on DB-connector key features — live Athena icons are images (sprite/PNG), not text
 - ❌ Filling testimonials marquee on `what-is-business-intelligence` — header + See all link only; no `.zwc-nav-box` cards
+- ❌ Emitting empty `.za-custories-section` overall placeholders (`&nbsp;` cards) — pipeline injects `.testimonials-section` content placeholders (quotes/names + prezohoweb photos) from `web-tool/testimonials/`
 - ❌ Matching Shopify / SaaS app-connector briefs to `database-connector-landing` because of **Data blending** — use `app-connector-landing` (gold: live `shopify-advanced-analytics.html`)
 - ❌ Matching **Mobile Apps** / `ZA BI APP Main Page` / `mobile-apps.html` briefs to `database-connector-landing` because of **Zia Insights** — use `mobile-apps-landing` (gold: live `mobile-apps.html`)
 - ❌ Matching **Firebird** / `firebird.html` briefs to Athena `database-connector-landing` — use `firebird-db-landing` (gold: `output/firebird` · snippet `firebird-db-type-scale.css`)
@@ -108,6 +117,7 @@ Run `/review` (or checklist in `.cursor/rules/web-pages-frontend.mdc`). **Read `
 - ❌ Shipping unscoped `.trust-icon { margin: -120px }` with Trusted Brands inject — clips logo marquee (gold: `output/bi-software-3`)
 - ❌ Appending Writer “Separate banner for this:” lines inside `.progress-section` / goals accordion — emit sibling `.pre-banner` (gold: `#goals-align-banner` in `output/what-is-business-intelligence-lp-3`)
 - ❌ Using testing-3 clip-path / 55% zigzag panels on spreadsheet-reporting landings — use live cream 871×570 cards instead
+- ❌ Adding `.excel-migration-section .migration-wrapper::before` rose/cream/clip-path soft panels behind the migration image — image box only; no decorative secondary wash blob
 - ❌ Article TOC without peach `.banner` **inside** `ul#tabs`, or crushed tables — `.table-wrap { overflow-x:auto }` + `.comparison-table-7col` min-width 1200px + `word-break:normal` (gold: `output/cloud-analytics`)
 - ❌ Narrow TOC + content starting early — **340px** `.left-tab`, `.cont-sec { margin-left: 100px }`, peach CTA scrolls **with** TOC
 - ❌ Putting FAQ / FAQs / `#faqs` in the left-tab TOC — sidebar lists article sections only; FAQ stays as `.faq-section` after `.tabsection` (live `cloud-reporting-tools`)

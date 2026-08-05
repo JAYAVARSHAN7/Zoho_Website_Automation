@@ -157,6 +157,13 @@ Extract tokens from mapped reference sections + source files into `state.json �
 - Spacing, radii, transitions from the reference sections used
 - One-sentence `team_flavour` summary
 
+**Manual page palette (new builds only):** If `build_options.palette_id` is set (P-01…P-10 from `z_workflow/page-palettes.json` / Web Page Builder Step 3), use that palette’s three colours for `--color-primary`, `--color-secondary`, and `--color-tertiary` instead of reference theme hexes. Remap hero / section / banner backgrounds to the chosen palette. Keep structure/BEM from the archetype. Do **not** change brand CTA `#e42527` or testimonial peach/mint/blue. Omit `palette_id` → keep today’s reference-derived colours (legacy runs unchanged).
+
+**Workflow (enforced):**
+1. Gold snippets + `section-composites` `mandatory_css` use `var(--color-secondary/primary)` (with live cream/gold fallbacks) — never hardcode theme surfaces when copying.
+2. Web-tool runs a **deterministic remapper** after compose **and again after validate** (`applyPaletteRemap`) so leftover `#fef8eb` / `#eca91c` / peach EB-06 hexes always become palette tokens.
+3. Restart the web-tool server after pulling these changes so new builds pick up the remapper.
+
 ---
 
 ## 5. Phase 2 — Page blueprint (no code yet)
@@ -191,7 +198,7 @@ Output: `output/{page-slug}/` with exactly three files: `index.html`, `style.css
    - All 7 breakpoints at bottom
 3. **Write `script.js`** — only behaviors present (accordion, slick, tabs, sticky scroll, etc.)
 4. **Link** `../../source/zohocustom.css` and `../../source/product.css`
-5. **Images** — universal placeholder `https://prezohoweb.zoho.com/` + `<!-- TODO: replace with final asset -->` (see `Rulesbook.md` §2.8)
+5. **Images** — universal placeholder `https://prezohoweb.zoho.com/` + `<!-- TODO: replace with final asset -->` (see `Rulesbook.md` §2.8). Every content `<img>` needs **numeric** `width` and `height` (never `width="100%"` alone) plus CSS `min-height` / `aspect-ratio` so placeholders do not collapse to a thin strip.
 6. **Nav/footer** — placeholders only:
 
 ```html

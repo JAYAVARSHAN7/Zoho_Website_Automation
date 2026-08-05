@@ -1,0 +1,93 @@
+{
+  "pass": false,
+  "output_dir": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\output\\embedded-sales-5",
+  "slug": "embedded-sales-5",
+  "archetype": "embedded-sales-analytics",
+  "inventory": {
+    "example_row": 0,
+    "impl_step": 0,
+    "feature_block": 0,
+    "persona_block": 0,
+    "benefit_block": 0,
+    "za_inner_testimonials": 2,
+    "z_accordian_box": 9,
+    "cont_sec": 11,
+    "banner": 5,
+    "tabsection": 1,
+    "faq_section": 1,
+    "cta_button_count": 4,
+    "cta_texts": [
+      "Start Free Trial",
+      "Sign up for free",
+      "Start Free Trial",
+      "Schedule a Demo"
+    ],
+    "h1_count": 1,
+    "has_page_container": true,
+    "has_nav_placeholder": false,
+    "has_footer_placeholder": true,
+    "has_zoho_placeholder": false,
+    "has_placehold_co": false,
+    "has_local_assets": false,
+    "has_cta_visibility_override": true,
+    "has_brand_cta_token": true,
+    "pre_banner_section": 0,
+    "has_pre_banner_background": false
+  },
+  "brief_inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 11,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 20299,
+    "example_row_count": 5,
+    "example_row_missing": [],
+    "impl_step_count": 7,
+    "impl_step_missing": [],
+    "feature_block_count": 7,
+    "feature_block_missing": [],
+    "persona_block_count": 4,
+    "persona_block_missing": [],
+    "benefit_block_count": 4,
+    "benefit_block_missing": [],
+    "customer_story_count": 2,
+    "customer_story_missing": []
+  },
+  "banner_audit": {
+    "hero_bg_fingerprint": null,
+    "closing_bg_fingerprint": null,
+    "mid_white_bg_fingerprint": null,
+    "slots": [
+      {
+        "type": "hero",
+        "class": "banner",
+        "banner_slot": "hero",
+        "bg_treatment": "dark-card-hero"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner",
+        "banner_slot": "inline-cta",
+        "bg_treatment": "inline-card"
+      }
+    ]
+  },
+  "errors": [
+    "Expected ≥5 `.example-row`, found 0",
+    "Expected ≥7 `.impl-step`, found 0",
+    "Expected ≥7 `.feature-block`, found 0",
+    "Expected ≥4 `.persona-block`, found 0",
+    "Expected ≥4 `.benefit-block`, found 0"
+  ],
+  "warnings": [
+    "Nav placeholder comment not found (expected dev handoff slot)",
+    "No prezohoweb.zoho.com placeholder images found"
+  ],
+  "validated_at": "2026-08-05T05:48:14.672Z"
+}

@@ -394,6 +394,8 @@ The dev team replaces this URL with final assets at handoff.
 
 Keep `width` and `height` from the Figma/brief dimensions — only the `src` is universal.
 
+**Critical — prezohoweb has no intrinsic size:** Never use `width="100%"` alone (or CSS `height: auto` without `min-height`). Content placeholders that omit numeric `width`/`height` collapse to a thin strip in the browser. Always set numeric attrs (e.g. `width="720" height="480"`) **and** CSS `min-height` + `aspect-ratio` + `object-fit: cover` on `.migration-image`, `.dashboard-image`, and similar content images. The web-tool post-compose step `fixPlaceholderImagesInOutput` enforces this for common classes.
+
 **Required on every placeholder CSS background (banners, hero sections, decorative panels):**
 
 ```css

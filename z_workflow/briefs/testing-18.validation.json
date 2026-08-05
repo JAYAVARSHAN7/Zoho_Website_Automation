@@ -1,0 +1,52 @@
+{
+  "pass": true,
+  "file": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\z_workflow\\briefs\\testing-18.txt",
+  "archetype": "dashboard-examples-landing-sales",
+  "archetype_score": 13,
+  "archetype_forced": false,
+  "structure_only": false,
+  "required_found": [
+    "Explore Examples",
+    "Build Sales Dashboards Now",
+    "Connect popular CRMs",
+    "STEP 1",
+    "STEP 4",
+    "START FOR FREE"
+  ],
+  "required_missing": [],
+  "inventory": {
+    "step_count": 4,
+    "step_numbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "faq_count": 5,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 6991,
+    "example_row_count": 0,
+    "example_row_missing": [],
+    "impl_step_count": 4,
+    "impl_step_missing": [],
+    "feature_block_count": 0,
+    "feature_block_missing": [],
+    "persona_block_count": 0,
+    "persona_block_missing": [],
+    "benefit_block_count": 0,
+    "benefit_block_missing": [],
+    "customer_story_count": 0,
+    "customer_story_missing": []
+  },
+  "errors": [],
+  "warnings": [
+    "Only 0 --- PAGE N --- markers (expected ~10)"
+  ],
+  "validated_at": "2026-08-05T06:34:46.219Z"
+}

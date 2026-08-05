@@ -219,6 +219,8 @@ Extract from mapped reference sections + `source/` into `state.json → phase_1.
 - Spacing, radii, transitions from sections actually used
 - One-sentence `team_flavour` summary
 
+**Page palette override (new builds):** When `state.build_options.palette_id` is set, replace reference theme colours with the three hexes from `z_workflow/page-palettes.json`. Same archetype composition still uses the chosen palette for banners/backgrounds. Brand CTA + testimonial pastels stay immutable.
+
 ---
 
 ## 7. Phase 2 — Page blueprint (no code)

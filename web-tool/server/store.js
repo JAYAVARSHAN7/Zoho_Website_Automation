@@ -204,7 +204,7 @@ export const Users = {
 // ── Runs ───────────────────────────────────────────────────────
 
 export const Runs = {
-  create({ user_id, writer_doc_url, slug, page_title, trusted_brands, report_slider, template_id }) {
+  create({ user_id, writer_doc_url, slug, page_title, trusted_brands, report_slider, template_id, palette_id }) {
     const rows = load('runs');
     const run = {
       id: newId('run'),
@@ -220,6 +220,7 @@ export const Runs = {
       trusted_brands: trusted_brands === true, // whether to inject the brand marquee
       report_slider: report_slider === true,   // whether to inject analysts quotes + ratings
       template_id: template_id || null,         // optional page-structure template hint
+      palette_id: palette_id || null,           // optional P-01…P-10 theme (new builds only)
       created_at: now(),
       updated_at: now()
     };

@@ -10,7 +10,10 @@
 
 import { BRAND_STATS } from './brands-data.js';
 
-/** Base URL for brand logo assets in local / preview builds. */
+/** Base URL for brand logo assets — zohowebstatic loads reliably in clone/preview. */
+export const ZOHO_WEB_STATIC_BASE = 'https://www.zohowebstatic.com';
+
+/** Legacy placeholder host (compose scaffold only). */
 export const PREZOHO_WEB_BASE = 'https://prezohoweb.zoho.com';
 
 // Marquee speed calibrated from live zoho.com/analytics Slick track (30-brand IN list):
@@ -34,14 +37,28 @@ const TRUSTED_BRANDS_START_MARKER = 'TRUSTED BRANDS SECTION — auto-injected by
 const TRUSTED_BRANDS_END_MARKER = 'END TRUSTED BRANDS SECTION';
 
 /**
- * Prepend prezohoweb base URL so logo images load in local preview.
- * Accepts relative (/sites/…) or absolute URLs.
+ * Resolve brand logo URL — prefer zohowebstatic for marquee logos (clone + preview).
+ * Accepts relative (/sites/…) or absolute URLs; remaps prezohoweb → zohowebstatic.
+ * @param {string} path
+ * @param {{ preferStatic?: boolean }} [opts]
  */
-export function resolveBrandImgPath(path) {
-  if (!path) return PREZOHO_WEB_BASE;
-  if (/^https?:\/\//i.test(path)) return path;
-  const normalized = path.startsWith('/') ? path : `/${path}`;
-  return `${PREZOHO_WEB_BASE}${normalized}`;
+export function resolveBrandImgPath(path, opts = {}) {
+  const preferStatic = opts.preferStatic !== false;
+  const base = preferStatic ? ZOHO_WEB_STATIC_BASE : PREZOHO_WEB_BASE;
+
+  if (!path) return base;
+
+  let url = path;
+  if (!/^https?:\/\//i.test(url)) {
+    const normalized = url.startsWith('/') ? url : `/${url}`;
+    url = `${base}${normalized}`;
+  }
+
+  if (preferStatic) {
+    url = url.replace(/^https?:\/\/prezohoweb\.zoho\.com/i, ZOHO_WEB_STATIC_BASE);
+  }
+
+  return url;
 }
 
 /**
@@ -61,6 +78,82 @@ export function stripTrustedBrandsBlock(html) {
   if (commentStart === -1 || commentEnd === -1) return html;
 
   return html.slice(0, commentStart) + html.slice(commentEnd + 3);
+}
+
+/**
+ * Remove live or leftover trusted-brand bands (za-brandsCounts / branding-section),
+ * including nested <section> children. Used before re-inject so clone pages don't
+ * keep the live marquee shell beside the Web Page Builder inject.
+ * @param {string} html
+ * @returns {string}
+ */
+export function stripLiveTrustedBrandsSections(html) {
+  let out = stripTrustedBrandsBlock(html);
+  // Live spreadsheet / many landings use <div class="za-brandsCounts">, not <section>
+  out = removeElementsByClass(out, 'za-brandsCounts', ['div', 'section']);
+  out = removeElementsByClass(out, 'branding-section', ['section', 'div']);
+  // Drop orphaned inject <style>/<script> that sat after a prior strip
+  out = out.replace(
+    /<script>\s*document\.addEventListener\(["']DOMContentLoaded["'][\s\S]*?\.za-brandsCounts[\s\S]*?<\/script>/gi,
+    ''
+  );
+  out = out.replace(/<style>\s*\/\*\s*── Trusted Brands Block[\s\S]*?<\/style>/gi, '');
+  return out;
+}
+
+/**
+ * Remove elements with a given class, supporting nested same-tag children.
+ * @param {string} html
+ * @param {string} className
+ * @param {string[]} tags
+ */
+function removeElementsByClass(html, className, tags = ['section', 'div']) {
+  let out = html;
+  for (const tag of tags) {
+    out = removeTagByClass(out, tag, className);
+  }
+  return out;
+}
+
+/**
+ * @param {string} html
+ * @param {string} tag
+ * @param {string} className
+ */
+function removeTagByClass(html, tag, className) {
+  const openRe = new RegExp(
+    `<${tag}\\b[^>]*\\bclass=["'][^"']*\\b${className}\\b[^"']*["'][^>]*>`,
+    'i'
+  );
+  const tagRe = new RegExp(`</?${tag}\\b[^>]*>`, 'gi');
+  let out = html;
+  let guard = 0;
+  while (guard++ < 8) {
+    const m = out.match(openRe);
+    if (!m || m.index == null) break;
+    const start = m.index;
+    const afterOpen = start + m[0].length;
+    let depth = 1;
+    tagRe.lastIndex = afterOpen;
+    let end = -1;
+    let tm;
+    while ((tm = tagRe.exec(out)) !== null) {
+      if (new RegExp(`^</${tag}`, 'i').test(tm[0])) depth -= 1;
+      else depth += 1;
+      if (depth === 0) {
+        end = tm.index + tm[0].length;
+        break;
+      }
+    }
+    if (end < 0) break;
+    out = out.slice(0, start) + out.slice(end);
+  }
+  return out;
+}
+
+/** @deprecated use removeElementsByClass */
+function removeSectionsByClass(html, className) {
+  return removeElementsByClass(html, className, ['section']);
 }
 
 /**

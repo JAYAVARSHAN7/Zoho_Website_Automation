@@ -3,7 +3,7 @@
 // Variant is chosen from section-composites / archetype (composer agreement).
 
 import fs from 'node:fs';
-import { buildMarqueeSnippet, stripTrustedBrandsBlock } from './marquee-template.js';
+import { buildMarqueeSnippet, stripLiveTrustedBrandsSections } from './marquee-template.js';
 import { buildBrandingSectionSnippet } from './branding-section-template.js';
 import { DEFAULT_BRAND_LIST } from './brands-data.js';
 import { resolveTrustedBrandsVariant } from './variants.js';
@@ -27,7 +27,8 @@ function buildSnippetForVariant(variant, brands) {
  * @returns {string}
  */
 export function injectTrustedBrandsIntoHtml(html, brands = DEFAULT_BRAND_LIST, opts = {}) {
-  const cleaned = stripTrustedBrandsBlock(html);
+  // Always strip prior inject + live clone brand bands so checkbox inject is clean.
+  const cleaned = stripLiveTrustedBrandsSections(html);
   const resolved =
     opts.variant === 'marquee' || opts.variant === 'branding-section'
       ? { variant: opts.variant, meta: {}, source: 'explicit' }
@@ -127,8 +128,13 @@ export function verifyTrustedBrandsHtml(html, opts = {}) {
     if (!html.includes('loading="lazy"')) {
       errors.push('Brand logo images must use loading="lazy"');
     }
-    if (!html.includes('https://prezohoweb.zoho.com/sites/zweb/images/otherbrandlogos/')) {
-      errors.push('Brand logos must use https://prezohoweb.zoho.com/ image paths');
+    if (
+      !html.includes('https://www.zohowebstatic.com/sites/zweb/images/otherbrandlogos/') &&
+      !html.includes('https://prezohoweb.zoho.com/sites/zweb/images/otherbrandlogos/')
+    ) {
+      errors.push(
+        'Brand logos must use https://www.zohowebstatic.com/ or prezohoweb /sites/zweb/images/otherbrandlogos/ paths'
+      );
     }
 
     const logoCount = (html.match(/class="ae-icon"/g) || []).length;

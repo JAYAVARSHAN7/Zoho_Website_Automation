@@ -1,0 +1,54 @@
+{
+  "pass": true,
+  "file": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\z_workflow\\briefs\\testing-11.txt",
+  "archetype": "spreadsheet-reporting-landing",
+  "archetype_score": null,
+  "archetype_forced": true,
+  "structure_only": true,
+  "required_found": [],
+  "required_missing": [
+    "Replace Excel Reporting with Zoho Analytics",
+    "Why Move Beyond Excel for Reporting?",
+    "The limits of traditional spreadsheets",
+    "What Zoho Analytics Can Do That Excel Can",
+    "Excel vs Zoho Analytics: A quick comparison",
+    "Migrate Your Excel Sheets in Minutes",
+    "Try Zoho Analytics for free",
+    "Excel Reporting FAQs"
+  ],
+  "inventory": {
+    "step_count": 4,
+    "step_numbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "faq_count": 5,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 6991,
+    "example_row_count": 0,
+    "example_row_missing": [],
+    "impl_step_count": 4,
+    "impl_step_missing": [],
+    "feature_block_count": 0,
+    "feature_block_missing": [],
+    "persona_block_count": 0,
+    "persona_block_missing": [],
+    "benefit_block_count": 0,
+    "benefit_block_missing": [],
+    "customer_story_count": 0,
+    "customer_story_missing": []
+  },
+  "errors": [],
+  "warnings": [
+    "Missing required strings (8): Replace Excel Reporting with Zoho Analytics · Why Move Beyond Excel for Reporting? · The limits of traditional spreadsheets · What Zoho Analytics Can Do That Excel Can · Excel vs Zoho Analytics: A quick comparison · Migrate Your Excel Sheets in Minutes · Try Zoho Analytics for free · Excel Reporting FAQs"
+  ],
+  "validated_at": "2026-07-24T10:44:59.731Z"
+}

@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "description": "Web Page Builder architecture catalogue. Choosing a card runs the clone_webtemplate pipeline: full end-to-end live page clone (images, banners, CSS, JS), strip header/nav/footer only, fill Writer copy, no colour palette. Template Integration registers a card only after a successful clone probe under output/_tpl-probe/{slug}/. Auto-detect (null) stays structure-first compose.",
+  "templates": [
+    {
+      "id": "spreadsheet-reporting-landing",
+      "name": "Spreadsheet Reporting",
+      "short_desc": "Hero · Progress · Limits · Zigzag · Compare · Migrate · FAQ",
+      "kind": "product-landing",
+      "webtemplate": {
+        "slug": "spreadsheet-reporting",
+        "url": "https://www.zoho.com/analytics/spreadsheet-reporting.html",
+        "label": "spreadsheet-reporting.html"
+      },
+      "archetype": "spreadsheet-reporting-landing",
+      "writer_skeleton": [
+        "Hero headline + dual CTAs (Try free / Watch demo)",
+        "Why move beyond Excel — progress accordion + images",
+        "Limits of traditional spreadsheets — card grid",
+        "What Zoho can do that Excel can't — zigzag capability rows",
+        "Excel vs Zoho Analytics — comparison table",
+        "Migrate your Excel sheets — migration steps",
+        "Mid CTA band",
+        "Testimonials + recognition placeholders",
+        "Closing CTA band",
+        "Excel Reporting FAQs"
+      ],
+      "thumb_key": "spreadsheet"
+    },
+    {
+      "id": "database-connector-landing",
+      "name": "Database Connector",
+      "short_desc": "Hero · Trust · Value · 4× Zigzag · Features · Testimony · CTA",
+      "kind": "db-connector",
+      "webtemplate": {
+        "slug": "amazon-athena",
+        "url": "https://www.zoho.com/analytics/amazon-athena.html",
+        "label": "amazon-athena.html"
+      },
+      "archetype": "database-connector-landing",
+      "writer_skeleton": [
+        "Hero — connect [DB] to Zoho Analytics",
+        "Trusted brands placeholder",
+        "What is [DB]?",
+        "How Zoho Analytics + [DB] bring value together",
+        "Data Import / Prep / Live Connect / Blending — 4 zigzag rows",
+        "Key features icon grid",
+        "Optional competitor comparison",
+        "Customer testimony placeholder",
+        "Learn more resources",
+        "Closing CTA"
+      ],
+      "thumb_key": "db-connector"
+    },
+    {
+      "id": "app-connector-landing",
+      "name": "App Connector",
+      "short_desc": "Hero · Brands · Pitch · Accordion · Features · How-tos · CTA",
+      "kind": "app-connector",
+      "webtemplate": {
+        "slug": "shopify-advanced-analytics",
+        "url": "https://www.zoho.com/analytics/shopify-advanced-analytics.html",
+        "label": "shopify-advanced-analytics.html"
+      },
+      "archetype": "app-connector-landing",
+      "writer_skeleton": [
+        "Hero — maximize your [app] analytics",
+        "Trusted brands (branding-section)",
+        "Native app pitch banner",
+        "Why choose Zoho — feature accordion + dashboards",
+        "Key features grid",
+        "Related connectors (optional)",
+        "Customer testimony",
+        "Ratings / recognition",
+        "Solutions / How-tos",
+        "Closing CTA"
+      ],
+      "thumb_key": "app-connector"
+    },
+    {
+      "id": "white-label-reporting-landing",
+      "name": "White Label Reporting",
+      "short_desc": "Hero · Insights · Sticky stack · Benefits · Ratings · FAQ",
+      "kind": "product-landing",
+      "webtemplate": {
+        "slug": "white-label-reporting-tool",
+        "url": "https://www.zoho.com/analytics/white-label-reporting-tool.html",
+        "label": "white-label-reporting-tool.html"
+      },
+      "archetype": "white-label-reporting-landing",
+      "writer_skeleton": [
+        "Hero — white label reporting + Book my Demo",
+        "Webinar / intro band",
+        "Key features insights (×5)",
+        "Sticky stack — build steps (×4)",
+        "Build vs buy / benefits icon grid",
+        "Customer stories placeholder",
+        "Ratings + analyst badges",
+        "Closing CTA",
+        "FAQs"
+      ],
+      "thumb_key": "white-label"
+    },
+    {
+      "id": "mobile-apps-landing",
+      "name": "Mobile Apps",
+      "short_desc": "Hero · Native intro · Accordion · Product cards · CTA",
+      "kind": "mobile-apps",
+      "webtemplate": {
+        "slug": "mobile-apps",
+        "url": "https://www.zoho.com/analytics/mobile-apps.html",
+        "label": "mobile-apps.html"
+      },
+      "archetype": "mobile-apps-landing",
+      "writer_skeleton": [
+        "Hero — Zoho Analytics Mobile Apps",
+        "Trusted brands (branding-section)",
+        "Native approach intro",
+        "What makes apps stand out — feature accordion",
+        "Mobile BI App + Dashboards App product cards",
+        "Testimony placeholder",
+        "Ratings band",
+        "Closing CTA"
+      ],
+      "thumb_key": "mobile-apps"
+    },
+    {
+      "id": "dashboard-examples-landing-sales",
+      "name": "Dashboard Examples",
+      "short_desc": "Hero · Zigzag types · One-click · CRM · Steps · FAQ",
+      "kind": "dashboard-examples",
+      "webtemplate": {
+        "slug": "dashboard-examples-sales",
+        "url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
+        "label": "dashboard-examples/sales.html"
+      },
+      "archetype": "dashboard-examples-landing-sales",
+      "writer_skeleton": [
+        "Hero — Explore 50+ Sales Dashboard Examples & Templates + Explore Examples CTA",
+        "Sales Dashboard Examples by Type — zigzag dashboard rows ×N from brief",
+        "Create these dashboards in one-click — Build Sales Dashboards Now",
+        "Connect popular CRMs you already use — integration cards ×N",
+        "How to create sales dashboards — STEP 1–4",
+        "Recognition / testimonials placeholders (keep live bands if present)",
+        "Closing CTA — Ready to build + START FOR FREE",
+        "Frequently asked questions ×N from brief"
+      ],
+      "thumb_key": "dashboard"
+    },
+    {
+      "id": "what-is-business-intelligence-landing",
+      "name": "What Is Business Intelligence",
+      "short_desc": "Hero · Trust · Stats · General · Cta · Sticky Stack · Comparison",
+      "kind": "product-landing",
+      "webtemplate": {
+        "slug": "what-is-business-intelligence",
+        "url": "https://www.zoho.com/analytics/what-is-business-intelligence.html",
+        "label": "what-is-business-intelligence.html"
+      },
+      "archetype": "what-is-business-intelligence",
+      "writer_skeleton": [
+        "Hero",
+        "Trust",
+        "Stats",
+        "What is Business Intelligence?",
+        "Want to see how BI looks in action? Explore an interactive BI demo",
+        "How does Business Intelligence work?",
+        "Traditional BI vs Modern BI: Comparison",
+        "The benefits of Business Intelligence",
+        "Hear from our happy customers",
+        "Broad goals of Business Intelligence software and tools",
+        "How do companies use Business Intelligence",
+        "Industrial use cases of Business Intelligence",
+        "Empower your business with intelligent insights.",
+        "Frequently asked questions"
+      ],
+      "thumb_key": "generic",
+      "auto_registered": true,
+      "registered_at": "2026-08-04T12:01:47.863Z"
+    },
+    {
+      "id": "cloud-reporting-tools-landing",
+      "name": "Embedded Sales Analytics",
+      "short_desc": "Hero · Tabs · Faq",
+      "kind": "product-landing",
+      "webtemplate": {
+        "slug": "cloud-reporting-tools",
+        "url": "https://www.zoho.com/analytics/cloud-reporting-tools.html",
+        "label": "cloud-reporting-tools.html"
+      },
+      "archetype": "cloud-reporting-tools-landing",
+      "writer_skeleton": [
+        "Hero",
+        "In this article",
+        "Frequently Asked Questions"
+      ],
+      "thumb_key": "generic",
+      "auto_registered": true,
+      "registered_at": "2026-08-05T05:34:42.251Z"
+    }
+  ]
+}

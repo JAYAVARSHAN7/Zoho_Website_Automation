@@ -1,0 +1,111 @@
+{
+  "pass": false,
+  "output_dir": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\output\\what-is-business-intelligence-lp-4",
+  "slug": "what-is-business-intelligence-lp-4",
+  "archetype": "what-is-business-intelligence",
+  "inventory": {
+    "example_row": 0,
+    "impl_step": 0,
+    "feature_block": 0,
+    "persona_block": 0,
+    "benefit_block": 0,
+    "za_inner_testimonials": 0,
+    "z_accordian_box": 5,
+    "cont_sec": 0,
+    "banner": 4,
+    "tabsection": 0,
+    "faq_section": 1,
+    "cta_button_count": 2,
+    "cta_texts": [
+      "Get Started",
+      "Start your free BI journey today"
+    ],
+    "h1_count": 1,
+    "has_page_container": true,
+    "has_nav_placeholder": false,
+    "has_footer_placeholder": true,
+    "has_zoho_placeholder": false,
+    "has_placehold_co": false,
+    "has_local_assets": false,
+    "has_cta_visibility_override": true,
+    "has_brand_cta_token": true,
+    "pre_banner_section": 0,
+    "has_pre_banner_background": false
+  },
+  "brief_inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 7,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": true,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 17632,
+    "example_row_count": 0,
+    "example_row_missing": [],
+    "impl_step_count": 0,
+    "impl_step_missing": [],
+    "feature_block_count": 0,
+    "feature_block_missing": [],
+    "persona_block_count": 0,
+    "persona_block_missing": [],
+    "benefit_block_count": 0,
+    "benefit_block_missing": [],
+    "customer_story_count": 0,
+    "customer_story_missing": []
+  },
+  "banner_audit": {
+    "hero_bg_fingerprint": null,
+    "closing_bg_fingerprint": null,
+    "mid_white_bg_fingerprint": null,
+    "slots": [
+      {
+        "type": "hero",
+        "class": "banner",
+        "banner_slot": "hero",
+        "bg_treatment": "centered-overview-hero"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner",
+        "banner_slot": "mid-cta",
+        "bg_treatment": "inline-demo-band"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner",
+        "banner_slot": "goals-banner",
+        "bg_treatment": "prezoho-placeholder-banner",
+        "id": "goals-align-banner"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner",
+        "banner_slot": "closing-cta",
+        "bg_treatment": "end-banner-pool",
+        "id": "conclusion"
+      }
+    ]
+  },
+  "errors": [
+    "Missing required CTA text: \"Start your BI journey today\"",
+    "closing-cta banner must include primary CTA \"Start your BI journey today\"",
+    "What-is-BI type scale: h1 42px, h2 32px, h3 24px required (live 39804.css / gold-snippets/what-is-bi-type-scale.css / output/what-is-business-intelligence-lp-3)",
+    "Testimonials PLACEHOLDER ONLY — do not append .zwc-nav-box cards (gold: output/what-is-business-intelligence-lp-3)",
+    "Closing CTA (#conclusion) needs a real end-banner background from z_workflow/end-banner-types.json — not plain white"
+  ],
+  "warnings": [
+    "Testimonials placeholder: include <!-- TODO: INSERT TESTIMONIALS HERE --> or empty .zwc-nav-scroll-section aria-label",
+    "Mandatory CSS snippet may be missing or altered: .page-container p { margin: 0 0 20px; }…",
+    "Mandatory CSS snippet may be missing or altered: .p-90 { padding: 90px 0; }…",
+    "Mandatory CSS snippet may be missing or altered: #goals-align-banner.pre-banner { background-image: url('http…",
+    "Mandatory CSS snippet may be missing or altered: .testimonials-section .content-wrap a { color: var(--primary…",
+    "Mandatory CSS snippet may be missing or altered: .testimonials-section .content-wrap a .arrow { border-color:…",
+    "Nav placeholder comment not found (expected dev handoff slot)",
+    "No prezohoweb.zoho.com placeholder images found"
+  ],
+  "validated_at": "2026-08-05T05:12:30.528Z"
+}

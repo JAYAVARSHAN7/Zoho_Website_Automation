@@ -111,7 +111,7 @@
     position: absolute;
     left: 0;
     top: 0;
-    background: #008ef5;
+    background: var(--color-primary, #008ef5);
     height: 0;
     width: 2px;
     animation: progressHeight 8s linear forwards;
@@ -217,7 +217,8 @@
     width: 871px;
     max-width: 68%;
     height: 570px;
-    background: #fef8eb;
+    /* Soft panel: follows page palette (--color-secondary). Fallback = live cream. */
+    background: var(--color-secondary, #fef8eb);
     border-radius: 30px;
     z-index: 0;
     top: 50%;
@@ -251,8 +252,8 @@
 .dashboard-wrapper .main-wrapper .content-wrapper ul li .check {
     height: 16px;
     width: 8px;
-    border-bottom: 3px solid #1644b3;
-    border-right: 3px solid #1644b3;
+    border-bottom: 3px solid var(--color-tertiary, var(--color-primary, #1644b3));
+    border-right: 3px solid var(--color-tertiary, var(--color-primary, #1644b3));
     transform: rotate(45deg);
     margin-right: 13px;
     display: inline-block;
@@ -264,8 +265,10 @@
     border: 5px solid #000;
     border-radius: 20px;
     width: 100%;
+    max-width: 100%;
     height: auto;
     min-height: 300px;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     display: block;
     background: #fff;
@@ -293,34 +296,64 @@
     padding: 18px;
 }
 
-.comparison-table table .analytics-dark { background-color: #fff6e2; }
-.comparison-table table .analytics-light { background-color: #fffbf3; }
+.comparison-table table .analytics-dark { background-color: color-mix(in srgb, var(--color-primary, #eca91c) 10%, var(--color-secondary, #fff6e2)); }
+.comparison-table table .analytics-light { background-color: var(--color-secondary, #fffbf3); }
 
 .comparison-table table tr td:nth-child(2) {
-    border-left: 2px solid #eca91c;
-    border-right: 2px solid #eca91c;
+    border-left: 2px solid var(--color-primary, #eca91c);
+    border-right: 2px solid var(--color-primary, #eca91c);
 }
 
 .comparison-table table thead th.analytics-light {
-    border-left: 2px solid #eca91c;
-    border-right: 2px solid #eca91c;
-    border-top: 2px solid #eca91c;
+    border-left: 2px solid var(--color-primary, #eca91c);
+    border-right: 2px solid var(--color-primary, #eca91c);
+    border-top: 2px solid var(--color-primary, #eca91c);
     border-radius: 10px 10px 0 0;
 }
 
 .comparison-table table tr td:nth-child(2).analytics-light.bottom,
 .comparison-table table tr td:nth-child(2).analytics-dark.bottom {
-    border-bottom: 2px solid #eca91c;
+    border-bottom: 2px solid var(--color-primary, #eca91c);
     border-radius: 0 0 10px 10px;
 }
 
-/* Migration */
+/* Migration split — placeholder MUST keep box size (prezohoweb has no intrinsic dims) */
 .excel-migration-section { background-color: #f8f9fc; }
 
 .excel-migration-section .migration-wrapper {
     display: flex;
     align-items: center;
     position: relative;
+}
+
+.excel-migration-section .migration-wrapper .image-wrapper,
+.excel-migration-section .migration-wrapper .content-wrapper {
+    width: 50%;
+    position: relative;
+    z-index: 1;
+}
+
+.excel-migration-section .migration-wrapper .migration-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 360px;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    background: #f3f4f6;
+    border: 5px solid #00000014;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* NO soft rose/cream ::before panel behind migration image — image box only */
+.excel-migration-section .migration-wrapper.left-content::before,
+.excel-migration-section .migration-wrapper.right-content::before,
+.excel-migration-section .migration-wrapper::before {
+    content: none !important;
+    display: none !important;
 }
 
 .excel-migration-section .migration-step {
@@ -338,7 +371,7 @@
     min-width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #008ef5 0, #9914ff 100%);
+    background: linear-gradient(135deg, var(--color-primary, #008ef5) 0, var(--color-tertiary, #9914ff) 100%);
     position: relative;
     flex-shrink: 0;
 }
@@ -362,10 +395,15 @@
     margin-bottom: 20px;
 }
 
-/* Closing peach band */
+/* Closing band — follows palette; fallback = live peach EB-06 */
 .pre-banner-section.light,
 #conclusion.pre-banner-section {
-    background-image: linear-gradient(34deg, rgba(248, 243, 192, 1) 25%, rgba(255, 218, 221, 1) 56%, rgba(255, 218, 221, 1) 73%);
+    background-image: linear-gradient(
+        34deg,
+        color-mix(in srgb, var(--color-secondary, #f8f3c0) 92%, #fff) 25%,
+        color-mix(in srgb, var(--color-primary, #ffdadf) 16%, var(--color-secondary, #f8f3c0)) 56%,
+        color-mix(in srgb, var(--color-primary, #ffdadf) 22%, #fff) 73%
+    );
     padding: 90px 0;
     text-align: center;
 }
