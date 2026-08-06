@@ -1,0 +1,47 @@
+{
+  "pass": true,
+  "file": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\z_workflow\\briefs\\client-dashboard-software.txt",
+  "archetype": "ppc-agency-client-dashboard",
+  "archetype_score": 13,
+  "archetype_forced": false,
+  "structure_only": false,
+  "required_found": [
+    "Book a free demo",
+    "Everything an agency needs to run a client's dashboard from one place",
+    "Connect every client's stack",
+    "What key features to look for in a client dashboard tool",
+    "Ready to give every client a dashboard",
+    "What is client dashboard software?"
+  ],
+  "required_missing": [],
+  "inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 7,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 8074,
+    "example_row_count": 0,
+    "example_row_missing": [],
+    "impl_step_count": 0,
+    "impl_step_missing": [],
+    "feature_block_count": 0,
+    "feature_block_missing": [],
+    "persona_block_count": 0,
+    "persona_block_missing": [],
+    "benefit_block_count": 0,
+    "benefit_block_missing": [],
+    "customer_story_count": 0,
+    "customer_story_missing": []
+  },
+  "errors": [],
+  "warnings": [
+    "Only 0 --- PAGE N --- markers (expected ~9)"
+  ],
+  "validated_at": "2026-08-05T11:00:42.834Z"
+}

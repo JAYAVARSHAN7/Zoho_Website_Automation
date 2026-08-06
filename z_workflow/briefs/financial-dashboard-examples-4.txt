@@ -1,0 +1,70 @@
+=== CLONE DIRECTIVE ===
+Template: Dashboard Examples
+Archetype (FORCED): dashboard-examples-landing-sales
+Mode: clone_webtemplate
+Live source: https://www.zoho.com/analytics/dashboard-examples/sales.html
+Pipeline ALWAYS clones the FULL live page end-to-end (images, banners, CSS, JS, motion) then fills Writer copy.
+Strip header/nav/footer only. Do NOT use colour palettes. Do NOT replace live images with prezohoweb.
+Writer skeleton slots:
+1. Hero — Explore 50+ Sales Dashboard Examples & Templates + Explore Examples CTA
+2. Trusted Brands — live .za-brandsCounts logo marquee + 16K/3M counts (clone hydrates logos; inject stays OFF)
+3. Sales Dashboard Examples by Type — zigzag dashboard rows ×N from brief
+4. Create these dashboards in one-click — Build Sales Dashboards Now
+5. Connect popular CRMs you already use — integration cards ×N
+6. How to create sales dashboards — STEP 1–4
+7. Recognition / testimonials placeholders (keep live bands if present)
+8. Closing CTA — Ready to build + START FOR FREE
+9. Frequently asked questions ×N from brief
+=== END CLONE DIRECTIVE ===
+Financial dashboard examples - Landing page
+
+Financial dashboard examples - Landing page
+
+Explore 50+ Finance Dashboard Examples &amp; Templates Discover real-world finance dashboard examples built for CFOs, finance teams, and business owners. From P&amp;L tracking to cash flow analysis, find a template that fits your data and business. Explore Examples	
+
+
+Finance Dashboard Examples by Type From cash flow tracking to subscription billing, find a finance dashboard template that fits how your team works with data.
+Finance overview dashboard Get a complete picture of your financial health in one screen. Track assets, liabilities, revenue, and expenses side by side with month-over-month comparisons and a detailed financial overview report underneath. Key KPIs Total assets Total liabilities Revenue Expenses Current assets Current liabilities Accounts receivable Accounts payable	
+	Financial statement dashboard A structured view of your balance sheet and income data across time periods. Compare year-over-year figures for assets, equity, and liabilities without manually pulling statements from your accounting tool. Key KPIs Total assets Total liabilities Total revenue Total expenses Accounts receivable Accounts payable Balance sheet (current year vs prior year)
+Purchases and payables dashboard Monitor your procurement spend, vendor bills, and outstanding balances over time. Spot purchase volume trends, track discount utilization, and keep tabs on aging invoices before they become a cash flow problem. Key KPIs Total purchases Bills generated Average purchase value Discount % Outstanding balances Purchase trend (actual vs forecast) Bills by status	
+	Sales and receivables dashboard Track invoiced revenue, collections, and overdue accounts in one place. See how your sales trend month over month alongside invoice generation rates, and quickly identify where receivables are falling behind. Key KPIs Total sales Invoices generated Closed invoices Average sales value Paid invoices Sales trend (actual vs forecast) Invoice status breakdown
+Subscriptions overview dashboard Keep a pulse on your subscription business: active customers, new signups, cancellations, and average customer lifetime. Spot growth slowdowns early and understand which plans are driving retention. Key KPIs Active subscriptions Active customers Average customer lifetime Monthly LTV New subscriptions Cancellations New customers this month	
+	Revenue overview dashboard Dig into the revenue numbers behind your subscription growth. Compare MRR year over year, track new versus existing revenue, and monitor churn impact on your recurring revenue baseline. Key KPIs YTD revenue Monthly recurring revenue (MRR) New MRR Existing MRR Churned MRR ARPU Revenue growth (this year vs last year)
+Churn overview dashboard Understand exactly where and when you're losing customers. Track churn rate, cancellations, and MRR lost month by month, so your team can act before retention problems compound. Key KPIs Customer churn Churn rate Cancellations MRR lost on cancellations Retention rate Monthly churn trend	
+	Executive overview dashboard A high-level view built for leadership. Combines customer count, subscription activity, revenue, and churn into one clean screen, so executives can assess business health without digging into multiple reports. Key KPIs Total customers Active subscriptions Paid invoice rate Churn rate Total revenue MRR ARPU Monthly revenue trend Customer growth trend
+Revenue and billing intelligence dashboard Go deeper than top-line revenue. This dashboard breaks down collected revenue, outstanding balances, net revenue, and invoice aging, giving your finance team full visibility into billing performance and collection efficiency. Key KPIs Revenue generated Outstanding balance Net revenue MRR Revenue collected Gross collection rate Average invoice value Invoice aging report	
+	Payments performance and pricing insights dashboard Track payment collection success, failure rates, and transaction patterns across your billing infrastructure. Identify which payment methods and gateways perform best, and where failed payments are costing you revenue. Key KPIs Collection success rate Collection failure rate Average payment attempts per invoice Average transaction value Gross refund amount Payment method split Failure reason distribution
+
+
+Create these dashboards in one-click Simply authenticate your finance tools like Zoho Finance, QuickBooks, and Xero, and Zoho Analytics will automatically generate a set of professional dashboards with all the essential metrics and KPIs. Build Finance Dashboards Now ★ Takes only a few minutes   ★ Automated data sync   ★ Completely customizable
+
+
+Connect popular finance tools you already use Zoho Analytics integrates with the platforms your finance team relies on every day. Get these financial dashboards generated prebuilt for you as soon as you connect your finance tools.
+logo Zoho Finance Connect Zoho Books, Inventory, Billing, Invoice, Expense, Payroll, and ERP to Zoho Analytics and get a unified view of your entire finance operation without switching between apps.	logo QuickBooks Pull your QuickBooks accounting data into Zoho Analytics to build finance dashboards that go beyond what QuickBooks reports natively support.	logo Xero Sync Xero with Zoho Analytics to analyze P&amp;L, cash flow, and balance sheet data with more flexibility and deeper cross-period comparisons.
+logo Stripe Connect your Stripe account to track payment volume, transaction trends, failed charges, and revenue growth in one live dashboard.	logo PayPal Import PayPal transaction data into Zoho Analytics to monitor payment activity, refunds, and revenue patterns across your billing cycles.	logo TallyPrime Bring your TallyPrime accounting data into Zoho Analytics to visualize ledger entries, expenses, and financial summaries without manual exports.
+logo Odoo Connect Odoo to Zoho Analytics and build finance dashboards that pull data from across your Odoo modules, like accounting, invoicing, and more.	logo Recurly Sync Recurly subscription and billing data with Zoho Analytics to track MRR, churn, cancellations, and revenue trends in real time.	logo Freshbooks Connect Freshbooks to Zoho Analytics to analyze invoices, expenses, and client billing data, and turn them into clear financial reports.
+
+
+How to build a finance dashboard using Zoho Analytics Your accounting data is already there. Zoho Analytics turns it into dashboards your whole finance team can act on.
+STEP 1 Connect your accounting and finance tools Link Zoho Books, QuickBooks, Xero, Stripe, or any other finance tool your team runs on. Data flows in automatically on a set schedule without no manual refreshes.	STEP 2 Start with prebuilt finance dashboards Pick from a library of ready-made dashboards covering P&amp;L, cash flow, balance sheets, receivables, and more. Your data populates them the moment your source is connected.	STEP 3 Tailor dashboards to match your reporting needs Add the metrics that matter to your finance team. Adjust layouts, apply filters by account, time period, or cost center, and combine data from multiple sources into a single view.	STEP 4 Share reports to the right people securely Give your CFO, accounting team, or board members access to the dashboards they need. Set view or edit permissions per user and schedule automated reports to land in their inbox.
+
+
+Start tracking your finances the way they should be tracked Connect your accounting tools, pick a prebuilt template, and have a live finance dashboard running in minutes. START FOR FREE
+
+FAQs
+What is a finance dashboard?
+A finance dashboard is a live visual report that pulls data from your accounting tools and displays key metrics, such as revenue, expenses, cash flow, liabilities, in one place. It replaces the need to manually compile numbers from multiple sources every time someone needs an update.
+What should a finance dashboard include?
+Total revenue, total expenses, net profit, cash flow, and accounts receivable vs payable. Some finance teams also add budget vs actual, profit margin, and period-over-period comparisons depending on what they report on regularly.
+Who uses finance dashboards?
+CFOs and finance managers use them for oversight and reporting. Accountants use them to track transactions and reconcile numbers. Business owners use them to monitor cash flow and profitability without waiting for month-end reports.
+Can I build a finance dashboard without technical skills?
+Yes. Zoho Analytics connects directly to your accounting tools and offers prebuilt templates you can use right away. You can also make use of its AI capabilities like Ask Zia to create dashboards using simple prompts and get insights with Zia Insights.
+How do I connect my accounting software to Zoho Analytics?
+Go to the data sources section, select your tool, like Zoho Books, QuickBooks, Xero, Stripe, or others, and authorize the connection. Your data starts syncing automatically from there.
+Can I combine data from multiple finance tools in one dashboard?
+Yes. Zoho Analytics lets you pull data from several sources. For example, connect Zoho Books for accounting and Stripe for payments and blend them into a single dashboard without any manual work. You can also blend non-financial apps like CRM and blend data for comprehensive analysis.
+Can I schedule finance reports to be sent automatically?
+Yes. Zoho Analytics lets you set up automated email reports on a daily, weekly, or monthly schedule. Your CFO or board members receive the latest numbers in their inbox without anyone having to manually pull and send them.
+Are the finance dashboard templates free to use?
+Yes. Prebuilt finance dashboard templates in Zoho Analytics are available across plans. You can connect your data, use a template as your starting point, and customize it without any additional cost.

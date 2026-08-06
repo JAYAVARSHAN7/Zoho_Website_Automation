@@ -1,0 +1,31 @@
+{
+  "extracted_at": "2026-08-05T11:00:42.667Z",
+  "source_file": "C:\\Users\\jegap\\AppData\\Local\\Temp\\zwpb-writer-api\\writer-qqpdy3bc16b80933a46378b7ab7a8ecbf9b1b-1785927642469.docx",
+  "output_file": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\z_workflow\\briefs\\build-msfz7emy.txt",
+  "extraction_method": "writer_api",
+  "page_count": 1,
+  "merged_length": 8031,
+  "footer_chars": null,
+  "per_page_lengths": [],
+  "quality": {
+    "warnings": [],
+    "errors": []
+  },
+  "inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 7,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 8074
+  },
+  "archetype_guess": "ppc-agency-client-dashboard",
+  "writer_doc_title": "Client dashboard software - Landing page",
+  "source_url": "https://writer.zoho.in/writer/open/qqpdy3bc16b80933a46378b7ab7a8ecbf9b1b",
+  "document_id": "qqpdy3bc16b80933a46378b7ab7a8ecbf9b1b"
+}

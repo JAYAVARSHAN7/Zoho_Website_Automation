@@ -1,0 +1,761 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Global typography and utilities */
+.page-container h2 {
+    font-size: 32px;
+    line-height: 1.3;
+    text-align: center;
+    font-family: Zoho_Puvi_Bold;
+}
+
+.page-container h3 {
+    font-size: 20px;
+    line-height: 1.4;
+    width: 100%;
+}
+
+.page-container p,
+.page-container li {
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.t-left { text-align: left !important; }
+.t-center { text-align: center; }
+.d-flex { display: flex; }
+.align-center { align-items: center; }
+.p-90 { padding: 90px 0; }
+.m-0 { margin: 0; }
+.title-desc {
+    font-size: 20px;
+    line-height: 1.6;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+:root {
+    --secondary-bg: #F5F3FF;
+    --color-primary: #4F46E5;
+    --color-secondary: #F5F3FF;
+    --color-tertiary: #059669;
+    --primary-color: #4F46E5;
+    --secondary-color: #059669;
+    --primary-font-color: #262626;
+    --secondary-font-color: #ffffff;
+    --primary-bg: #F5F3FF;
+    --teritary-bg: var(--color-secondary);
+    --color-brand-cta: #e42527;
+    --primary-btn-color: #e42527;
+    --testimonial-peach-bg: var(--color-secondary);
+    --testimonial-peach-border: #F0DCC8;
+    --testimonial-mint-bg: #EEF8F4;
+    --testimonial-mint-border: #C8E8D8;
+    --testimonial-blue-bg: #EEF4FC;
+    --testimonial-blue-border: #D4E4F5;
+    --pre-banner-texture: url('https://prezohoweb.zoho.com/sites/zweb/images/analytics/blue-shadow-with-texture.png');
+}
+
+/* CTA visibility override — zohocustom hides .act-btn until team nav loads */
+.page-container .cta-btn.act-btn {
+    display: inline-block;
+    visibility: visible;
+    opacity: 1;
+    background: var(--primary-btn-color);
+    color: #fff;
+    padding: 13px 30px;
+    border-radius: 4px;
+    font-family: var(--zf-primary-semibold);
+    font-size: 16px;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.page-container .cta-btn.act-btn:hover {
+    opacity: 0.92;
+}
+
+.page-container .cta-btn.act-btn:focus,
+.page-container .cta-btn.act-btn:focus-visible,
+.page-container a.act-btn:focus,
+.page-container a.act-btn:focus-visible,
+.page-container button:focus,
+.page-container button:focus-visible,
+.page-container [role="button"]:focus,
+.page-container [role="button"]:focus-visible,
+.z-accordianBox h4:focus,
+.z-accordianBox h4:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Hero — H-03 pastel gradient remapped to P-23 Triadic Jewel */
+.banner {
+    background-color: var(--color-secondary);
+}
+
+.banner .banner-bg {
+    margin-top: -68px;
+    position: relative;
+    margin-inline: 40px;
+    border-radius: 0 0 100px 100px;
+    background-image: linear-gradient(
+        115deg,
+        color-mix(in srgb, var(--color-primary) 22%, var(--color-secondary)) 0%,
+        var(--color-secondary) 48%,
+        color-mix(in srgb, var(--color-tertiary) 16%, var(--color-secondary)) 100%
+    );
+    padding: 120px 0 90px;
+}
+
+.banner-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* TODO: replace with final background asset */
+    background-image: url('https://prezohoweb.zoho.com/');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 0 0 100px 100px;
+    opacity: 0.1;
+}
+
+.banner .content-wrap {
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.banner .banner-main {
+    gap: 50px;
+    line-height: 0;
+}
+
+.banner .left-wrapper {
+    width: 50%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.banner .left-wrapper .main-wrap {
+    max-width: 638px;
+    line-height: normal;
+}
+
+.banner .left-wrapper p {
+    margin-bottom: 12px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.banner .right-wrapper {
+    width: 48%;
+    text-align: end;
+}
+
+.banner .right-wrapper img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    min-height: 300px;
+    aspect-ratio: 640 / 420;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.banner-cta-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.banner .cta-btn.act-btn {
+    margin-top: 0;
+}
+
+/* Agency intro — centered pitch */
+.agency-intro-section .content-wrap {
+    max-width: 940px;
+}
+
+.agency-intro-section h2 {
+    margin-bottom: 20px;
+}
+
+.agency-intro-section .title-desc {
+    max-width: 860px;
+}
+
+/* Dashboard zigzag — 55% rectangle panels, no clip-path (gold: testing-3) */
+.dashboard-wrapper {
+    background: #ffffff;
+    color: var(--primary-font-color);
+}
+
+.dashboard-wrapper .main-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 100px 0;
+    margin-bottom: 50px;
+    gap: 40px;
+}
+
+.dashboard-wrapper .main-wrapper:last-child {
+    margin-bottom: 0;
+}
+
+.dashboard-wrapper .main-wrapper.right-content::before {
+    content: "";
+    position: absolute;
+    width: 55%;
+    height: 100%;
+    z-index: 0;
+    background: var(--color-secondary);
+    border-radius: 30px;
+    right: 0;
+    top: 0;
+}
+
+.dashboard-wrapper .main-wrapper.left-content::before {
+    content: "";
+    position: absolute;
+    width: 55%;
+    height: 100%;
+    z-index: 0;
+    background: var(--color-secondary);
+    border-radius: 30px;
+    left: 0;
+    top: 0;
+}
+
+.dashboard-wrapper .main-wrapper .image-wrapper {
+    width: 55%;
+    z-index: 1;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: 1s ease-in-out;
+}
+
+.dashboard-wrapper .main-wrapper.right-content .image-wrapper {
+    transform: translateX(30px);
+}
+
+.dashboard-wrapper .main-wrapper.left-content .image-wrapper {
+    transform: translateX(-30px);
+}
+
+.dashboard-wrapper .main-wrapper.right-content.zwe-om .image-wrapper,
+.dashboard-wrapper .main-wrapper.left-content.zwe-om .image-wrapper {
+    transform: translateX(0);
+}
+
+.dashboard-wrapper .main-wrapper .content-wrapper {
+    width: 45%;
+    padding: 0 30px;
+    z-index: 1;
+    transform: translateY(20px);
+    transition: 1s ease-in-out;
+}
+
+.dashboard-wrapper .main-wrapper.zwe-om .content-wrapper {
+    transform: translateY(0);
+}
+
+.dashboard-wrapper .main-wrapper .content-wrapper h3 {
+    margin: 0 0 20px;
+}
+
+.dashboard-wrapper .main-wrapper .content-wrapper p {
+    margin-bottom: 10px;
+}
+
+.dashboard-wrapper .main-wrapper .dashboard-image {
+    border: 5px solid #000;
+    border-radius: 20px;
+    max-width: 560px;
+    min-height: 300px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 720 / 405;
+    object-fit: cover;
+    display: block;
+}
+
+.dashboard-wrapper .feature-list {
+    margin: 8px 0 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.dashboard-wrapper .feature-list li {
+    margin-bottom: 8px;
+}
+
+/* Benefits — dark icon-border cards */
+.icon-border-section {
+    background-color: #262626;
+    color: #ffffff;
+    /* TODO: replace with final background asset */
+    background-image: url('https://prezohoweb.zoho.com/');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.icon-border-section .content-wrap {
+    max-width: 1180px;
+}
+
+.icon-border-section h2 {
+    color: #fff;
+}
+
+.icon-border-section .content-main {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 45px;
+    column-gap: 15px;
+    row-gap: 40px;
+    justify-content: center;
+}
+
+.icon-border-section .content-main .card {
+    width: calc(32% - 8px);
+    transition: transform 1s ease;
+    transform: translateY(50px);
+    background-color: #444;
+    border-radius: 16px;
+    padding: 40px 18px 50px;
+    text-align: center;
+    position: relative;
+    margin: 0;
+}
+
+.icon-border-section .content-main .card:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.icon-border-section .content-main .card:nth-child(3) {
+    transition-delay: 0.4s;
+}
+
+.icon-border-section.zwe-om .content-main .card {
+    transform: translateY(0);
+}
+
+.icon-border-section .content-main .card h3 {
+    color: #fff;
+    margin: 0 0 16px;
+}
+
+.icon-border-section .content-main .card p {
+    color: #e8e8e8;
+}
+
+/* Comparison — 3×2 feature cards */
+.integrations-grid-section {
+    background: var(--color-secondary);
+}
+
+.integrations-grid-section .section-header {
+    margin-bottom: 50px;
+}
+
+.integrations-grid-section .title-desc {
+    max-width: 860px;
+    margin-top: 16px;
+}
+
+.integrations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.integration-card {
+    background: #fff;
+    border: 0.75px solid var(--color-primary);
+    border-radius: 9px;
+    padding: 28px 24px;
+    box-shadow:
+        0 15px 18px -3px rgba(16, 24, 40, 0.08),
+        0 6px 6px -3px rgba(16, 24, 40, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.integration-card h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.integration-card p {
+    margin: 0;
+}
+
+/* CTA intro — heading + body only */
+.cta-intro-section .content-wrap {
+    max-width: 860px;
+    text-align: center;
+}
+
+.cta-intro-section h2 {
+    margin-bottom: 20px;
+}
+
+/* Closing CTA — EB-01 soft textured band (≠ hero gradient) */
+#conclusion.pre-banner-section {
+    background-color: #dce8ff;
+    background-image:
+        radial-gradient(circle at 88% -20%, color-mix(in srgb, var(--color-primary) 18%, transparent) 0, transparent 55%),
+        radial-gradient(circle at 25% 130%, color-mix(in srgb, var(--color-secondary) 14%, transparent) 0, transparent 50%),
+        var(--pre-banner-texture);
+    background-size: auto, auto, 100% auto;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 90px 0;
+    text-align: center;
+    color: var(--primary-font-color);
+}
+
+.pre-banner-section .cta-btn-wrap {
+    margin-top: 8px;
+}
+
+.pre-banner-section .cta-btn.act-btn {
+    margin-top: 20px;
+}
+
+.pre-banner-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0 0;
+}
+
+.pre-banner-section ul li {
+    display: inline-block;
+}
+
+.pre-banner-section ul li:not(:last-child) {
+    margin-right: 8px;
+}
+
+/* FAQ accordion */
+.faq-section .content-wrap {
+    max-width: 940px;
+}
+
+.faq-section h2 {
+    text-align: center;
+}
+
+.z-accordian {
+    text-align: left;
+    margin-top: 30px;
+}
+
+.z-accordianBox {
+    border-bottom: 1px solid #ccc;
+}
+
+.z-accordianBox h4 {
+    margin: 0;
+    padding: 25px 0;
+    position: relative;
+    cursor: pointer;
+    font-size: 18px;
+    font-family: var(--zf-primary-semibold);
+}
+
+.z-accordianBox h4.active {
+    color: #000;
+}
+
+.z-accordianBox h4::before {
+    content: "+";
+    position: absolute;
+    top: 0;
+    right: 30px;
+    bottom: 0;
+    font-size: 18px;
+    height: 25px;
+    margin: auto;
+}
+
+.z-accordianBox h4.active::before {
+    content: "-";
+    right: 32px;
+}
+
+.z-accordianBox > ul {
+    padding: 0 40px 25px 0;
+    display: none;
+    margin: 0;
+}
+
+.z-accordianBox > ul > li {
+    list-style: none;
+}
+
+/* Responsive — 1240 · 1080 · 991 · 767 · 565 · 480 · 350 */
+@media (max-width: 1240px) {
+    .dashboard-wrapper .main-wrapper.right-content::before,
+    .dashboard-wrapper .main-wrapper.left-content::before {
+        width: 55%;
+        height: 100%;
+    }
+}
+
+@media (max-width: 1080px) {
+    .banner .banner-bg {
+        margin-inline: 24px;
+        padding: 100px 0 70px;
+    }
+
+    .banner .banner-main {
+        gap: 30px;
+    }
+
+    .integrations-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 991px) {
+    .page-container h2 { font-size: 26px; }
+    .page-container h3 { font-size: 18px; }
+    .page-container p,
+    .page-container li { font-size: 15px; }
+    .title-desc { font-size: 17px; }
+
+    .banner .banner-bg {
+        border-radius: 0 0 60px 60px;
+        padding: 90px 0 60px;
+    }
+
+    .banner-bg::before {
+        border-radius: 0 0 60px 60px;
+    }
+
+    .banner .banner-main {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .banner .left-wrapper,
+    .banner .right-wrapper {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .banner .right-wrapper img {
+        margin: 0 auto;
+        min-height: 240px;
+    }
+
+    .banner-cta-wrap {
+        justify-content: center;
+    }
+
+    .dashboard-wrapper .main-wrapper {
+        flex-direction: column;
+        gap: 50px;
+        padding: 20px;
+        margin-top: 20px;
+        margin-bottom: 50px;
+        background-color: var(--color-secondary);
+        border-radius: 12px;
+    }
+
+    .dashboard-wrapper .main-wrapper.left-content {
+        flex-direction: column-reverse;
+    }
+
+    .dashboard-wrapper .main-wrapper .image-wrapper {
+        width: 100%;
+        order: 1;
+        transform: none;
+        min-height: 280px;
+    }
+
+    .dashboard-wrapper .main-wrapper .content-wrapper {
+        width: 100%;
+        order: 2;
+        padding: 0;
+        transform: none;
+    }
+
+    .dashboard-wrapper .main-wrapper.right-content::before,
+    .dashboard-wrapper .main-wrapper.left-content::before {
+        display: none;
+    }
+
+    .icon-border-section .content-main .card {
+        width: calc(50% - 10px);
+    }
+}
+
+@media (max-width: 767px) {
+    .page-container h2 { font-size: 22px; }
+    .page-container h3 { font-size: 17px; }
+
+    .banner .banner-bg {
+        margin-inline: 16px;
+        border-radius: 0 0 40px 40px;
+    }
+
+    .banner-bg::before {
+        border-radius: 0 0 40px 40px;
+    }
+
+    .banner .left-wrapper p {
+        font-size: 16px;
+    }
+
+    .pre-banner-section ul li {
+        display: block;
+        margin-right: 0;
+        margin-bottom: 8px;
+    }
+
+    .integrations-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .icon-border-section .content-main .card {
+        width: 100%;
+    }
+}
+
+@media (max-width: 565px) {
+    .p-90 { padding: 40px 0; }
+
+    #conclusion.pre-banner-section {
+        padding: 40px 0;
+    }
+
+    .z-accordianBox h4 {
+        padding-right: 40px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-container .cta-btn.act-btn {
+        font-size: 14px;
+        padding: 12px 24px;
+    }
+
+    .banner .banner-bg {
+        margin-inline: 10px;
+        padding: 80px 0 50px;
+    }
+}
+
+@media (max-width: 350px) {
+    .banner .left-wrapper p {
+        font-size: 15px;
+    }
+
+    .dashboard-wrapper .main-wrapper {
+        padding: 16px;
+        gap: 24px;
+    }
+}
+
+
+/* ★ Trusted Brands isolation (auto-appended after inject) */
+/* Gold: isolate Trusted Brands inject from live BI .trust-icon rules
+ * Gold page: output/bi-software-3 · Reference-Site/agent-reference/bi-software-3
+ *
+ * Live 23064 uses .trust-icon { margin:-120px } for .tbrand-section.
+ * Web Page Builder inject reuses .trust-icon.tb-track — unscoped live rules
+ * clip the logo marquee inside .brand-wrapper { overflow:hidden }.
+ *
+ * COPY into style.css AFTER layout CSS when ★ Trusted Brands inject is on.
+ * Prefer SKIP composing .trust-section / .tbrand-section — inject only.
+ */
+
+/* Scope any leftover live trust-icon rules (tbrand only — never hit inject) */
+.tbrand-section .trust-icon {
+  /* live pull-up lives here only — not on .za-brandsCounts */
+}
+
+.za-brandsCounts .trust-icon,
+.za-brandsCounts .tb-track {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  width: max-content !important;
+  text-align: left !important;
+}
+.za-brandsCounts .trusted-icon-wrap {
+  overflow: hidden;
+  min-height: 100px;
+}
+.za-brandsCounts .marquee-wrapper {
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* Writer heading + live order: heading → stats → logos */
+.za-brandsCounts .za-brands-heading {
+  text-align: center;
+  font-size: 25px;
+  font-family: var(--zf-primary-semibold, inherit);
+  margin: 0 0 8px;
+  padding: 10px 20px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  color: #000;
+  order: 0;
+}
+.za-brandsCounts .brand-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+.za-brandsCounts .za-counts-section { order: 1; }
+.za-brandsCounts .marquee-wrapper {
+  order: 2;
+  margin-top: 28px;
+}
+.za-brandsCounts .trust-icon .ae-icon {
+  opacity: 1 !important;
+  margin: 0 150px 0 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  min-height: 100px;
+  flex-shrink: 0;
+}
+.za-brandsCounts .trust-icon .ae-icon img {
+  display: block !important;
+  opacity: 1 !important;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+}
+@media only screen and (max-width: 576px) {
+  .za-brandsCounts .trust-icon .ae-icon { margin: 0 60px 0 0 !important; min-height: 64px; }
+}
+

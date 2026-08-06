@@ -1,0 +1,31 @@
+{
+  "extracted_at": "2026-08-05T10:26:04.629Z",
+  "source_file": "C:\\Users\\jegap\\AppData\\Local\\Temp\\zwpb-writer-api\\writer-pnptj713e7a0e930043d685e5e02458925cda-1785925564349.docx",
+  "output_file": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\z_workflow\\briefs\\build-msfxyvon.txt",
+  "extraction_method": "writer_api",
+  "page_count": 1,
+  "merged_length": 19782,
+  "footer_chars": null,
+  "per_page_lengths": [],
+  "quality": {
+    "warnings": [],
+    "errors": []
+  },
+  "inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 9,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 19799
+  },
+  "archetype_guess": "embedded-sales-analytics",
+  "writer_doc_title": "Embedded Sales",
+  "source_url": "https://writer.zoho.in/writer/open/pnptj713e7a0e930043d685e5e02458925cda",
+  "document_id": "pnptj713e7a0e930043d685e5e02458925cda"
+}

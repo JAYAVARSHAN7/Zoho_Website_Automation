@@ -164,3 +164,65 @@ main {
 .page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate8.four_half1 { width: 90%; }
 .page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate9.four_half1 { width: 88%; }
 
+
+/* Clone pipeline — Trusted Brands marquee hydrate */
+.za-brandsCounts {
+  position: relative;
+  z-index: 1;
+}
+.za-brandsCounts .brand-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+.za-brandsCounts .trusted-icon-wrap,
+.za-brandsCounts .trust-icon-wrap {
+  overflow: hidden;
+  display: flex;
+  width: 100%;
+  min-height: 100px;
+}
+.za-brandsCounts .trust-icon,
+.za-brandsCounts .tb-track {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  width: max-content !important;
+  will-change: transform;
+  background: transparent !important;
+}
+@keyframes za-clone-tb-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(var(--tb-scroll-end, -50%), 0, 0); }
+}
+.za-brandsCounts .tb-track.tb-track--playing {
+  animation: za-clone-tb-scroll var(--tb-marquee-duration, 90s) linear infinite;
+}
+.za-brandsCounts .tb-track.tb-track--playing:hover {
+  animation-play-state: paused;
+}
+.za-brandsCounts .trust-icon .ae-icon {
+  margin: 0 150px 0 0 !important;
+  font-size: 0;
+  display: inline-flex !important;
+  align-items: center;
+  min-height: 100px;
+  flex-shrink: 0;
+  opacity: 1 !important;
+  float: none;
+}
+.za-brandsCounts .trust-icon .ae-icon img {
+  display: block !important;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+  opacity: 1 !important;
+  transform: scale(1.15);
+}
+@media only screen and (max-width: 576px) {
+  .za-brandsCounts .trust-icon .ae-icon {
+    margin: 0 60px 0 0 !important;
+    min-height: 64px;
+  }
+}
+

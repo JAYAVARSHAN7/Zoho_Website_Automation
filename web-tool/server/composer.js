@@ -522,6 +522,24 @@ export function buildComposerPrompt({ slug, briefFile, revise, archetype, compos
     base.push('   - Tables: .table-wrap overflow-x:auto; .comparison-table-7col min-width 1200px; word-break:normal');
     base.push('');
     base.push('3) Scrollspy: output/cloud-analytics/script.js — trigger = scrollY + header + 60; never offsetTop.');
+    base.push('4) SIDE TOC LABELS (mandatory — common auto-detect failure):');
+    base.push('   - Every left-tab <a> label MUST match the brief top-level # heading EXACTLY (same wording/casing/punctuation).');
+    base.push('   - Do NOT shorten ("Why … Is Critical"), paraphrase, Title-Case rewrite, or invent TOC-only titles.');
+    base.push('   - TOC lists ONLY brief # / H2 article roots — NEVER colon-style subheads, ### / H3 topics, or in-section jump links');
+    base.push('     (e.g. "Real-time performance tracking:", "Pipeline visibility:") — nest those as <h3> inside the parent .cont-sec.');
+    base.push('   - NEVER put FAQ / #faqs in the left-tab. Match gold: output/embedded-sales-7 (same brief family) or output/cloud-analytics.');
+    base.push('');
+    base.push('5) CUSTOMER STORIES (when brief has # Customer Stories quotes) — COMPOSE, do not skip:');
+    base.push('   Gold: output/embedded-sales-7 · CSS: z_workflow/gold-snippets/za-inner-testimonials.css');
+    base.push('   ONE .cont-sec#customer-stories > h2 "Customer Stories" + stacked .za-inner-testimonials cards (NOT a 2-col grid).');
+    base.push('   Each card: yellow .double-quotes img (za-double-quotes-yellow.png) + <p>quote</p> + .name + .designation.');
+    base.push('   FORBIDDEN: peach/mint .testimonial-cards grid, avatar photos, .testimonials-section marquee, zwc-nav-box.');
+    base.push('   Pipeline does NOT inject marquee for za-inner-testimonials / embedded-sales-analytics.');
+    base.push('');
+    base.push('6) EXAMPLES / DASHBOARD BLOCKS (when brief has ### Examples of …) — STACKED, not zigzag:');
+    base.push('   Gold: output/embedded-sales-7 #step4 — each example is <h3> + <p> + full-width <img> under the section h2.');
+    base.push('   Text ABOVE the dashboard image; image spans the content column. Do NOT invent .dashboard-wrapper zigzag.');
+    base.push('   FORBIDDEN: .example-row / .main-wrapper.left-content|right-content / alternating image-left text-right rows.');
     base.push('validate:output fails if article body is sibling sections, left-tab ≠ 340px, CTA outside ul#tabs, or tables crush.');
   }
 
@@ -600,6 +618,7 @@ export function buildCloneFillPrompt({ slug, briefFile, revise, archetype, compo
     '    ../../source/zohocustom.css · ../../source/product.css · ./style.css · ./script.js',
     '    (Do not absolutize them to www.zoho.com — that breaks local CSS and CSS-backed images.)',
     '5c. Do NOT add/remove Trusted Brands (.za-brandsCounts / .marquee-wrapper / .za-counts-section) — clone keeps live bands; injects are OFF.',
+    '5c2. Clone finalize hydrates empty .trust-icon sprite shells with zohowebstatic logo <img>s and normalizes counts to 22K Customers / 4M Users (trustedBrandSlider is disabled; live 16K/3M must not ship). Do not delete .za-brandsCounts.',
     '5d. Keep .sticky-section / .scroll-card markup intact — dashboard stack motion needs those classes.',
     '5e. Keep empty .report-slider + .rating-table shells — cloned JS hydrates them; do not delete reported-section.',
     '6. Nav/footer must stay comment placeholders only (already stripped).',

@@ -336,3 +336,198 @@
   setTimeout(run, 800);
   setTimeout(run, 2000);
 })();
+
+
+
+/* Clone pipeline — article left-tab sticky + scrollspy (cloud-reporting-tools) */
+(function () {
+  if (window.__zaCloneArticleTocInit) return;
+  window.__zaCloneArticleTocInit = true;
+
+  function docTop(el) {
+    return el.getBoundingClientRect().top + window.pageYOffset;
+  }
+
+  function headerOffset() {
+    var header = document.querySelector('.product-header-top');
+    return header ? header.offsetHeight : 0;
+  }
+
+  function init() {
+    var tabs = document.getElementById('tabs');
+    var leftTab = document.querySelector('.tabsection .left-tab');
+    var rightContent = document.getElementById('right-content');
+    if (!tabs || !leftTab || !rightContent) return;
+
+    var isClickScrolling = false;
+    var clickScrollTimer = null;
+    var ticking = false;
+
+    tabs.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var href = link.getAttribute('href');
+        if (!href || href.charAt(0) !== '#') return;
+        var target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        tabs.querySelectorAll('a').forEach(function (a) { a.classList.remove('active'); });
+        link.classList.add('active');
+        isClickScrolling = true;
+        if (clickScrollTimer) clearTimeout(clickScrollTimer);
+        window.scrollTo({ top: docTop(target) - 100, behavior: 'smooth' });
+        clickScrollTimer = setTimeout(function () { isClickScrolling = false; }, 700);
+      });
+    });
+
+    function updateStickyNav() {
+      if (window.innerWidth <= 1200) {
+        leftTab.style.display = 'none';
+        return;
+      }
+      leftTab.style.display = '';
+      var tabsection = document.querySelector('.tabsection');
+      var contentTop = docTop(rightContent);
+      var sectionEnd = tabsection
+        ? tabsection.offsetTop + tabsection.offsetHeight - 80
+        : Infinity;
+      var y = window.pageYOffset;
+      if (y >= contentTop - 160 && y < sectionEnd) {
+        tabs.classList.add('fixed');
+      } else {
+        tabs.classList.remove('fixed');
+      }
+    }
+
+    function updateActiveTab() {
+      if (isClickScrolling) return;
+      var trigger = window.pageYOffset + headerOffset() + 60;
+      var currentId = null;
+      tabs.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        if (!id) return;
+        var el = document.getElementById(id);
+        if (el && trigger >= docTop(el)) currentId = id;
+      });
+      if (!currentId) return;
+      tabs.querySelectorAll('a').forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+      });
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        updateStickyNav();
+        updateActiveTab();
+        ticking = false;
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateStickyNav);
+    updateStickyNav();
+    updateActiveTab();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+
+
+/* Clone pipeline — Trusted Brands marquee init */
+(function () {
+  if (window.__zaCloneTrustedBrandsInit) return;
+  window.__zaCloneTrustedBrandsInit = true;
+
+  var SLICK_STEP_PX = 261;
+  var SLICK_STEP_MS = 3018;
+  var COUNT_DURATION = 2000;
+
+  function startMarquee(trustWrap, track) {
+    if (!trustWrap || !track || track.classList.contains('tb-track--playing')) return;
+    var oneSetWidth = track.scrollWidth / 2;
+    if (!oneSetWidth || !isFinite(oneSetWidth)) oneSetWidth = track.scrollWidth || 2400;
+    var durationMs = Math.round((oneSetWidth / SLICK_STEP_PX) * SLICK_STEP_MS);
+    track.style.setProperty('--tb-scroll-end', '-' + oneSetWidth + 'px');
+    track.style.setProperty('--tb-marquee-duration', durationMs + 'ms');
+    track.classList.add('tb-track--playing');
+  }
+
+  function initMarquee() {
+    var trustWrap = document.querySelector('.za-brandsCounts .trusted-icon-wrap')
+      || document.querySelector('.za-brandsCounts .trust-icon-wrap');
+    var track = document.querySelector('.za-brandsCounts .tb-track')
+      || document.querySelector('.za-brandsCounts .trust-icon');
+    if (!trustWrap || !track) return;
+    if (!track.classList.contains('tb-track')) track.classList.add('tb-track');
+
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries, o) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          startMarquee(trustWrap, track);
+          o.disconnect();
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+      obs.observe(trustWrap);
+    } else {
+      startMarquee(trustWrap, track);
+    }
+  }
+
+  function animateCount(el, start, end, duration) {
+    var startTime = null;
+    function step(ts) {
+      if (!startTime) startTime = ts;
+      var progress = Math.min((ts - startTime) / duration, 1);
+      el.textContent = String(Math.floor(progress * (end - start) + start));
+      if (progress < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  function initCounts() {
+    var countsWrap = document.querySelector('.za-brandsCounts .za-cust-counts[data-onscroll]')
+      || document.querySelector('.za-brandsCounts .za-cust-counts');
+    if (!countsWrap) return;
+    var ran = false;
+    function run() {
+      if (ran) return;
+      ran = true;
+      countsWrap.querySelectorAll('.counts').forEach(function (el) {
+        var target = parseInt(el.getAttribute('data-target') || el.textContent, 10);
+        if (!target || !isFinite(target)) return;
+        el.textContent = '1';
+        animateCount(el, 1, target, COUNT_DURATION);
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries, o) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          run();
+          o.disconnect();
+        });
+      }, { threshold: 0.4 });
+      obs.observe(countsWrap);
+    } else {
+      run();
+    }
+  }
+
+  function boot() {
+    initMarquee();
+    initCounts();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();

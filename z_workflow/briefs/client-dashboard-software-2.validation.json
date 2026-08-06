@@ -1,0 +1,49 @@
+{
+  "pass": true,
+  "file": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\z_workflow\\briefs\\client-dashboard-software-2.txt",
+  "archetype": "dashboard-examples-landing-sales",
+  "archetype_score": null,
+  "archetype_forced": true,
+  "structure_only": true,
+  "required_found": [],
+  "required_missing": [
+    "Explore Examples",
+    "Build Sales Dashboards Now",
+    "Connect popular CRMs",
+    "STEP 1",
+    "STEP 4",
+    "START FOR FREE"
+  ],
+  "inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 7,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 8074,
+    "example_row_count": 0,
+    "example_row_missing": [],
+    "impl_step_count": 0,
+    "impl_step_missing": [],
+    "feature_block_count": 0,
+    "feature_block_missing": [],
+    "persona_block_count": 0,
+    "persona_block_missing": [],
+    "benefit_block_count": 0,
+    "benefit_block_missing": [],
+    "customer_story_count": 0,
+    "customer_story_missing": []
+  },
+  "errors": [],
+  "warnings": [
+    "Missing required strings (6): Explore Examples · Build Sales Dashboards Now · Connect popular CRMs · STEP 1 · STEP 4 · START FOR FREE",
+    "Fewer steps than template (found 0, template ~4) — composing what the doc contains",
+    "Only 0 --- PAGE N --- markers (expected ~10)"
+  ],
+  "validated_at": "2026-08-05T11:01:14.149Z"
+}

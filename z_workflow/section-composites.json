@@ -133,7 +133,7 @@
         "revenue teams",
         "one-click"
       ],
-      "writer_page_hints": "10 pages · ~6800 Chars. Steps (STEP 1–4) on pages 6–7, closing CTA pages 8–9, FAQ pages 9–10. No recognition/testimonials block in current Writer doc.",
+      "writer_page_hints": "10 pages · ~6800 Chars. Live clone keeps .za-brandsCounts after hero (logo marquee + 22K/4M) — clone finalize hydrates empty sprites with zohowebstatic imgs and normalizes counts to 22K/4M (★ Trusted Brands inject stays OFF). Steps (STEP 1–4) on pages 6–7, closing CTA pages 8–9, FAQ pages 9–10. No recognition/testimonials block in current Writer doc.",
       "expected_page_count": 10,
       "required_strings": [
         "Explore Examples",
@@ -239,7 +239,7 @@
         "CFOs, finance teams",
         "one-click"
       ],
-      "writer_page_hints": "12 pages · ~9600 Chars. Steps (STEP 1–4) on pages 9, closing CTA pages 10–11, FAQ pages 11–12. No recognition/testimonials block in current Writer doc.",
+      "writer_page_hints": "12 pages · ~9600 Chars. Live clone keeps .za-brandsCounts after hero (logo marquee + 22K/4M) — clone finalize hydrates empty sprites with zohowebstatic imgs and normalizes counts to 22K/4M (★ Trusted Brands inject stays OFF). Steps (STEP 1–4) on pages 9, closing CTA pages 10–11, FAQ pages 11–12. No recognition/testimonials block in current Writer doc.",
       "expected_page_count": 12,
       "required_strings": [
         "Explore Examples",
@@ -506,7 +506,7 @@
           "class": "tabsection",
           "best": "collaborative-bi",
           "css_gold": "output/cloud-analytics",
-          "pattern_notes": "COPY CSS from output/cloud-analytics/style.css. sticky .left-tab 340px + .cont-sec margin-left 100px. h2 32px outside scroll; peach .banner LAST CHILD inside ul#tabs (scrolls with TOC). links 16px padding 12px 15px. NEVER FAQ in TOC. Live: cloud-reporting-tools.html"
+          "pattern_notes": "COPY CSS from output/cloud-analytics/style.css. sticky .left-tab 340px + .cont-sec margin-left 100px. h2 32px outside scroll; peach .banner LAST CHILD inside ul#tabs (scrolls with TOC). links 16px padding 12px 15px. NEVER FAQ in TOC. TOC <a> labels = exact brief # headings (no shorten/paraphrase); colon/### subheads nest as <h3> inside parent .cont-sec — not TOC rows. Live: cloud-reporting-tools.html"
         },
         {
           "type": "comparison",
@@ -1011,7 +1011,7 @@
         "start free trial",
         "schedule a demo"
       ],
-      "writer_page_hints": "12 pages · ~19482 Chars. ONE .tabsection holds ALL article .cont-sec (comparison/examples/steps/features/stories/CTA nested — NEVER sibling <section>s). Gold STRUCTURE: output/cloud-analytics (banner → tabsection → faq only). CSS: gold-snippets/article-toc-layout.css. Customer Stories on page 8–9. 9 FAQs pages 9–11. No Dresner/testimonials marquee.",
+      "writer_page_hints": "12 pages · ~19482 Chars. ONE .tabsection holds ALL article .cont-sec (comparison/examples/steps/features/stories/CTA nested — NEVER sibling <section>s). Gold STRUCTURE: output/cloud-analytics (banner → tabsection → faq only). CSS: gold-snippets/article-toc-layout.css. Examples = stacked h3+p+img (NOT zigzag) — gold output/embedded-sales-7. Customer Stories = za-inner-testimonials. 9 FAQs pages 9–11. No Dresner/testimonials marquee.",
       "expected_page_count": 12,
       "required_strings": [
         "Embedded Analytics for Sales",
@@ -1093,7 +1093,7 @@
           "class": "tabsection",
           "best": "collaborative-bi",
           "css_gold": "output/cloud-analytics",
-          "pattern_notes": "COPY CSS from output/cloud-analytics + gold-snippets/article-toc-layout.css. sticky left-tab 340px + cont-sec margin-left 100px; peach .banner LAST CHILD inside ul#tabs with copy \"Go from data to insights in minutes using Zoho Analytics\"; NEVER FAQ in TOC. Top-level roots ONLY: banner → tabsection → faq-section"
+          "pattern_notes": "COPY CSS from output/cloud-analytics + gold-snippets/article-toc-layout.css. sticky left-tab 340px + cont-sec margin-left 100px; peach .banner LAST CHILD inside ul#tabs with copy \"Go from data to insights in minutes using Zoho Analytics\"; NEVER FAQ in TOC; TOC <a> labels = exact brief # headings (no shorten); colon/### subheads = <h3> inside parent cont-sec, not TOC rows. Top-level roots ONLY: banner → tabsection → faq-section"
         },
         {
           "type": "comparison",
@@ -1104,12 +1104,12 @@
         },
         {
           "type": "content-blocks",
-          "class": "example-row",
-          "best": "sales-dashboard-examples",
+          "class": "cont-sec",
+          "best": "cloud-reporting-tools",
           "repeat_from_brief": true,
           "block_count": 5,
-          "layout": "zigzag",
-          "pattern_notes": "NEST example-row / dashboard-wrapper zigzag rows as .cont-sec INSIDE #right-content — not a sibling section"
+          "layout": "stacked-h3-p-img",
+          "pattern_notes": "NEST as .cont-sec#examples INSIDE #right-content. STACKED blocks — NOT zigzag: for each brief example emit <h3> + <p> + full-width <img> (text above, dashboard below). Gold: output/embedded-sales-7. FORBIDDEN: .dashboard-wrapper / .example-row / alternating left-content/right-content zigzag."
         },
         {
           "type": "steps",
@@ -1132,7 +1132,7 @@
           "class": "za-inner-testimonials",
           "best": "cloud-analytics-tools",
           "block_count": 2,
-          "pattern_notes": "NEST customer stories as .cont-sec INSIDE #right-content"
+          "pattern_notes": "NEST as .cont-sec#customer-stories INSIDE #right-content. COMPOSE stacked .za-inner-testimonials cards (gold: output/embedded-sales-7 + gold-snippets/za-inner-testimonials.css). Each card: yellow .double-quotes (za-double-quotes-yellow.png) + quote p + .name + .designation — centered, #f4f8ff bg, stacked vertically. FORBIDDEN: 2-col peach/mint grid, avatar photos, .testimonials-section marquee inject."
         },
         {
           "type": "cta",
@@ -1178,8 +1178,8 @@
         "require_nav_placeholder": true,
         "require_footer_placeholder": true,
         "selectors": {
-          "example_row": {
-            "selector": ".example-row",
+          "example_block": {
+            "selector": "#examples h3",
             "min": 5
           },
           "impl_step": {
@@ -1210,9 +1210,10 @@
       },
       "toc_layout_gold": "output/cloud-analytics",
       "toc_css_snippet": "z_workflow/gold-snippets/article-toc-layout.css",
+      "css_gold_snippet": "z_workflow/gold-snippets/za-inner-testimonials.css",
       "gold_standard_outputs": [
         "output/cloud-analytics",
-        "output/embedded-sales-analytics"
+        "output/embedded-sales-7"
       ],
       "primary_reference": "collaborative-bi",
       "playbook": "z_workflow/writer-drop-playbook.md"

@@ -205,8 +205,8 @@ export const apacTrustIconList = [
 /** Default list used when no region is specified (India — matches inTrustIconList on zoho.com/analytics). */
 export const DEFAULT_BRAND_LIST = inTrustIconList;
 
-/** Customer / user count stats displayed below the marquee. */
+/** Customer / user count stats displayed below the marquee (global endpoint). */
 export const BRAND_STATS = {
   customers: { value: '22', unit: 'K', label: 'Customers' },
-  users:     { value: '4',  unit: 'M', label: 'Members' }
+  users:     { value: '4',  unit: 'M', label: 'Users' }
 };

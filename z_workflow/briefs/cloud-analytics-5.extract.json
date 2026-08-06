@@ -1,0 +1,37 @@
+{
+  "extracted_at": "2026-08-05T10:54:14.726Z",
+  "source_file": "C:\\Users\\jegap\\AppData\\Local\\Temp\\zwpb-writer-api\\writer-qbqks8f7615f6d1694c04990470ffa8a8cc44-1785927254507.docx",
+  "output_file": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\z_workflow\\briefs\\build-msfyz34t.txt",
+  "extraction_method": "writer_api",
+  "page_count": 1,
+  "merged_length": 26014,
+  "footer_chars": null,
+  "per_page_lengths": [],
+  "quality": {
+    "warnings": [],
+    "errors": []
+  },
+  "inventory": {
+    "step_count": 5,
+    "step_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "faq_count": 15,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 26032
+  },
+  "archetype_guess": "comparison-guide",
+  "writer_doc_title": "cloud analytics",
+  "source_url": "https://writer.zoho.in/writer/open/qbqks8f7615f6d1694c04990470ffa8a8cc44",
+  "document_id": "qbqks8f7615f6d1694c04990470ffa8a8cc44"
+}

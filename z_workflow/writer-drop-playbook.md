@@ -296,6 +296,9 @@ Composer injects gold snippet path + `mandatory_css` + live BEM. Inventory gates
 | Rail | **340px** sticky `.left-tab` |
 | Content gutter | `.cont-sec { margin-left: 100px }` |
 | Peach CTA | **Inside** `ul#tabs` (last child) — scrolls with TOC |
+| TOC labels | Exact brief `#` headings — no shorten/paraphrase; `###` / colon subheads = `<h3>` inside parent `.cont-sec`, not TOC rows |
+| Customer Stories | Stacked `.za-inner-testimonials` cards (yellow quotes + quote + name + designation) — gold: `output/embedded-sales-7` · `gold-snippets/za-inner-testimonials.css`. **Not** peach/mint 2-col grid or marquee `.testimonials-section` inject |
+| Examples / dashboards | Stacked `<h3>` + `<p>` + full-width `<img>` (text above image) — gold: `output/embedded-sales-7`. **Not** `.dashboard-wrapper` zigzag / alternating left-right rows |
 | Tables | `.table-wrap { overflow-x:auto }` · 7-col `.comparison-table-7col` min-width 1200px |
 | FAQ | `.faq-section` after tabsection — never in TOC |
 

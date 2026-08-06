@@ -436,3 +436,98 @@
     init();
   }
 })();
+
+
+
+/* Clone pipeline — Trusted Brands marquee init */
+(function () {
+  if (window.__zaCloneTrustedBrandsInit) return;
+  window.__zaCloneTrustedBrandsInit = true;
+
+  var SLICK_STEP_PX = 261;
+  var SLICK_STEP_MS = 3018;
+  var COUNT_DURATION = 2000;
+
+  function startMarquee(trustWrap, track) {
+    if (!trustWrap || !track || track.classList.contains('tb-track--playing')) return;
+    var oneSetWidth = track.scrollWidth / 2;
+    if (!oneSetWidth || !isFinite(oneSetWidth)) oneSetWidth = track.scrollWidth || 2400;
+    var durationMs = Math.round((oneSetWidth / SLICK_STEP_PX) * SLICK_STEP_MS);
+    track.style.setProperty('--tb-scroll-end', '-' + oneSetWidth + 'px');
+    track.style.setProperty('--tb-marquee-duration', durationMs + 'ms');
+    track.classList.add('tb-track--playing');
+  }
+
+  function initMarquee() {
+    var trustWrap = document.querySelector('.za-brandsCounts .trusted-icon-wrap')
+      || document.querySelector('.za-brandsCounts .trust-icon-wrap');
+    var track = document.querySelector('.za-brandsCounts .tb-track')
+      || document.querySelector('.za-brandsCounts .trust-icon');
+    if (!trustWrap || !track) return;
+    if (!track.classList.contains('tb-track')) track.classList.add('tb-track');
+
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries, o) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          startMarquee(trustWrap, track);
+          o.disconnect();
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+      obs.observe(trustWrap);
+    } else {
+      startMarquee(trustWrap, track);
+    }
+  }
+
+  function animateCount(el, start, end, duration) {
+    var startTime = null;
+    function step(ts) {
+      if (!startTime) startTime = ts;
+      var progress = Math.min((ts - startTime) / duration, 1);
+      el.textContent = String(Math.floor(progress * (end - start) + start));
+      if (progress < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  function initCounts() {
+    var countsWrap = document.querySelector('.za-brandsCounts .za-cust-counts[data-onscroll]')
+      || document.querySelector('.za-brandsCounts .za-cust-counts');
+    if (!countsWrap) return;
+    var ran = false;
+    function run() {
+      if (ran) return;
+      ran = true;
+      countsWrap.querySelectorAll('.counts').forEach(function (el) {
+        var target = parseInt(el.getAttribute('data-target') || el.textContent, 10);
+        if (!target || !isFinite(target)) return;
+        el.textContent = '1';
+        animateCount(el, 1, target, COUNT_DURATION);
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries, o) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          run();
+          o.disconnect();
+        });
+      }, { threshold: 0.4 });
+      obs.observe(countsWrap);
+    } else {
+      run();
+    }
+  }
+
+  function boot() {
+    initMarquee();
+    initCounts();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();

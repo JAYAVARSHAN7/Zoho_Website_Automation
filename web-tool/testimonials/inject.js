@@ -44,17 +44,26 @@ function findInsertPoint(html) {
 export function shouldInjectTestimonials({ archetype, html, composite }) {
   if (archetype === 'what-is-business-intelligence') return false;
 
+  // Article stacked quote cards — agent composes .za-inner-testimonials (do NOT inject marquee)
+  if (archetype === 'embedded-sales-analytics') return false;
   const order = composite?.section_order || [];
+  if (order.some((s) => s.class === 'za-inner-testimonials')) return false;
+  if (
+    /\bza-inner-testimonials\b/i.test(html || '') &&
+    !/\btestimonials-section\b/i.test(html || '') &&
+    !/\bza-custories-section\b/i.test(html || '')
+  ) {
+    return false;
+  }
+
   const wants =
     order.some(
       (s) =>
         s.class === 'testimonials-section' ||
         s.class === 'za-custories-section' ||
-        s.type === 'testimonials'
+        (s.type === 'testimonials' && s.class !== 'za-inner-testimonials')
     ) ||
-    /za-custories-section|testimonials-section|customer-stories|Customer stories/i.test(
-      html || ''
-    );
+    /za-custories-section|testimonials-section/i.test(html || '');
 
   // Header-only placeholder_only with no cards intended
   const headerOnly = order.some(

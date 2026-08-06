@@ -47,11 +47,14 @@ When the archetype is `comparison-guide` (or any page with `.tabsection` / left-
 | Rail width | `.left-tab { flex: 0 0 340px; width: 340px }` — **do not shrink** |
 | Content gutter | `.cont-sec { margin: 0 0 45px 100px }` — content starts **late** |
 | TOC type | “In this article” **32px** Puvi Bold · links **16px** SemiBold · `padding: 12px 15px` |
+| TOC labels | Each left-tab `<a>` = **exact** brief `#` heading — no shortening/paraphrase. Colon-style / `###` subheads nest as `<h3>` inside the parent `.cont-sec`, **not** extra TOC rows (gold: `output/embedded-sales-7`) |
+| Customer Stories | When brief has `# Customer Stories` quotes: stacked `.za-inner-testimonials` (yellow quotes + quote + name + designation). CSS: `gold-snippets/za-inner-testimonials.css`. **Not** peach/mint 2-col photo cards or marquee inject |
+| Examples | Stacked `<h3>` + `<p>` + full-width `<img>` (text above dashboard) — gold: `output/embedded-sales-7`. **Not** zigzag `.dashboard-wrapper` / `.example-row` |
 | Peach CTA | **Inside** scrollable `ul#tabs` as last child — not outside the scrollbar |
 | Tables | `.table-wrap { overflow-x: auto }` + min-width 960/1200 — horizontal scroll, no mid-word crush |
 | FAQ | **Not** in TOC — `.faq-section` after tabsection |
 
-Gold page: **`output/cloud-analytics/`** · CSS: **`z_workflow/gold-snippets/article-toc-layout.css`** · live: `cloud-reporting-tools.html`  
+Gold page: **`output/cloud-analytics/`** · CSS: **`z_workflow/gold-snippets/article-toc-layout.css`** · Customer Stories gold: **`output/embedded-sales-7/`** · live: `cloud-reporting-tools.html`  
 Composer lists nested blocks as “NEST as .cont-sec” (not top-level sections). `validate:output` fails sibling article `<section>`s.
 
 ---

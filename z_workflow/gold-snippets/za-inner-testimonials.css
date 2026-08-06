@@ -1,0 +1,81 @@
+/*
+ * GOLD — Article Customer Stories (.za-inner-testimonials)
+ * Source of truth: output/embedded-sales-7/ + live cloud-reporting-tools.html
+ * Use for embedded-sales-analytics / comparison-guide article briefs that include
+ * # Customer Stories quotes — NOT the marquee .testimonials-section inject.
+ *
+ * HTML (nested inside #right-content as ONE .cont-sec):
+ *   <div class="cont-sec" id="customer-stories">
+ *     <h2>Customer Stories</h2>
+ *     <div class="za-inner-testimonials">…quote card…</div>
+ *     <div class="za-inner-testimonials">…</div>
+ *   </div>
+ *
+ * Card contents ONLY: yellow .double-quotes img + <p> quote + .name + .designation
+ * FORBIDDEN: 2-col peach/mint grid, avatar photos, .testimonial-cards wrapper,
+ *            .testimonials-section marquee / zwc-nav-box.
+ */
+
+.za-inner-testimonials {
+    text-align: center;
+    margin: 40px auto;
+    position: relative;
+    background-color: #f4f8ff;
+    padding: 16px 34px;
+    border: 1px solid #dbe5fa;
+    border-radius: 16px;
+}
+
+.za-inner-testimonials a {
+    margin-top: 20px;
+    display: block;
+    color: #2c66dd;
+}
+
+.za-inner-testimonials p {
+    color: #1a3c6e;
+    width: 80%;
+    margin: 0 auto 15px;
+}
+
+.za-inner-testimonials .double-quotes {
+    width: 50px;
+    height: 50px;
+    background: none;
+    padding: 0;
+    margin: 0 auto;
+    border: 0;
+    display: block;
+}
+
+.za-inner-testimonials img:not(.double-quotes) {
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: block;
+    background: #1a3c6e;
+    padding: 0;
+}
+
+.za-inner-testimonials .name {
+    display: block;
+    font-family: var(--zf-primary-semibold);
+    color: #000;
+    font-size: 15px;
+}
+
+.za-inner-testimonials .designation {
+    font-size: 15px;
+}
+
+@media screen and (max-width: 991px) {
+    .za-inner-testimonials {
+        margin-left: 0;
+    }
+}
+
+@media only screen and (max-width: 565px) {
+    .za-inner-testimonials p {
+        font-size: 16px;
+        width: 100%;
+    }
+}

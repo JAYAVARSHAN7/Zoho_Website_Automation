@@ -1,0 +1,36 @@
+{
+  "extracted_at": "2026-08-06T06:37:39.068Z",
+  "source_file": "C:\\Users\\jegap\\AppData\\Local\\Temp\\zwpb-writer-api\\writer-kksoa797d44a0002b402fb1f6e59e359621fd-1785998258696.docx",
+  "output_file": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\z_workflow\\briefs\\build-msh58z2o.txt",
+  "extraction_method": "writer_api",
+  "page_count": 1,
+  "merged_length": 9844,
+  "footer_chars": null,
+  "per_page_lengths": [],
+  "quality": {
+    "warnings": [],
+    "errors": []
+  },
+  "inventory": {
+    "step_count": 4,
+    "step_numbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "faq_count": 8,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 9890
+  },
+  "archetype_guess": "dashboard-examples-landing-finance",
+  "writer_doc_title": "Financial dashboard examples - Landing page",
+  "source_url": "https://writer.zoho.in/writer/open/kksoa797d44a0002b402fb1f6e59e359621fd",
+  "document_id": "kksoa797d44a0002b402fb1f6e59e359621fd"
+}

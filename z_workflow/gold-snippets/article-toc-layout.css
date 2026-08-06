@@ -3,6 +3,7 @@
  * Source of truth: output/cloud-analytics/ + live cloud-reporting-tools.html
  * Copy these rules into style.css for any .tabsection / left-tab build.
  * Composer + inventory-checks enforce 340px rail, 100px gutter, CTA inside ul#tabs.
+ * TOC <a> labels must match brief # headings exactly — do not shorten; subheads stay as h3 inside cont-sec.
  */
 
 .tabsection > .content-wrap {

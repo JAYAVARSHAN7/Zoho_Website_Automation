@@ -5,6 +5,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { config } from './config.js';
+import {
+  hydrateCloneTrustedBrandsHtml,
+  getCloneTrustedBrandsCss,
+  getCloneTrustedBrandsJs,
+  CLONE_TB_CSS_MARKER,
+  CLONE_TB_JS_MARKER
+} from '../trusted-brands/clone-hydrate.js';
 
 const NAV_FOOTER_PLACEHOLDER = [
   '  <!-- ░░ NAV/FOOTER — TEAM TEMPLATE · INSERT HERE ░░ -->',
@@ -697,7 +704,8 @@ function buildCloneMotionJs() {
     CLONE_HIW_REVEAL_JS,
     CLONE_SCROLL_REVEAL_JS,
     CLONE_REPORT_SLIDER_JS,
-    CLONE_ARTICLE_TOC_JS
+    CLONE_ARTICLE_TOC_JS,
+    getCloneTrustedBrandsJs()
   ].join('\n\n');
 }
 
@@ -922,6 +930,17 @@ export function finalizeCloneOutputFiles(opts) {
   let finalized = finalizeCloneAssets(html, pageUrl);
   finalized = restoreScaffoldLinks(finalized);
   finalized = stripExternalScriptTags(finalized);
+
+  // Live trustedBrandSlider is disabled in script.js — hydrate empty sprite shells
+  // with absolute zohowebstatic logo <img>s so Dashboard Examples brands load locally.
+  const tbHydrate = hydrateCloneTrustedBrandsHtml(finalized);
+  if (tbHydrate.changed) {
+    finalized = tbHydrate.html;
+    onLog?.(
+      `Clone finalize: Trusted Brands updated (${tbHydrate.reason}) — logos + canonical 22K/4M counts`
+    );
+  }
+
   // Ensure scaffold scripts remain at end of body (motion harness AFTER live script.js)
   if (!/<script\s+src=["']\.\/script\.js["']/i.test(finalized)) {
     finalized = finalized.replace(/<\/body>/i, '  <script src="./script.js"></script>\n</body>');
@@ -930,7 +949,7 @@ export function finalizeCloneOutputFiles(opts) {
   finalized = ensurePeachTocBanner(finalized);
   if (finalized !== html) {
     fs.writeFileSync(htmlPath, finalized, 'utf8');
-    onLog?.(`Clone finalize: updated index.html (assets · local links · clone-motion.js · article TOC peach CTA)`);
+    onLog?.(`Clone finalize: updated index.html (assets · local links · clone-motion.js · article TOC peach CTA · Trusted Brands)`);
   }
 
   if (fs.existsSync(cssPath)) {
@@ -967,6 +986,14 @@ export function finalizeCloneOutputFiles(opts) {
     if (finalizedCss !== beforeToc) {
       onLog?.('Clone finalize: appended gold article-toc-layout.css (sticky left-tab)');
     }
+    // Trusted Brands marquee CSS when live page has .za-brandsCounts (dashboard examples etc.)
+    if (
+      /\bza-brandsCounts\b/i.test(finalized) &&
+      !finalizedCss.includes(CLONE_TB_CSS_MARKER)
+    ) {
+      finalizedCss += `\n${getCloneTrustedBrandsCss()}\n`;
+      onLog?.('Clone finalize: appended Trusted Brands marquee hydrate CSS');
+    }
     if (finalizedCss !== css) {
       fs.writeFileSync(cssPath, finalizedCss, 'utf8');
       onLog?.(`Clone finalize: updated style.css`);
@@ -991,7 +1018,7 @@ export function finalizeCloneOutputFiles(opts) {
 
   const motionPath = path.join(outDir, 'clone-motion.js');
   fs.writeFileSync(motionPath, buildCloneMotionJs(), 'utf8');
-  onLog?.('Clone finalize: wrote clone-motion.js (HIW · zigzag · report-slider · sticky · article TOC)');
+  onLog?.('Clone finalize: wrote clone-motion.js (HIW · zigzag · report-slider · sticky · article TOC · Trusted Brands)');
 
   return { ok: true, outDir };
 }
