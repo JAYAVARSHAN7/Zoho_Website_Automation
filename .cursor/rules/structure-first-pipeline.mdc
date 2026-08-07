@@ -102,6 +102,10 @@ Run `/review` (or checklist in `.cursor/rules/web-pages-frontend.mdc`). **Read `
 - ❌ Building nav or footer code
 - ❌ Skipping JS for accordion / slick / tabs when those sections are present
 - ❌ TOC scrollspy that jumps ahead early — use `scrollY + headerHeight + 60` with **document** offset (`getBoundingClientRect` / jQuery `.offset().top`), never `element.offsetTop` (gold: `output/cloud-analytics/script.js`, `Reference-Site/page-revamp/script.js`, live `cloud-reporting-tools.html`)
+- ❌ Mapping white-label **build steps** into `.sticky-section` — steps use `.how-it-works-section`; `.sticky-section` is **Components of white label reporting** (White label dashboards ×4 scroll-cards) and is **required** on Auto-detect compose
+- ❌ Soft peach hero / `.pre-banner-section` closing on white-label — dark `#1a1a1a` `.za-banner-section` + `.za-bottom-section#conclusion`
+- ❌ Skipping `z_workflow/gold-snippets/white-label-reporting-layout.css` on `white-label-reporting-landing` builds
+- ❌ Omitting white-label Components sticky (`.sticky-section` + “White label dashboards” card) on Auto-detect compose
 - ❌ Skipping `z_workflow/gold-snippets/article-toc-layout.css` on comparison-guide / `.tabsection` builds — copy that snippet (gold page: `output/cloud-analytics`)
 - ❌ Skipping `z_workflow/gold-snippets/spreadsheet-reporting-layout.css` on `spreadsheet-reporting-landing` builds — cream cards need `isolation:isolate` + `::before` `#fef8eb` `z-index:0` (never `-1`)
 - ❌ Skipping `z_workflow/gold-snippets/database-connector-type-scale.css` on `database-connector-landing` builds — h1 50 · h2 36 · p 17 (never scaffold h1 42 / h2 32 / p 16); gold: `output/sqlite-db-page-draft-2`

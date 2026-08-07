@@ -1,12 +1,14 @@
 /**
- * Clone hydrate — Trusted Brands logo marquee
+ * Clone hydrate — Trusted Brands (analyse live shell on every catalogue clone)
  *
- * Live zohoanalytics.js trustedBrandSlider() fills .trust-icon with <img> logos.
- * Clone disables that function (root-relative /sites/… 404 off zoho.com), but the
- * cloned HTML still has empty .ae-icon.tb-iconN sprite spans — logos never appear.
+ * Two live patterns:
+ * 1) .za-brandsCounts marquee — live trustedBrandSlider() fills .trust-icon with
+ *    <img>s; clone disables that JS → empty .tb-iconN sprites. Hydrate → absolute
+ *    zohowebstatic logos + tb-track + 22K/4M.
+ * 2) .branding-section grid — live CSS sprites (zp-trust-brands-sprite). If clone
+ *    CSS dropped the sprite sheet, tag data-tb-variant + append inject CSS.
  *
- * This module replaces empty shells with absolute zohowebstatic <img> logos and
- * ensures marquee CSS/JS so Dashboard Examples / similar clones show brands.
+ * ★ Trusted Brands inject stays OFF on clone_webtemplate — this keeps the live band.
  */
 
 import { DEFAULT_BRAND_LIST, BRAND_STATS } from './brands-data.js';
@@ -16,9 +18,12 @@ import {
   SLICK_STEP_MS,
   COUNT_ANIMATION_MS
 } from './marquee-template.js';
+import { buildBrandingSectionSnippet } from './branding-section-template.js';
 
 export const CLONE_TB_CSS_MARKER = 'Clone pipeline — Trusted Brands marquee hydrate';
 export const CLONE_TB_JS_MARKER = 'Clone pipeline — Trusted Brands marquee init';
+export const CLONE_BRANDING_CSS_MARKER =
+  'Clone pipeline — Trusted Brands branding-section sprite hydrate';
 
 /** Canonical marquee count endpoints (not live dashboard-examples 16K/3M). */
 export const CANONICAL_CUSTOMERS = BRAND_STATS.customers.value; // '22'
@@ -148,23 +153,89 @@ function extractZaBrandsBlock(html) {
  * @param {Array} [brands]
  * @returns {{ html: string, changed: boolean, reason?: string }}
  */
+/**
+ * Tag live .branding-section with data-tb-variant so inject CSS selectors apply.
+ * @param {string} html
+ */
+export function ensureBrandingSectionVariantAttr(html) {
+  if (!/\bbranding-section\b/i.test(html || '')) {
+    return { html, changed: false };
+  }
+  if (/data-tb-variant=["']branding-section["']/i.test(html)) {
+    return { html, changed: false };
+  }
+  const next = String(html).replace(
+    /<(section|div)\b([^>]*\bclass=["'][^"']*\bbranding-section\b[^"']*["'][^>]*)>/i,
+    (full, tag, attrs) => {
+      if (/data-tb-variant=/i.test(attrs)) return full;
+      return `<${tag}${attrs} data-tb-variant="branding-section">`;
+    }
+  );
+  return { html: next, changed: next !== html };
+}
+
+/**
+ * True when clone HTML has branding-section sprites but CSS lacks the sprite sheet.
+ * @param {string} html
+ * @param {string} css
+ */
+export function needsCloneBrandingSectionCss(html, css = '') {
+  if (!/\bbranding-section\b/i.test(html || '')) return false;
+  if (!/\bzicon-ikea\b/i.test(html || '')) return false;
+  return !/zp-trust-brands-sprite/i.test(css || '');
+}
+
+/** CSS for live .branding-section clones missing sprite rules (from inject template). */
+export function getCloneBrandingSectionCss() {
+  const snip = buildBrandingSectionSnippet();
+  const m = String(snip).match(/<style>([\s\S]*?)<\/style>/i);
+  const body = m ? m[1].trim() : '';
+  return `/* ${CLONE_BRANDING_CSS_MARKER} */\n${body}\n`;
+}
+
+/**
+ * Fill empty brand bands found on the cloned page (marquee and/or branding-section).
+ * @param {string} html
+ * @param {Array} [brands]
+ * @returns {{ html: string, changed: boolean, reason?: string }}
+ */
 export function hydrateCloneTrustedBrandsHtml(html, brands = DEFAULT_BRAND_LIST) {
-  if (!/\bza-brandsCounts\b/i.test(html || '')) {
-    return { html, changed: false, reason: 'no_za_brandsCounts' };
+  const hasMarquee = /\bza-brandsCounts\b/i.test(html || '');
+  const hasBranding = /\bbranding-section\b/i.test(html || '');
+  if (!hasMarquee && !hasBranding) {
+    return { html, changed: false, reason: 'no_trusted_brands_band' };
   }
 
   // Always normalize counts to global 22K / 4M endpoint
   const stats = normalizeCloneBrandStats(html);
   let working = stats.html;
   let changed = stats.changed;
-  let reason = stats.changed ? 'normalized_stats_22k_4m' : null;
+  const reasons = [];
+  if (stats.changed) reasons.push('normalized_stats_22k_4m');
+
+  if (hasBranding) {
+    const tagged = ensureBrandingSectionVariantAttr(working);
+    if (tagged.changed) {
+      working = tagged.html;
+      changed = true;
+      reasons.push('branding_section_variant_attr');
+    }
+  }
+
+  if (!hasMarquee) {
+    return {
+      html: working,
+      changed,
+      reason: reasons.length ? reasons.join('+') : 'branding_section_only'
+    };
+  }
 
   const block = extractZaBrandsBlock(working);
   if (!block) {
     return {
       html: working,
       changed,
-      reason: reason || 'block_parse_failed'
+      reason: reasons.length ? reasons.join('+') : 'block_parse_failed'
     };
   }
 
@@ -175,7 +246,7 @@ export function hydrateCloneTrustedBrandsHtml(html, brands = DEFAULT_BRAND_LIST)
     return {
       html: working,
       changed,
-      reason: reason || 'no_trust_icon'
+      reason: reasons.length ? reasons.join('+') : 'no_trust_icon'
     };
   }
 
@@ -194,13 +265,13 @@ export function hydrateCloneTrustedBrandsHtml(html, brands = DEFAULT_BRAND_LIST)
       if (nextBlock !== block) {
         working = working.replace(block, nextBlock);
         changed = true;
-        reason = reason ? `${reason}+added_tb_track` : 'added_tb_track';
+        reasons.push('added_tb_track');
       }
     }
     return {
       html: working,
       changed,
-      reason: reason || 'already_has_imgs'
+      reason: reasons.length ? reasons.join('+') : 'already_has_imgs'
     };
   }
 
@@ -219,13 +290,13 @@ export function hydrateCloneTrustedBrandsHtml(html, brands = DEFAULT_BRAND_LIST)
   if (nextBlock !== block) {
     working = working.replace(block, nextBlock);
     changed = true;
-    reason = reason ? `${reason}+hydrated_logos` : 'hydrated_logos';
+    reasons.push('hydrated_logos');
   }
 
   return {
     html: working,
     changed,
-    reason: reason || 'noop'
+    reason: reasons.length ? reasons.join('+') : 'noop'
   };
 }
 

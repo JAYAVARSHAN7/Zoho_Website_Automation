@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zoho Web Page Builder — How it works</title>
+  <style>
+    :root {
+      --ink: #1a1f2e;
+      --muted: #5a6578;
+      --line: #c8d0dc;
+      --box: #ffffff;
+      --blue: #e8f1ff;
+      --blue-border: #3b82f6;
+      --green: #e8f8ef;
+      --green-border: #16a34a;
+      --amber: #fff7e6;
+      --amber-border: #d97706;
+      --red: #fdecec;
+      --red-border: #e42527;
+      --gray: #f4f6f9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: #eef1f6;
+      line-height: 1.4;
+      padding: 24px;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 40px 48px 36px;
+      box-shadow: 0 4px 24px rgba(26, 31, 46, 0.08);
+    }
+
+    .print-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto 16px;
+      padding: 12px 16px;
+      background: #1a1f2e;
+      color: #fff;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .print-bar button {
+      background: #e42527;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .print-bar button:hover { background: #c41e20; }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--gray);
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    header .tagline {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    header .tagline strong { color: var(--ink); }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 28px 0 14px;
+    }
+
+    /* —— Flow boxes —— */
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .step {
+      background: var(--box);
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      min-width: 120px;
+      max-width: 160px;
+      text-align: center;
+      flex: 1 1 120px;
+    }
+
+    .step .num {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      line-height: 22px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step .title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step .desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 22px;
+      font-weight: 700;
+      flex: 0 0 20px;
+      align-self: center;
+    }
+
+    .step.blue { background: var(--blue); border-color: var(--blue-border); }
+    .step.green { background: var(--green); border-color: var(--green-border); }
+    .step.amber { background: var(--amber); border-color: var(--amber-border); }
+    .step.red { background: var(--red); border-color: var(--red-border); }
+
+    /* —— Two modes —— */
+    .modes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .mode-card {
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      background: var(--gray);
+    }
+
+    .mode-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .mode-card .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .mode-card.compose .badge {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .mode-card.clone .badge {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .mode-card ol {
+      margin: 10px 0 0 18px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .mode-card ol li { margin-bottom: 4px; }
+
+    .mode-card .one-liner {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 10px;
+    }
+
+    /* —— Simple decision —— */
+    .decision {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .diamond {
+      background: var(--amber);
+      border: 2px solid var(--amber-border);
+      border-radius: 10px;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      min-width: 140px;
+    }
+
+    .branch {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .branch .label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* —— Roles —— */
+    .roles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .role {
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .role .who {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .role .does {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* —— Footer bullets —— */
+    .bullets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .bullets li {
+      list-style: none;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .bullets li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--green-border);
+      font-weight: 700;
+    }
+
+    footer.note {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 2px solid var(--gray);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-bar { display: none !important; }
+      .page {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 16px 20px;
+        max-width: none;
+      }
+      h2 { margin-top: 18px; }
+      @page { size: A4 landscape; margin: 12mm; }
+    }
+
+    @media (max-width: 800px) {
+      .modes, .roles, .bullets { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); flex: 0 0 auto; width: 100%; }
+      .flow { flex-direction: column; align-items: center; }
+      .step { max-width: 280px; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span>Open this file → click <strong>Print / Save PDF</strong> → choose “Save as PDF” · Landscape A4 works best</span>
+    <button type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="page">
+    <header>
+      <h1>Zoho Web Page Builder — How it works</h1>
+      <p class="tagline">
+        <strong>Writers write.</strong> The tool builds the page structure.
+        <strong>Devs finish</strong> (assets + nav/footer).
+      </p>
+    </header>
+
+    <!-- MAIN FLOW -->
+    <h2>1 · Simple flow (start → finish)</h2>
+    <div class="flow" aria-label="Main pipeline flow">
+      <div class="step blue">
+        <div class="num">1</div>
+        <div class="title">Writer URL</div>
+        <div class="desc">Paste Zoho Writer doc</div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step blue">
+        <div class="num">2</div>
+        <div class="title">Extract</div>
+        <div class="desc">Pull copy via Writer API</div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step amber">
+        <div class="num">3</div>
+        <div class="title">Match</div>
+        <div class="desc">Pick page type / sections</div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step green">
+        <div class="num">4</div>
+        <div class="title">Build</div>
+        <div class="desc">HTML · CSS · JS scaffold</div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step green">
+        <div class="num">5</div>
+        <div class="title">Preview</div>
+        <div class="desc">Accept or Revise</div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step red">
+        <div class="num">6</div>
+        <div class="title">Handoff</div>
+        <div class="desc">Dev adds assets + nav</div>
+      </div>
+    </div>
+
+    <!-- TWO MODES -->
+    <h2>2 · Two ways to build</h2>
+    <div class="modes">
+      <div class="mode-card compose">
+        <span class="badge">Default</span>
+        <h3>Auto-detect → Compose</h3>
+        <p class="one-liner">Assemble the page section by section from team patterns.</p>
+        <ol>
+          <li>Brief says which sections</li>
+          <li>Pull matching section patterns</li>
+          <li>Fill in Writer copy</li>
+          <li>Optional colour palette</li>
+        </ol>
+      </div>
+      <div class="mode-card clone">
+        <span class="badge">Catalogue pick</span>
+        <h3>Pick a layout → Clone</h3>
+        <p class="one-liner">Start from a proven live Zoho page, swap in your copy.</p>
+        <ol>
+          <li>Choose architecture card</li>
+          <li>Clone that live layout</li>
+          <li>Strip header / nav / footer</li>
+          <li>Fill Writer copy (keep live theme)</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="decision" style="margin-top: 16px;">
+      <div class="diamond">After preview?</div>
+      <div class="arrow">→</div>
+      <div class="branch">
+        <span class="label">Needs fixes</span>
+        <div class="step amber" style="min-width: 100px; max-width: 120px; padding: 10px;">
+          <div class="title">Revise</div>
+          <div class="desc">Back to Build</div>
+        </div>
+      </div>
+      <div class="arrow">or</div>
+      <div class="branch">
+        <span class="label">Looks good</span>
+        <div class="step green" style="min-width: 100px; max-width: 120px; padding: 10px;">
+          <div class="title">Accept</div>
+          <div class="desc">Ready for dev</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHO -->
+    <h2>3 · Who does what</h2>
+    <div class="roles">
+      <div class="role">
+        <div class="who">Content / Writer</div>
+        <div class="does">Writes the Zoho Writer brief</div>
+      </div>
+      <div class="role">
+        <div class="who">Web Page Builder</div>
+        <div class="does">Builds structure + injects copy</div>
+      </div>
+      <div class="role">
+        <div class="who">Web / Dev team</div>
+        <div class="does">Final images, nav, footer, polish</div>
+      </div>
+    </div>
+
+    <!-- KEY POINTS -->
+    <h2>4 · Remember these</h2>
+    <ul class="bullets">
+      <li>Copy comes only from the Writer doc</li>
+      <li>Output is a scaffold — not live publish</li>
+      <li>CTAs stay Zoho brand red</li>
+      <li>No auth / bad brief → build stops</li>
+      <li>Nav &amp; footer left empty on purpose</li>
+      <li>Images = placeholders until design delivers</li>
+    </ul>
+
+    <footer class="note">
+      Zoho Analytics marketing pages · Structure from team patterns · Brief-driven copy · Print this page to PDF
+    </footer>
+  </div>
+</body>
+</html>

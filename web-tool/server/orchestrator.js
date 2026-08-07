@@ -15,16 +15,54 @@ import { resolvePalette, applyPaletteToOutput } from './palettes.js';
 import { fixPlaceholderImagesInOutput } from './placeholder-images.js';
 import { resolvePageTemplate } from './page-templates.js';
 import { cloneWebtemplateToOutput, finalizeCloneOutputFiles } from './clone-webtemplate.js';
+import { injectWriterSourceBadge } from './writer-source-badge.js';
 
 // ── Phase orchestrator ─────────────────────────────────────────
+
+/** Human-facing activity lines for the Live Agent Console (Claude-style). */
+const ACTIVITY_BY_STATUS = {
+  extracting: 'Extracting Writer brief…',
+  matching: 'Matching section patterns…',
+  tokens: 'Picking design tokens…',
+  blueprint: 'Sketching page blueprint…',
+  building: 'Composing the page…',
+  validating: 'Validating output…',
+  revising: 'Revising composition…',
+  awaiting_review: 'Ready for review',
+  approved: 'Approved',
+  promoted: 'Promoted',
+  failed: 'Stopped'
+};
+
+/** Built-in pipeline steps — one visible row each, advanced only at real work boundaries. */
+const PIPELINE_STEPS = [
+  { id: 'extract', label: 'Extract Writer brief' },
+  { id: 'validate_brief', label: 'Validate brief' },
+  { id: 'match', label: 'Match section patterns' },
+  { id: 'tokens', label: 'Design tokens' },
+  { id: 'blueprint', label: 'Page blueprint' },
+  { id: 'compose', label: 'Compose page' },
+  { id: 'validate_output', label: 'Validate output' }
+];
+
+function setPipelineStep(run, id, state, label) {
+  const meta = PIPELINE_STEPS.find((s) => s.id === id);
+  return emit(run, 'system', 'pipeline_step', {
+    id,
+    state, // 'active' | 'done' | 'failed'
+    label: label || meta?.label || id,
+    at: new Date().toISOString()
+  });
+}
 // Drives the existing pipeline scripts in the documented order and streams
 // every phase to the Live Agent Console via SSE + persists RunEvents.
 //   extract-writer.mjs  ->  validate:brief  ->  match  ->  compose(agent)  ->  validate:output
 // Hard stops use the workflow's own failure vocabulary.
 //
 // Template pick (UI): template_id maps to a real webtemplate archetype in
-// z_workflow/page-templates.json → forces section-composites skeleton early;
-// Writer brief only supplies copy into that locked structure.
+// z_workflow/page-templates.json → clone_webtemplate (full live clone).
+// Auto-detect (null template_id): structure-first compose — match brief →
+// section patterns from composites; Writer brief only supplies copy.
 
 const BRIEFS_DIR = path.join(config.pipelineRoot, 'z_workflow', 'briefs');
 const STATE_FILE = path.join(config.pipelineRoot, 'z_workflow', 'state.json');
@@ -60,14 +98,24 @@ function log(run, phase, message) {
 }
 
 function setStatus(run, status, extra = {}) {
-  const updated = Runs.update(run.id, { status, ...extra });
+  const activity = extra.activity || ACTIVITY_BY_STATUS[status] || null;
+  const updated = Runs.update(run.id, { status, ...extra, ...(activity ? { activity } : {}) });
+  if (updated) Object.assign(run, updated);
+  else Object.assign(run, { status, ...(activity ? { activity } : {}), ...extra });
   publish(run.id, {
     type: 'status',
     run_id: run.id,
     status,
-    payload: { status, ...extra },
+    payload: { status, activity, ...extra },
     created_at: new Date().toISOString()
   });
+  if (activity) {
+    try {
+      emit(run, 'system', 'activity', { message: activity, status });
+    } catch {
+      /* ignore */
+    }
+  }
   return updated;
 }
 
@@ -338,6 +386,7 @@ async function phase0ExtractViaBrowser(run, user, briefPath) {
 
 async function phase0Extract(run, user, briefPath) {
   emit(run, 0, 'phase_start', { title: 'Phase 0 — Acquire brief · Catalog · Match' });
+  setPipelineStep(run, 'extract', 'active');
   setStatus(run, 'extracting');
   log(run, 0, `Extracting Writer document: ${run.writer_doc_url}`);
 
@@ -346,15 +395,18 @@ async function phase0Extract(run, user, briefPath) {
   if (apiResult) {
     const briefText = apiResult.briefText;
     if (/\b(confidential|do not distribute|do not share|internal use only|nda)\b/i.test(briefText)) {
+      setPipelineStep(run, 'extract', 'failed');
       hardStop(
         run, 0, 'confidential_content',
         'Confidential-content markers detected in the brief. Halting per workflow §3.1.'
       );
       return null;
     }
+    setPipelineStep(run, 'extract', 'done');
     return finalizeExtractResult(run, briefPath, briefText, apiResult.sidecar, 'writer_api');
   }
 
+  setPipelineStep(run, 'extract', 'failed');
   hardStop(
     run, 0, 'extraction_failed',
     [
@@ -385,9 +437,11 @@ function finalizeRunSlug(run, briefPath, briefText, sidecar) {
 
   Runs.update(run.id, {
     slug: run.slug,
-    page_title: pageTitle || run.page_title || run.slug
+    page_title: pageTitle || run.page_title || run.slug,
+    writer_doc_title: writerTitle || run.writer_doc_title || null
   });
   run.page_title = pageTitle || run.page_title || run.slug;
+  run.writer_doc_title = writerTitle || run.writer_doc_title || null;
 
   return briefPath;
 }
@@ -395,6 +449,8 @@ function finalizeRunSlug(run, briefPath, briefText, sidecar) {
 // ── Phase 0: validate brief ────────────────────────────────────
 
 async function phase0ValidateBrief(run, briefPath) {
+  setPipelineStep(run, 'validate_brief', 'active');
+  setStatus(run, 'extracting', { activity: 'Validating Writer brief…' });
   log(run, 0, 'Running validate:brief …');
   const forced = resolvePageTemplate(run.template_id);
   const args = ['--file', briefPath];
@@ -409,6 +465,7 @@ async function phase0ValidateBrief(run, briefPath) {
   const { code } = await runScript(run, 0, 'validate-brief.mjs', args);
   const report = readJsonSafe(briefPath.replace(/\.txt$/, '.validation.json'));
   if (code !== 0) {
+    setPipelineStep(run, 'validate_brief', 'failed');
     hardStop(
       run, 0, 'validate_brief_failed',
       `validate:brief failed.${report?.errors?.length ? '\n- ' + report.errors.join('\n- ') : ''}`
@@ -426,12 +483,14 @@ async function phase0ValidateBrief(run, briefPath) {
     archetype_forced: Boolean(forced?.archetype),
     inventory: report?.inventory || null
   });
+  setPipelineStep(run, 'validate_brief', 'done');
   return report;
 }
 
 // ── Phase 0: match ─────────────────────────────────────────────
 
 async function phase0Match(run, briefText) {
+  setPipelineStep(run, 'match', 'active');
   setStatus(run, 'matching');
   log(run, 0, 'Running similarity match …');
   const keywords = briefText.split('\n').slice(0, 6).join(' ').slice(0, 220);
@@ -446,6 +505,7 @@ async function phase0Match(run, briefText) {
     score: Number(m[3])
   }));
   emit(run, 0, 'match_result', { primary_source: primary, ranked });
+  setPipelineStep(run, 'match', 'done');
   return primary;
 }
 
@@ -455,11 +515,17 @@ function isCloneRun(run) {
   return Boolean(resolvePageTemplate(run?.template_id)?.mode === 'clone_webtemplate');
 }
 
+function structureModeFor(_run, forced) {
+  if (forced?.mode === 'clone_webtemplate') return 'clone_webtemplate';
+  return 'compose';
+}
+
 function seedState(run, briefPath, validation, primarySource) {
   const rel = path.relative(config.pipelineRoot, briefPath).replace(/\\/g, '/');
   const state = readJsonSafe(STATE_FILE) || {};
   const forced = resolvePageTemplate(run.template_id);
   const cloneMode = forced?.mode === 'clone_webtemplate';
+  const mode = structureModeFor(run, forced);
   const archetype = forced?.archetype || validation?.archetype || null;
 
   // Clone path: no end-banner rotation / no palette — live page already has closing band.
@@ -531,13 +597,12 @@ function seedState(run, briefPath, validation, primarySource) {
       writer_skeleton: forced?.writer_skeleton || null
     },
     similarity: {
-      structure_mode: cloneMode ? 'clone_webtemplate' : 'compose',
+      structure_mode: mode,
       archetype,
       archetype_forced: Boolean(forced?.archetype),
-      primary_source:
-        forced?.template?.webtemplate?.slug
-          ? `webtemplate/${forced.template.webtemplate.slug}`
-          : primarySource || null,
+      primary_source: forced?.template?.webtemplate?.slug
+        ? `webtemplate/${forced.template.webtemplate.slug}`
+        : primarySource || null,
       source_map: lockedSourceMap,
       end_banner: endBanner,
       webtemplate: forced?.template?.webtemplate || null,
@@ -567,7 +632,7 @@ function seedState(run, briefPath, validation, primarySource) {
       output_path: `output/${run.slug}/`,
       approved: false,
       revise_rounds: run.revise_rounds || 0,
-      pipeline: cloneMode ? 'clone_webtemplate' : 'compose'
+      pipeline: mode
     },
     build_options: {
       trusted_brands: run.trusted_brands === true,
@@ -576,7 +641,7 @@ function seedState(run, briefPath, validation, primarySource) {
       trusted_brands_variant: tbVariant,
       palette_id: cloneMode ? null : palette?.id || null,
       template_id: forced?.archetype || run.template_id || null,
-      structure_mode: cloneMode ? 'clone_webtemplate' : 'compose',
+      structure_mode: mode,
       palette:
         !cloneMode && palette
           ? {
@@ -662,15 +727,16 @@ function injectCloneDirective(run, briefPath) {
  * Template-chosen path: fetch live webtemplate → strip chrome → agent fills Writer copy.
  */
 async function cloneAndReport(run, briefPath, revise) {
-  emit(run, 1, 'phase_start', { title: 'Phase 1 — Clone (live theme · no palette)' });
-  setStatus(run, 'tokens');
-  emit(run, 2, 'phase_start', { title: 'Phase 2 — Live blueprint locked' });
-  setStatus(run, 'blueprint');
-  emit(run, 6, 'phase_start', { title: 'Phase 6 — Clone webtemplate + fill copy' });
+  // Long-running clone+fill is one "compose" step; tokens/blueprint resolve after scaffold lands.
+  setPipelineStep(run, 'compose', 'active', 'Clone webtemplate + fill copy');
   setStatus(run, 'building');
+  emit(run, 1, 'phase_start', { title: 'Phase 1 — Clone (live theme · no palette)' });
+  emit(run, 2, 'phase_start', { title: 'Phase 2 — Live blueprint locked' });
+  emit(run, 6, 'phase_start', { title: 'Phase 6 — Clone webtemplate + fill copy' });
 
   const forced = resolvePageTemplate(run.template_id);
   if (!forced?.clone_source_url) {
+    setPipelineStep(run, 'compose', 'failed');
     hardStop(run, 6, 'compose_failed', 'clone_missing_source_url: selected template has no webtemplate.url');
     return false;
   }
@@ -691,6 +757,7 @@ async function cloneAndReport(run, briefPath, revise) {
       onLog: onLog6
     });
     if (!cloned.ok) {
+      setPipelineStep(run, 'compose', 'failed');
       hardStop(run, 6, 'compose_failed', cloned.reason || 'clone_webtemplate failed');
       return false;
     }
@@ -704,12 +771,16 @@ async function cloneAndReport(run, briefPath, revise) {
               .join(' · ')}`
           : '')
     );
+    setPipelineStep(run, 'tokens', 'done', 'Live theme locked (clone)');
+    emit(run, 1, 'phase_done', { title: 'Phase 1 complete' });
     emit(run, 2, 'blueprint', {
       sections: (forced.source_map || []).map((s) => s.class || s.section).filter(Boolean),
       structure_mode: 'clone_webtemplate',
       clone_source_url: forced.clone_source_url,
       clone_output: cloned.output_path || `output/${run.slug}/`
     });
+    setPipelineStep(run, 'blueprint', 'done', 'Live blueprint locked');
+    emit(run, 2, 'phase_done', { title: 'Phase 2 complete' });
   }
 
   const fill = await runCloneFill({
@@ -724,6 +795,7 @@ async function cloneAndReport(run, briefPath, revise) {
   });
 
   if (!fill.ok) {
+    setPipelineStep(run, 'compose', 'failed');
     hardStop(
       run,
       6,
@@ -748,6 +820,8 @@ async function cloneAndReport(run, briefPath, revise) {
     files,
     structure_mode: 'clone_webtemplate'
   });
+  setPipelineStep(run, 'compose', 'done');
+  emit(run, 6, 'phase_done', { title: 'Phase 6 complete' });
   return true;
 }
 
@@ -757,12 +831,12 @@ async function composeAndReport(run, briefPath, revise) {
     return cloneAndReport(run, briefPath, revise);
   }
 
-  emit(run, 1, 'phase_start', { title: 'Phase 1 — Design tokens' });
-  setStatus(run, 'tokens');
-  emit(run, 2, 'phase_start', { title: 'Phase 2 — Page blueprint' });
-  setStatus(run, 'blueprint');
-  emit(run, 6, 'phase_start', { title: 'Phase 6 — Production build' });
+  // Agent does Phases 1→2→6 in one shot — only "Compose" is active until it returns.
+  setPipelineStep(run, 'compose', 'active', 'Compose page (tokens · blueprint · files)');
   setStatus(run, 'building');
+  emit(run, 1, 'phase_start', { title: 'Phase 1 — Design tokens' });
+  emit(run, 2, 'phase_start', { title: 'Phase 2 — Page blueprint' });
+  emit(run, 6, 'phase_start', { title: 'Phase 6 — Production build' });
 
   const state = readJsonSafe(STATE_FILE) || {};
   const forced = resolvePageTemplate(run.template_id);
@@ -791,12 +865,14 @@ async function composeAndReport(run, briefPath, revise) {
     reportSlider: run.report_slider === true,
     endBanner: state.similarity?.end_banner || pickEndBannerSync(run.slug, archetypeId),
     palette: resolvePalette(run.palette_id) || state.build_options?.palette || null,
+    structureMode: 'compose',
     onLog: (line) => {
       for (const l of String(line).split('\n')) if (l.trim()) log(run, 6, l);
     }
   });
 
   if (!result.ok) {
+    setPipelineStep(run, 'compose', 'failed');
     hardStop(
       run, 6,
       result.manual ? 'manual_compose_required' : 'compose_failed',
@@ -805,16 +881,25 @@ async function composeAndReport(run, briefPath, revise) {
     return false;
   }
 
+  // Fresh state after agent writes.
+  const stateAfter = readJsonSafe(STATE_FILE) || state;
+
   // Report Phase 1 tokens + Phase 2 blueprint from state.json if the agent wrote them.
-  if (state.phase_1?.design_tokens) {
-    emit(run, 1, 'design_tokens', { tokens: state.phase_1.design_tokens });
+  if (stateAfter.phase_1?.design_tokens) {
+    emit(run, 1, 'design_tokens', { tokens: stateAfter.phase_1.design_tokens });
   }
-  const blueprint = state.phase_2?.webpage_blueprint || state.similarity?.source_map || [];
+  setPipelineStep(run, 'tokens', 'done');
+  emit(run, 1, 'phase_done', { title: 'Phase 1 complete' });
+
+  const blueprint = stateAfter.phase_2?.webpage_blueprint || stateAfter.similarity?.source_map || [];
   emit(run, 2, 'blueprint', {
     sections: Array.isArray(blueprint)
       ? blueprint.map((s) => s.section || s.brief_section || s.source_section_id || s.class).filter(Boolean)
-      : Object.keys(blueprint)
+      : Object.keys(blueprint),
+    structure_mode: 'compose'
   });
+  setPipelineStep(run, 'blueprint', 'done');
+  emit(run, 2, 'phase_done', { title: 'Phase 2 complete' });
 
   // Phase 6 file report.
   const dir = outputDirFor(run.slug);
@@ -822,12 +907,15 @@ async function composeAndReport(run, briefPath, revise) {
     .filter((f) => fs.existsSync(path.join(dir, f)))
     .map((f) => ({ file: f, bytes: fs.statSync(path.join(dir, f)).size }));
   emit(run, 6, 'files_written', { output_path: `output/${run.slug}/`, files });
+  setPipelineStep(run, 'compose', 'done');
+  emit(run, 6, 'phase_done', { title: 'Phase 6 complete' });
   return true;
 }
 
 // ── Validation + handoff ───────────────────────────────────────
 
 async function phaseValidateOutput(run) {
+  setPipelineStep(run, 'validate_output', 'active');
   setStatus(run, 'validating');
   emit(run, 'validation', 'phase_start', { title: 'Validation — validate:output' });
 
@@ -897,9 +985,12 @@ async function phaseValidateOutput(run) {
           report: { ...(report || {}), pass: true, clone_soft_pass: true },
           clone_soft_pass: true
         });
+        setPipelineStep(run, 'validate_output', 'done');
+        emit(run, 'validation', 'phase_done', { title: 'Validation complete' });
         return { ok: true, report: { ...(report || {}), pass: true, clone_soft_pass: true } };
       }
     }
+    setPipelineStep(run, 'validate_output', 'failed');
     hardStop(
       run, 'validation', 'validate_output_failed',
       `validate:output failed.${report?.errors?.length ? '\n- ' + report.errors.join('\n- ') : ''}`
@@ -907,6 +998,8 @@ async function phaseValidateOutput(run) {
     return { ok: false, report };
   }
   emit(run, 'validation', 'validate_output_ok', { report });
+  setPipelineStep(run, 'validate_output', 'done');
+  emit(run, 'validation', 'phase_done', { title: 'Validation complete' });
   return { ok: true, report };
 }
 
@@ -940,7 +1033,10 @@ function injectTrustedBrands(run) {
     /* state optional */
   }
 
-  const result = injectTrustedBrandsFile(htmlPath, DEFAULT_BRAND_LIST, { archetype, composite });
+  const result = injectTrustedBrandsFile(htmlPath, DEFAULT_BRAND_LIST, {
+    archetype,
+    composite
+  });
 
   if (!result.ok) {
     log(run, 6, `Trusted brands: ${result.reason} — skipping injection.`);
@@ -962,13 +1058,13 @@ function injectTrustedBrands(run) {
     const msg = (result.verify?.errors || []).join('; ');
     hardStop(run, 6, 'compose_failed', `Trusted brands verification failed: ${msg}`);
     return false;
+  } else {
+    const logoNote =
+      result.variant === 'branding-section'
+        ? '9 grid logos, dual rotating counters'
+        : `${DEFAULT_BRAND_LIST.length} logos, live-calibrated speed, lazy load`;
+    log(run, 6, `Trusted brands verified (${logoNote}) ✓`);
   }
-
-  const logoNote =
-    result.variant === 'branding-section'
-      ? '9 grid logos, dual rotating counters'
-      : `${DEFAULT_BRAND_LIST.length} logos, live-calibrated speed, lazy load`;
-  log(run, 6, `Trusted brands verified (${logoNote}) ✓`);
 
   appendTrustedBrandsIsolationCss(run);
 
@@ -1018,9 +1114,9 @@ function injectReportSlider(run) {
     const msg = (result.verify?.errors || []).join('; ');
     hardStop(run, 6, 'compose_failed', `Report slider verification failed: ${msg}`);
     return false;
+  } else {
+    log(run, 6, 'Report slider shell verified (empty .report-slider + .rating-table) ✓');
   }
-
-  log(run, 6, 'Report slider shell verified (empty .report-slider + .rating-table) ✓');
   return true;
 }
 
@@ -1178,13 +1274,31 @@ function appendTrustedBrandsIsolationCss(run) {
   log(run, 6, 'Trusted brands isolation CSS appended ✓');
 }
 
+function applyWriterSourceBadge(run) {
+  const result = injectWriterSourceBadge({
+    slug: run.slug,
+    writerUrl: run.writer_doc_url,
+    writerTitle: run.writer_doc_title || run.page_title,
+    pageTitle: run.page_title
+  });
+  if (result.ok) {
+    log(run, 6, `Writer source badge → ${run.writer_doc_title || run.page_title || run.slug}`);
+  } else {
+    log(run, 6, `Writer source badge skipped (${result.reason || 'unknown'})`);
+  }
+  return result;
+}
+
 function finishAwaitingReview(run) {
+  applyWriterSourceBadge(run);
   const previewUrl = `/preview/${run.slug}/index.html`;
   Runs.update(run.id, { status: 'awaiting_review', output_path: `output/${run.slug}/` });
   emit(run, 6, 'output', {
     preview_url: previewUrl,
     output_path: `output/${run.slug}/`,
-    open_in_new_tab: true
+    open_in_new_tab: true,
+    writer_doc_url: run.writer_doc_url || null,
+    writer_doc_title: run.writer_doc_title || run.page_title || null
   });
   setStatus(run, 'awaiting_review', { output_path: `output/${run.slug}/` });
   emit(run, 'system', 'awaiting_review', { preview_url: previewUrl });
@@ -1260,7 +1374,8 @@ export async function reviseRun(runId, revision) {
     round: revision.round,
     scope: revision.scope,
     section_name: revision.section_name,
-    instruction: revision.instruction
+    instruction: revision.instruction,
+    image_refs: revision.image_refs || []
   });
 
   const briefPath = path.join(BRIEFS_DIR, `${run.slug}.txt`);
@@ -1299,9 +1414,11 @@ export async function startRunFromDocx(runId, preExtractedBriefPath, sidecarData
 
   try {
     emit(run, 0, 'phase_start', { title: 'Phase 0 — DOCX extract · Validate · Match' });
+    setPipelineStep(run, 'extract', 'active', 'Load DOCX brief');
     setStatus(run, 'extracting');
 
     if (!fs.existsSync(preExtractedBriefPath)) {
+      setPipelineStep(run, 'extract', 'failed');
       hardStop(run, 0, 'extraction_failed', `Brief file not found: ${preExtractedBriefPath}`);
       return;
     }
@@ -1316,6 +1433,7 @@ export async function startRunFromDocx(runId, preExtractedBriefPath, sidecarData
       archetype_guess: sidecarData.archetype_guess ?? null,
       source: 'docx'
     });
+    setPipelineStep(run, 'extract', 'done');
 
     log(run, 0, `DOCX extraction: ${sidecarData.page_count ?? '?'} page(s), ${sidecarData.merged_length ?? briefText.length} chars`);
     log(run, 0, `Archetype guess: ${sidecarData.archetype_guess || '(detecting from content…)'}`);
@@ -1338,9 +1456,11 @@ export async function startRunFromDocx(runId, preExtractedBriefPath, sidecarData
 
     Runs.update(run.id, {
       slug: run.slug,
-      page_title: pageTitle || run.page_title || run.slug
+      page_title: pageTitle || run.page_title || run.slug,
+      writer_doc_title: sidecarData.writer_doc_title || pageTitle || run.writer_doc_title || null
     });
     run.page_title = pageTitle || run.page_title || run.slug;
+    run.writer_doc_title = sidecarData.writer_doc_title || pageTitle || run.writer_doc_title || null;
 
     // validate:brief
     const validation = await phase0ValidateBrief(run, briefPath);

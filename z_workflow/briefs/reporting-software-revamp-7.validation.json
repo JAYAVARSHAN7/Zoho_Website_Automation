@@ -1,0 +1,48 @@
+{
+  "pass": true,
+  "file": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\z_workflow\\briefs\\reporting-software-revamp-7.txt",
+  "archetype": "reporting-software-landing",
+  "archetype_score": 25,
+  "archetype_forced": false,
+  "structure_only": false,
+  "required_found": [
+    "Analytics Reporting Tool",
+    "START NOW",
+    "What makes Zoho Analytics different?",
+    "Import data from anywhere",
+    "Push data via API",
+    "Reporting software for enterprise and small businesses",
+    "What is reporting software?"
+  ],
+  "required_missing": [],
+  "inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 12,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 13953,
+    "example_row_count": 0,
+    "example_row_missing": [],
+    "impl_step_count": 0,
+    "impl_step_missing": [],
+    "feature_block_count": 0,
+    "feature_block_missing": [],
+    "persona_block_count": 0,
+    "persona_block_missing": [],
+    "benefit_block_count": 0,
+    "benefit_block_missing": [],
+    "customer_story_count": 0,
+    "customer_story_missing": []
+  },
+  "errors": [],
+  "warnings": [
+    "Only 0 --- PAGE N --- markers (expected ~1)"
+  ],
+  "validated_at": "2026-08-07T05:15:21.301Z"
+}

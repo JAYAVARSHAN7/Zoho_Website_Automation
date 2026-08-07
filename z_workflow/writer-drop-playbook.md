@@ -89,7 +89,7 @@ After parsing, check `section-composites.json` for a match.
 npm run validate:brief -- --file z_workflow/briefs/{slug}.txt
 ```
 
-Archetypes: `dashboard-examples-landing` · `agency-landing` · `comparison-guide` (cloud / AI / BI long-form guides) · `what-is-business-intelligence` (BI definitional guide) · `bi-software-landing` (Best BI Software product LP) · `white-label-reporting-landing` · `spreadsheet-reporting-landing` (Excel reporting LP) · `database-connector-landing` (SQLite / Athena / DB connector LPs) · `app-connector-landing` (Shopify / SaaS app connector LPs) · `mobile-apps-landing` (Zoho Analytics Mobile Apps main page)
+Archetypes: `dashboard-examples-landing` · `agency-landing` · `comparison-guide` (cloud / AI / BI long-form guides) · `what-is-business-intelligence` (BI definitional guide) · `bi-software-landing` (Best BI Software product LP) · `white-label-reporting-landing` · `spreadsheet-reporting-landing` (Excel reporting LP) · `database-connector-landing` (SQLite / Athena / DB connector LPs) · `app-connector-landing` (Shopify / SaaS app connector LPs) · `mobile-apps-landing` (Zoho Analytics Mobile Apps main page) · `reporting-software-landing` (Reporting Software product LP revamp — Auto-detect compose)
 
 **UI catalogue (`page-templates.json`) full-clone cards:** Spreadsheet · Database Connector · App Connector · White Label · Mobile Apps · **Dashboard Examples** (`sales.html`)
 
@@ -132,6 +132,31 @@ Archetypes: `dashboard-examples-landing` · `agency-landing` · `comparison-guid
 | 7 | Closing CTA | `bottom-section` | Analyze your data on-the-move… + ACCESS ZOHO ANALYTICS |
 
 **Anti-pattern:** Do not match Mobile Apps briefs to `database-connector-landing` just because the brief mentions **Zia Insights**. When ★ Trusted Brands is on, inject **`branding-section`** (counter + logo grid) — never the BI marquee `.za-brandsCounts`.
+
+### `reporting-software-landing`
+
+**Brief signals:** `Reporting Software - Revamp`, `reporting-software.html`, `Analytics Reporting Tool`, `What makes Zoho Analytics different?`, `Reporting software for enterprise and small businesses`, `Reporting software FAQs`, `START NOW`
+
+**Mode:** Auto-detect **compose only** — do **not** clone Shopify App Connector or cloud-reporting-tools article TOC.
+
+**Gold live LAYOUT (hero/FAQ flavour):** [reporting-software.html](https://www.zoho.com/analytics/reporting-software.html)  
+**Section patterns:** feature accordion from [mobile-apps.html](https://www.zoho.com/analytics/mobile-apps.html); audience 2-col from mobile `party-flex`; use cases from what-is-BI / how-tos shells.
+
+| # | Section | BEM class | Live structure (do not invent) |
+|---|---------|-----------|--------------------------------|
+| 1 | Hero | `header-section` | h1 Analytics Reporting Tool + lead + **START NOW** + hero image |
+| 2 | Brands | `za-brandsCounts` | ★ Trusted Brands inject (marquee) |
+| 3 | Key differentiators | `feature-accordian-section` | Accordion ×8 from brief + images |
+| 4 | Mid CTA | `pre-banner-section` | Distinct from hero/closing |
+| 5 | SMB + Enterprise | `third-party-section` / audience cards | 2 pastel cards + bullets from brief |
+| 6 | Mid CTA | `pre-banner-section` | Second mid CTA |
+| 7 | Use cases | `use-cases-section` / `how-tosec-wrap` | Cards ×5 + sample dashboard links |
+| 8 | Testimony | `testimonials-section` | Placeholder — brief TESTIMONY SECTION |
+| 9 | Ratings | `trust-section` | Placeholder — brief RATINGS |
+| 10 | Closing CTA | `bottom-section` `#conclusion` | End-banner pool · distinct CTA |
+| 11 | FAQ | `faq-section` | `.z-accordian` ×N after closing |
+
+**Anti-pattern:** Do not match to `cloud-reporting-tools-landing` / `comparison-guide` (no left-tab TOC). Do not force `app-connector-landing` Shopify clone because the brief lists Shopify among 500+ connectors.
 
 ### `firebird-db-landing`
 
@@ -247,6 +272,33 @@ Composer injects gold output path + type-scale snippet + placeholder testimonial
 **Anti-pattern:** Do not nest FAQ inside `.tab-sticky`.  
 **Anti-pattern:** Do not leave hero `::before` / arrow URLs as bare `https://prezohoweb.zoho.com/`.  
 **Anti-pattern:** Do not ship unscoped `.trust-icon { margin:-120px }` alongside Trusted Brands inject.
+
+### `white-label-reporting-landing`
+
+**Brief signals:** `White Label Reporting Tool for Customizable`, `Key features of white label reporting software`, `How to Build a White Label Dashboard`, `Build vs. Buy White Label Reporting`, `Why should businesses choose white label reporting tool`
+
+**Gold live:** [white-label-reporting-tool.html](https://www.zoho.com/analytics/white-label-reporting-tool.html) · **CSS:** `30805.css`  
+**Gold snippet (COPY into style.css):** `z_workflow/gold-snippets/white-label-reporting-layout.css`
+
+| # | Section | BEM class | Notes |
+|---|---------|-----------|-------|
+| 1 | Hero | `za-banner-section` | Dark `#1a1a1a` · `<span class="gradient-text">` · **Book my Demo** + **Get a Price Quote** |
+| 2 | Trusted brands | `za-brandsCounts` | ★ inject — marquee + 22K/4M |
+| 3 | Key features | `za-insights-section` | card1 Connect · card2 Pre-built · card3 Domain/Create/No-Code triple — **not** 5 equal cards |
+| 4 | Components | `sticky-section` | **REQUIRED** — “Components of white label reporting” · `.scroll-card`×4 (White label dashboards · Dynamic reports · Visualization builder · White label mobile apps) with dashboard images |
+| 5 | How to build | `how-it-works-section` | `.hiw-timeline` ×6 — **never** put steps in `.sticky-section` |
+| 6 | Build vs Buy | `bvb-section` | Accordion ×3 + `.bvb-img` panel |
+| 7 | Why choose | `why-wlr-section` | Dark `.wlr-grid` ×4 — **never** `.box-icon-section` |
+| 8 | Closing | `za-bottom-section` `#conclusion` | Dark closing · Book my Demo + Get a Price Quote — **not** peach `pre-banner-section` |
+| 9 | FAQ | `faq-section` | `.z-accordian` ×N from brief |
+
+**Always include Components sticky** (even when Writer omits the heading) — use live 4-card architecture. Skip webinar unless brief has it.
+
+**Type scale (live 30805):** h1 65 · h2 45 · h3 20 · sticky card h3 32 · p/li 17 · hero lead 20 · sections 90px.
+
+**JS:** sticky cards `position:sticky` · hiw IntersectionObserver → `.hiw-visible` · bvb accordion + image swap · FAQ accordion.
+
+Composer injects gold snippet path. Inventory: `require_white_label_gold_css` · `require_white_label_components_sticky` · forbid `.box-icon-section`.
 
 ### `spreadsheet-reporting-landing`
 

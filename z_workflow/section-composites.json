@@ -1,5 +1,5 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "description": "Multi-section page archetypes. When brief signals match, use this section order and reference folders — similarity scoring alone will miss social-proof blocks.",
   "composites": {
     "dashboard-examples-landing": {
@@ -1471,7 +1471,7 @@
       "playbook": "z_workflow/writer-drop-playbook.md"
     },
     "white-label-reporting-landing": {
-      "description": "White label reporting product landing — feature insights, build steps, build-vs-buy, benefits, FAQ",
+      "description": "White label reporting product landing — dark hero, insights, Components sticky×4 (dashboards), how-it-works×6, build-vs-buy, why-wlr×4, dark closing, FAQ. Gold: live white-label-reporting-tool.html + gold-snippets/white-label-reporting-layout.css",
       "brief_signals": [
         "white label reporting tool",
         "white-label reporting",
@@ -1479,14 +1479,22 @@
         "how to build a white label dashboard",
         "build vs. buy white label reporting",
         "why should businesses choose white label reporting tool",
-        "connect to 500+ platforms"
+        "connect to 500+ platforms",
+        "components of white label reporting"
       ],
-      "writer_page_hints": "7 pages · ~9800 Chars. Page 1 = hero + 5 key features. Pages 3–4 = 6 build steps + build-vs-buy. Pages 5–6 = 4 benefit drivers. Page 7 = 3 FAQ items. No Dresner/testimonials in current Writer doc.",
+      "writer_page_hints": "~10k chars. Live CSS 30805. Order: hero → insights×5 → Components sticky×4 (White label dashboards / Dynamic reports / Visualization builder / White label mobile apps) → how-to-build×6 → build-vs-buy×3 → why-choose×4 → FAQ×3. ★ Trusted Brands inject after hero. Components sticky is MANDATORY architecture (even if Writer omits the heading) — use live 4-card copy. Build steps NEVER go in .sticky-section. Skip webinar unless brief includes it.",
       "expected_page_count": 7,
+      "trusted_brands_inject": {
+        "variant": "marquee",
+        "bem": "za-brandsCounts",
+        "notes": "Logo marquee + 22K/4M after hero. Compose path uses ★ Trusted Brands inject."
+      },
       "required_strings": [
         "White Label Reporting Tool for Customizable",
         "Key features of white label reporting software",
         "Connect to 500+ Platforms",
+        "How to Build a White Label Dashboard in Simple Steps",
+        "Build vs. Buy White Label Reporting",
         "Why should businesses choose white label reporting tool?",
         "Frequently Asked Questions",
         "Connect Your Data",
@@ -1494,7 +1502,13 @@
         "Build In-House",
         "Hybrid Approach"
       ],
-      "section_inventory_checks": {},
+      "section_inventory_checks": {
+        "scroll_card_count": 4,
+        "hiw_step_count": 6,
+        "bvb_acc_count": 3,
+        "wlr_item_count": 4,
+        "faq_count": 3
+      },
       "section_order": [
         {
           "type": "hero",
@@ -1503,96 +1517,112 @@
           "source_type": "webtemplate",
           "source_url": "https://www.zoho.com/analytics/white-label-reporting-tool.html",
           "banner_slot": "hero",
-          "bg_treatment": "za-banner-gradient",
-          "cta": "Book my Demo"
-        },
-        {
-          "type": "general",
-          "class": "webinar-section",
-          "best": "webtemplate/white-label-reporting-tool",
-          "source_type": "webtemplate"
+          "bg_treatment": "figma-dark-bg",
+          "cta": "Book my Demo",
+          "pattern_notes": "Dark #1a1a1a hero · <span class=gradient-text> on first h1 clause · secondary Get a Price Quote (.call-btn / .cal-btn-secondary)"
         },
         {
           "type": "features",
           "class": "za-insights-section",
           "best": "webtemplate/white-label-reporting-tool",
           "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/white-label-reporting-tool.html",
           "repeat_from_brief": true,
-          "block_count": 5
+          "block_count": 5,
+          "pattern_notes": "Live pack: card1 Connect · card2 Pre-built · card3 ul×3 (Domain / Create / No-Code). Never 5 equal cards."
         },
         {
           "type": "sticky-stack",
           "class": "sticky-section",
           "best": "webtemplate/white-label-reporting-tool",
           "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/white-label-reporting-tool.html",
           "repeat_from_brief": false,
           "block_count": 4,
-          "layout": "split — image left, text right"
+          "layout": "sticky scroll-cards — text left, dashboard image right",
+          "pattern_notes": "REQUIRED: h2 Components of white label reporting · .scroll-card.card1–4 = White label dashboards · Dynamic reports · Visualization builder · White label mobile apps. Each card: .left-wrapper (h3+p) + .right-wrapper (img). NOT build steps."
+        },
+        {
+          "type": "how-it-works",
+          "class": "how-it-works-section",
+          "best": "webtemplate/white-label-reporting-tool",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/white-label-reporting-tool.html",
+          "repeat_from_brief": true,
+          "block_count": 6,
+          "layout": "timeline — alternating left/right steps on center axis",
+          "pattern_notes": "Brief 'How to Build…' → .hiw-timeline .hiw-step×6. NEVER put steps in .sticky-section."
+        },
+        {
+          "type": "comparison",
+          "class": "bvb-section",
+          "best": "webtemplate/white-label-reporting-tool",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/white-label-reporting-tool.html",
+          "repeat_from_brief": true,
+          "block_count": 3,
+          "layout": "split — accordion left, image panel right",
+          "pattern_notes": "Build In-House / Buy / Hybrid → .bvb-acc-item + .bvb-img swap"
         },
         {
           "type": "benefits",
-          "class": "box-icon-section",
+          "class": "why-wlr-section",
           "best": "webtemplate/white-label-reporting-tool",
           "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/white-label-reporting-tool.html",
           "repeat_from_brief": true,
-          "block_count": 4
-        },
-        {
-          "type": "testimonials",
-          "class": "za-custories-section",
-          "best": "webtemplate/white-label-reporting-tool",
-          "source_type": "webtemplate",
-          "child_class": "report-section"
-        },
-        {
-          "type": "recognition",
-          "class": "za-rating-section",
-          "best": "webtemplate/white-label-reporting-tool",
-          "source_type": "webtemplate",
-          "block_count": 6
-        },
-        {
-          "type": "recognition",
-          "class": "zwnew-testi-section",
-          "best": "webtemplate/white-label-reporting-tool",
-          "source_type": "webtemplate",
-          "block_count": 3
+          "block_count": 4,
+          "pattern_notes": "Dark .wlr-grid rows — .wlr-num 01–04 + h3 + p. NOT .box-icon-section."
         },
         {
           "type": "cta",
-          "class": "pre-banner-section",
-          "best": "Marketing-Agencies",
-          "source_type": "reference",
+          "class": "za-bottom-section",
+          "best": "webtemplate/white-label-reporting-tool",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/white-label-reporting-tool.html",
           "banner_slot": "closing-cta",
-          "bg_treatment": "end-banner-pool",
-          "pattern_notes": "end-banner-types.json pool — hero za-banner ≠ closing pre-banner",
-          "cta": "Book my Demo"
+          "bg_treatment": "figma-dark-bg",
+          "cta": "Book my Demo",
+          "pattern_notes": "id=conclusion · dark #1a1a1a · Book my Demo (.book-btn/.cta-btn) + Get a Price Quote (.call-btn). Not peach pre-banner-section."
         },
         {
           "type": "faq",
           "class": "faq-section",
           "best": "webtemplate/white-label-reporting-tool",
           "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/white-label-reporting-tool.html",
           "repeat_from_brief": true,
           "block_count": 3
         }
       ],
       "output_inventory_checks": {
         "required_classes": [
-          "pre-banner-section",
+          "za-banner-section",
+          "za-insights-section",
+          "sticky-section",
+          "how-it-works-section",
+          "bvb-section",
+          "why-wlr-section",
+          "za-bottom-section",
           "faq-section"
         ],
-        "require_pre_banner_background": true,
+        "forbid_classes": [
+          "box-icon-section"
+        ],
+        "require_pre_banner_background": false,
         "require_nav_placeholder": true,
-        "require_footer_placeholder": true
+        "require_footer_placeholder": true,
+        "require_white_label_gold_css": true,
+        "require_white_label_components_sticky": true
       },
       "cta_strings_required": [
         "Book my Demo",
         "Get a Price Quote"
       ],
       "mandatory_css": [
-        ":root { --color-brand-cta: #e42527; --primary-btn-color: #e42527; }",
-        ".page-container .cta-btn.act-btn { display: inline-block; visibility: visible; opacity: 1; background: var(--primary-btn-color); color: #fff; }"
+        ":root { --color-brand-cta: #e42527; --primary-btn-color: #e42527; --figma-dark-bg: #1a1a1a; }",
+        ".page-container .cta-btn.act-btn, .page-container .act-btn.book-btn { display: inline-block; visibility: visible; opacity: 1; background: var(--primary-btn-color); color: #fff; }",
+        "COPY wholesale: z_workflow/gold-snippets/white-label-reporting-layout.css"
       ],
       "primary_reference": "webtemplate/white-label-reporting-tool",
       "primary_url": "https://www.zoho.com/analytics/white-label-reporting-tool.html",
@@ -2855,15 +2885,183 @@
       ],
       "playbook": "z_workflow/writer-drop-playbook.md"
     },
+    "reporting-software-landing": {
+      "description": "Reporting Software product LP revamp (reporting-software.html) — Auto-detect COMPOSE only. Hero + Trusted Brands + feature accordion ×8 + SMB/Enterprise audience cards + use cases + testimony/ratings placeholders + closing + FAQ. NOT cloud-reporting-tools article TOC. NOT App Connector Shopify clone.",
+      "brief_signals": [
+        "Reporting Software - Revamp",
+        "Reporting Software - Landing page revamp",
+        "reporting-software.html",
+        "Analytics Reporting Tool",
+        "What makes Zoho Analytics different?",
+        "Reporting software for enterprise and small businesses",
+        "For small businesses: Reporting that grows with you",
+        "For enterprises: Governance, scale, security",
+        "Reporting software FAQs",
+        "Import data from anywhere",
+        "Push data via API",
+        "500+ pre-built connectors",
+        "START NOW"
+      ],
+      "writer_page_hints": "Product LP revamp · ~14k chars. Live URL: reporting-software.html (legacy video/BARC shell — do NOT clone whole page). COMPOSE from brief order using per-section webtemplate patterns. ★ Trusted Brands inject marquee. FAQ after closing. Exclude cloud buyer-guide / Shopify app-connector.",
+      "expected_page_count": 1,
+      "trusted_brands_inject": {
+        "variant": "marquee",
+        "heading": "Trusted by leading brands",
+        "bem": "za-brandsCounts",
+        "notes": "Logo marquee + 22K/4M. Skip composing live trust band when inject is on."
+      },
+      "required_strings": [
+        "Analytics Reporting Tool",
+        "START NOW",
+        "What makes Zoho Analytics different?",
+        "Import data from anywhere",
+        "Push data via API",
+        "Reporting software for enterprise and small businesses",
+        "What is reporting software?"
+      ],
+      "section_inventory_checks": {
+        "min_faq": 8,
+        "require_testimonials_heading": false,
+        "require_see_all_testimonials": false,
+        "require_dresner": false,
+        "require_how_it_works": false
+      },
+      "section_order": [
+        {
+          "type": "hero",
+          "class": "header-section",
+          "best": "webtemplate/reporting-software",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/reporting-software.html",
+          "banner_slot": "hero",
+          "bg_treatment": "header-hero",
+          "cta": "START NOW",
+          "pattern_notes": "Live reporting-software header-section flavour: h1 Analytics Reporting Tool + lead + START NOW + hero image. Prefer centered or split text+image; do NOT invent article TOC."
+        },
+        {
+          "type": "brands",
+          "class": "za-brandsCounts",
+          "best": "output/bi-software-3",
+          "source_type": "reference",
+          "pattern_notes": "★ Trusted Brands inject ONLY (marquee + 22K/4M). SKIP composing live trust/BARC bands from old reporting-software.html."
+        },
+        {
+          "type": "feature-accordion",
+          "class": "common-section feature-accordian-section",
+          "best": "webtemplate/mobile-apps",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/mobile-apps.html",
+          "layout": "feature-accordion",
+          "repeat_from_brief": true,
+          "block_count": 8,
+          "pattern_notes": "h2 What makes Zoho Analytics different? · .zrow-wrap-accordian · LEFT .image-part tabs-nav-list h3+p ×8 from brief · RIGHT .cont-part tabs-stage images. Features: Import · Push API · 500+ connectors · 50+ viz · No-code builder · AI/Zia · Embed/share · Enterprise security. Include Learn more / View all connectors CTAs where brief has them."
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Executive-Dashboards",
+          "source_type": "reference",
+          "banner_slot": "mid-cta",
+          "bg_treatment": "bg-white or soft wash",
+          "cta": "Try Zoho Analytics for free",
+          "pattern_notes": "First mid CTA after key features (<CTA> in brief). Primary label MUST differ from hero START NOW and closing."
+        },
+        {
+          "type": "audience",
+          "class": "third-party-section audience-split-section",
+          "best": "webtemplate/mobile-apps",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/mobile-apps.html",
+          "layout": "2-col audience cards",
+          "pattern_notes": "h2 Reporting software for enterprise and small businesses · .party-flex-wrap · 2× .party-flex-inner — SMB (mint) + Enterprise (teal) · brief bullets as ol/ul. No App Store links."
+        },
+        {
+          "type": "cta",
+          "class": "pre-banner-section",
+          "best": "Executive-Dashboards",
+          "source_type": "reference",
+          "banner_slot": "mid-cta-2",
+          "bg_treatment": "soft theme wash",
+          "cta": "Access Zoho Analytics",
+          "pattern_notes": "Second mid CTA after audience (<CTA>). Distinct from hero + first mid + closing."
+        },
+        {
+          "type": "use-cases",
+          "class": "how-tosec-wrap use-cases-section",
+          "best": "webtemplate/what-is-business-intelligence",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/what-is-business-intelligence.html",
+          "repeat_from_brief": true,
+          "block_count": 5,
+          "pattern_notes": "h2 Use cases · cards ×5 from brief (Sales · Marketing · Finance · Customer success · Operations/IT) with sample dashboard links from Writer. Placeholder images + TODO."
+        },
+        {
+          "type": "testimonials",
+          "class": "testimonials-section",
+          "best": "BI-Marketing",
+          "source_type": "reference",
+          "placeholder_only": true,
+          "pattern_notes": "Brief: TESTIMONY SECTION — Update with layout. Placeholder: h2 + See all testimonials link + TODO cards (pipeline may inject). Do not invent quotes."
+        },
+        {
+          "type": "ratings",
+          "class": "trust-section rated-section",
+          "best": "webtemplate/mobile-apps",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/mobile-apps.html",
+          "pattern_notes": "Brief: RATINGS — layout from reporting-software / mobile ratings. Placeholder Rated the best shell or inject; do not invent scores."
+        },
+        {
+          "type": "cta",
+          "class": "bottom-section",
+          "best": "webtemplate/reporting-software",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/reporting-software.html",
+          "banner_slot": "closing-cta",
+          "id": "conclusion",
+          "cta": "Start your free trial",
+          "pattern_notes": "Closing band #conclusion — end-banner pool (EB-01…EB-08). Distinct CTA from hero START NOW. Live flavour: Visualize data with our online reporting tool."
+        },
+        {
+          "type": "faq",
+          "class": "faq-section",
+          "best": "webtemplate/reporting-software",
+          "source_type": "webtemplate",
+          "source_url": "https://www.zoho.com/analytics/reporting-software.html",
+          "repeat_from_brief": true,
+          "pattern_notes": ".z-accordian ×N from Reporting software FAQs — AFTER closing CTA. Never put FAQ in a left-tab TOC."
+        }
+      ],
+      "cta_strings_required": [
+        "START NOW"
+      ],
+      "cta_banner_map": {
+        "hero": {
+          "primary": "START NOW"
+        },
+        "mid": {
+          "primary": "Try Zoho Analytics for free"
+        },
+        "mid_2": {
+          "primary": "Access Zoho Analytics"
+        },
+        "closing": {
+          "primary": "Start your free trial"
+        }
+      },
+      "primary_reference": "webtemplate/reporting-software",
+      "primary_url": "https://www.zoho.com/analytics/reporting-software.html",
+      "playbook": "z_workflow/writer-drop-playbook.md"
+    },
     "cloud-reporting-tools-landing": {
       "description": "Embedded Sales Analytics — auto-registered clone architecture from live webtemplate",
       "brief_signals": [
         "5 best cloud reporting tools of 2026: a complete buyer's guide",
         "embedded sales analytics",
         "cloud reporting tools",
-        "cloud",
-        "reporting",
-        "tools"
+        "cloud reporting tools of 2026",
+        "buyer's guide",
+        "in this article"
       ],
       "writer_page_hints": "Clone gold: https://www.zoho.com/analytics/cloud-reporting-tools.html. Registered via Template integration (sitemap). Structure/classes from live page; copy from Writer brief at build time.",
       "required_strings": [],

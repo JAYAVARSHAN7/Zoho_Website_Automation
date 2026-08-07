@@ -1,0 +1,787 @@
+/* Global typography and utilities — consistent across all pages */
+.page-container h2 {
+  font-size: 32px;
+  line-height: 1.3;
+  text-align: center;
+  font-family: var(--zf-primary-bold);
+}
+
+.page-container h3 {
+  font-size: 20px;
+  line-height: 1.4;
+  width: 100%;
+}
+
+.page-container p,
+.page-container li {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.t-left { text-align: left !important; }
+.t-center { text-align: center; }
+.d-block { display: block; }
+.d-flex { display: flex; }
+.d-flex-row { flex-direction: row; }
+.d-flex-column { flex-direction: column; }
+.align-center { align-items: center; }
+.justify-center { justify-content: center; }
+.p-90 { padding: 90px 0; }
+.p-50 { padding: 50px 0; }
+.title-desc {
+  font-size: 20px;
+  line-height: 1.6;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+.m-0 { margin: 0; }
+.m-t-0 { margin-top: 0 !important; }
+.p-b-0 { padding-bottom: 0 !important; }
+.m-t-15 { margin-top: 15px; }
+.m-b-30 { margin-bottom: 30px; }
+.f-20 { font-size: 20px; line-height: 1.6; }
+.p-t-0 { padding-top: 0; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+    --secondary-bg: #FDF2F8;
+    --primary-bg: #FDF2F8;
+    --secondary-color: #9D174D;
+    --primary-color: #16A34A;
+  --color-primary: #16A34A;
+  --color-secondary: #FDF2F8;
+  --color-tertiary: #9D174D;
+  --color-brand-cta: #e42527;
+  --primary-btn-color: #e42527;
+  --primary-font-color: #000;
+  --color-hero-bg: var(--color-secondary);
+  --color-apps-bg: #faf7f4;
+  --color-smb-card: #EEF8F4;
+  --color-smb-border: #C8E8D8;
+  --color-enterprise-card: #F5FFFD;
+  --color-enterprise-border: #BDE6D8;
+  --color-accordion-active: #7E22CE;
+  --teritary-bg: #f8f9fc;
+}
+
+/* CTA visibility + brand red */
+.page-container .cta-btn.act-btn {
+  display: inline-block;
+  visibility: visible;
+  opacity: 1;
+  background: var(--primary-btn-color);
+  color: #fff;
+  padding: 13px 30px;
+  border-radius: 4px;
+  font-family: var(--zf-primary-semibold);
+  font-size: 16px;
+  text-transform: uppercase;
+  margin-top: 20px;
+  text-decoration: none;
+}
+
+.testimonials-section .content-wrap a {
+  color: var(--primary-btn-color);
+}
+
+.testimonials-section .content-wrap a .arrow {
+  border-color: var(--primary-btn-color);
+}
+
+/* NO FOCUS RINGS */
+.page-container button:focus,
+.page-container button:focus-visible,
+.page-container a.act-btn:focus,
+.page-container a.act-btn:focus-visible,
+.page-container a.cta-btn:focus,
+.page-container a.cta-btn:focus-visible,
+.page-container [role="button"]:focus,
+.page-container [role="button"]:focus-visible,
+.page-container .feature-accordian-section h3:focus,
+.page-container .feature-accordian-section h3:focus-visible,
+.page-container .z-accordianBox h4:focus,
+.page-container .z-accordianBox h4:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Motion */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+[data-animate].is-inview {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes transX {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ——— Hero — split copy left / image right ——— */
+.header-section {
+  background: var(--color-hero-bg);
+  background-image:
+    radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--color-primary) 12%, transparent) 0, transparent 42%),
+    radial-gradient(circle at 88% 80%, color-mix(in srgb, var(--color-tertiary) 10%, transparent) 0, transparent 48%);
+  padding: 90px 0 70px;
+  text-align: left;
+}
+
+.header-section .table-wrap.hero-split {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.header-section .table-wrap.hero-split > .column.left {
+  flex: 0 1 46%;
+  max-width: 520px;
+}
+
+.header-section .table-wrap.hero-split > .column.right {
+  flex: 1 1 54%;
+  min-width: 0;
+}
+
+.header-section h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  margin: 0 0 18px;
+  font-family: var(--zf-primary-bold);
+}
+
+.header-section h1 + p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0 0 10px;
+}
+
+.header-section .header-banner-btns {
+  margin-top: 10px;
+}
+
+.header-section .hero-media img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  min-height: 300px;
+  aspect-ratio: 720 / 460;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  background: #e8e0f0;
+}
+
+/* ——— Feature accordion ——— */
+.common-section.feature-accordian-section {
+  padding-bottom: 100px;
+}
+
+.feature-accordian-section > .content-wrap > h2 {
+  margin: 0 0 40px;
+}
+
+.zrow-wrap-accordian {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.zrow-wrap-accordian > .image-part {
+  width: 40%;
+  text-align: left;
+  padding-right: 20px;
+}
+
+.zrow-wrap-accordian > .cont-part {
+  width: 60%;
+  padding-left: 50px;
+}
+
+.feature-accordian-section #tabs-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.feature-accordian-section #tabs-nav li {
+  list-style: none;
+  border-bottom: 1px solid #d8d7d7;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.feature-accordian-section #tabs-nav li:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+
+.feature-accordian-section #tabs-nav h3 {
+  font-size: 23px;
+  font-family: var(--zf-primary-bold);
+  margin: 0 0 15px;
+  cursor: pointer;
+  position: relative;
+  padding-right: 50px;
+  width: auto;
+  transition: color 0.25s ease;
+  color: #000;
+}
+
+.feature-accordian-section #tabs-nav h3.active {
+  color: var(--color-accordion-active);
+}
+
+.feature-accordian-section #tabs-nav h3::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #333;
+  position: absolute;
+  top: 15px;
+  right: 0;
+  transition: transform 0.25s ease;
+}
+
+.feature-accordian-section #tabs-nav h3::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #fff;
+  position: absolute;
+  top: 14px;
+  right: 2px;
+  transition: transform 0.25s ease;
+}
+
+.feature-accordian-section #tabs-nav h3.active::before {
+  transform: rotate(180deg);
+  top: 12px;
+}
+
+.feature-accordian-section #tabs-nav h3.active::after {
+  top: 15px;
+  transform: rotate(180deg);
+}
+
+.feature-accordian-section #tabs-nav li p,
+.feature-accordian-section #tabs-nav li .feature-inline-cta {
+  display: none;
+}
+
+.feature-accordian-section #tabs-nav li.current p {
+  display: block;
+  margin: 0 0 15px;
+  padding-right: 20px;
+  animation: fadeIn 0.45s ease;
+}
+
+.feature-accordian-section #tabs-nav li.current .feature-inline-cta {
+  display: inline-block;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.tabs-stage > div {
+  display: none;
+}
+
+.tabs-stage > div.current {
+  display: block;
+  animation: transX 0.8s ease;
+  box-shadow: 0 0 13px 8px rgba(0, 0, 0, 0.05);
+}
+
+.feature-accordian-section .tabs-stage > div img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  min-height: 300px;
+  aspect-ratio: 718 / 400;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+  background: #ece8f2;
+}
+
+/* ——— Mid CTAs ——— */
+.pre-banner-section {
+  padding: 90px 0;
+  text-align: center;
+}
+
+.pre-banner-section.bg-white {
+  background: #fff;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.pre-banner-section.mid-cta-2 {
+  background-color: var(--color-secondary);
+  background-image:
+    radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--color-primary) 22%, transparent) 0, transparent 45%),
+    radial-gradient(circle at 90% 80%, color-mix(in srgb, var(--color-tertiary) 18%, transparent) 0, transparent 50%);
+}
+
+.pre-banner-section h2 {
+  margin: 0 0 10px;
+}
+
+/* ——— Audience SMB / Enterprise ——— */
+.audience-split-section {
+  background: var(--color-apps-bg);
+  padding: 110px 0 125px;
+}
+
+.audience-split-section > .content-wrap > h2 {
+  margin: 0 0 40px;
+}
+
+.party-flex-wrap {
+  display: flex;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.party-flex-inner {
+  flex: 1;
+  border-radius: 16px;
+  padding: 36px 32px;
+  text-align: left;
+}
+
+.party-flex-inner.shopify {
+  background: var(--color-smb-card);
+  border: 1px solid var(--color-smb-border);
+}
+
+.party-flex-inner.service-now {
+  background: var(--color-enterprise-card);
+  border: 1px solid var(--color-enterprise-border);
+}
+
+.party-flex-inner h3 {
+  font-size: 24px;
+  font-family: var(--zf-primary-bold);
+  margin: 0 0 16px;
+}
+
+.party-flex-inner .audience-label {
+  font-family: var(--zf-primary-semibold);
+  margin: 20px 0 10px;
+}
+
+.party-flex-inner ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.party-flex-inner li {
+  margin-bottom: 8px;
+}
+
+/* ——— Use cases — stacked how-sec rows ——— */
+.use-cases-section > .content-wrap > h2 {
+  margin: 0 0 48px;
+}
+
+.how-sec-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.how-sec-card {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  text-align: left;
+}
+
+.how-sec-card--reverse {
+  flex-direction: row-reverse;
+}
+
+.how-sec-text {
+  flex: 1 1 42%;
+}
+
+.how-sec-media {
+  flex: 1 1 58%;
+  min-width: 0;
+}
+
+.how-sec-card h3 {
+  font-family: var(--zf-primary-bold);
+  margin: 0 0 12px;
+}
+
+.how-sec-media img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  min-height: 300px;
+  aspect-ratio: 560 / 320;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #ece8f2;
+}
+
+/* ——— Testimonials ——— */
+.testimonials-section .content-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.testimonials-section h2 {
+  margin: 0;
+}
+
+.testimonials-section .content-wrap a {
+  font-family: var(--zf-primary-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.testimonials-section .content-wrap a .arrow {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: rotate(45deg);
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* ——— Ratings ——— */
+.trust-section.rated-section {
+  padding: 60px 0 90px;
+}
+
+.trust-section .inner-hdr {
+  margin: 0 0 28px;
+}
+
+/* ——— Closing EB-05 dark violet → navy ——— */
+#conclusion.pre-banner-section {
+  background-image: linear-gradient(135deg, #362546 0%, #050520 100%);
+  color: #fff;
+  padding: 90px 0;
+  text-align: center;
+}
+
+#conclusion h2 {
+  color: #fff;
+  margin: 0 0 10px;
+}
+
+#conclusion .cta-btn.act-btn {
+  margin-top: 24px;
+}
+
+/* ——— FAQ ——— */
+.faq-section .z-accordian {
+  max-width: 900px;
+  margin: 40px auto 0;
+  text-align: left;
+}
+
+.z-accordianBox {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.z-accordianBox h4 {
+  margin: 0;
+  padding: 25px 40px 25px 0;
+  font-size: 18px;
+  font-family: var(--zf-primary-semibold);
+  cursor: pointer;
+  position: relative;
+}
+
+.z-accordianBox h4::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #333;
+  border-bottom: 2px solid #333;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.z-accordianBox h4.active::after {
+  transform: translateY(-20%) rotate(225deg);
+}
+
+.z-accordianBox ul {
+  display: none;
+  margin: 0 0 20px;
+  padding: 0 0 0 18px;
+  list-style: disc;
+}
+
+.z-accordianBox h4.active + ul {
+  display: block;
+}
+
+/* Trusted Brands isolation (marquee inject) */
+.za-brandsCounts .trust-icon {
+  margin: 0;
+}
+
+/* Responsive — 1240 · 1080 · 991 · 767 · 565 · 480 · 350 */
+@media (max-width: 1240px) {
+  .header-section .table-wrap.hero-split {
+    gap: 36px;
+  }
+
+  .zrow-wrap-accordian > .cont-part {
+    padding-left: 28px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .header-section .table-wrap.hero-split {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .header-section .table-wrap.hero-split > .column.left {
+    max-width: 720px;
+  }
+
+  .header-section .header-banner-btns {
+    display: flex;
+    justify-content: center;
+  }
+
+  .zrow-wrap-accordian {
+    flex-direction: column;
+  }
+
+  .zrow-wrap-accordian > .image-part,
+  .zrow-wrap-accordian > .cont-part {
+    width: 100%;
+    padding: 0;
+  }
+
+  .zrow-wrap-accordian > .cont-part {
+    margin-top: 28px;
+  }
+
+  .party-flex-wrap {
+    flex-direction: column;
+  }
+
+  .how-sec-card,
+  .how-sec-card--reverse {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 991px) {
+  .page-container h2 { font-size: 26px; }
+  .page-container h3 { font-size: 18px; }
+  .page-container p,
+  .page-container li { font-size: 15px; }
+  .header-section h1 { font-size: 36px; }
+  .feature-accordian-section #tabs-nav h3 { font-size: 20px; }
+  .f-20, .title-desc { font-size: 17px; }
+}
+
+@media (max-width: 767px) {
+  .page-container h2 { font-size: 22px; }
+  .page-container h3 { font-size: 17px; }
+  .header-section { padding: 60px 0 40px; }
+  .header-section h1 { font-size: 30px; }
+  .audience-split-section { padding: 70px 0; }
+  .how-sec-inner { gap: 40px; }
+  .testimonials-section .content-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 565px) {
+  .p-90 { padding: 40px 0; }
+  .pre-banner-section,
+  #conclusion.pre-banner-section {
+    padding: 60px 0;
+  }
+  .party-flex-inner {
+    padding: 28px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-container .cta-btn.act-btn {
+    width: 100%;
+    text-align: center;
+  }
+  .header-section h1 { font-size: 28px; }
+}
+
+@media (max-width: 350px) {
+  .header-section h1 { font-size: 26px; }
+}
+
+
+/* ★ Trusted Brands isolation (auto-appended after inject) */
+/* Gold: isolate Trusted Brands inject from live BI .trust-icon rules
+ * Gold page: output/bi-software-3 · Reference-Site/agent-reference/bi-software-3
+ *
+ * Live 23064 uses .trust-icon { margin:-120px } for .tbrand-section.
+ * Web Page Builder inject reuses .trust-icon.tb-track — unscoped live rules
+ * clip the logo marquee inside .brand-wrapper { overflow:hidden }.
+ *
+ * COPY into style.css AFTER layout CSS when ★ Trusted Brands inject is on.
+ * Prefer SKIP composing .trust-section / .tbrand-section — inject only.
+ */
+
+/* Scope any leftover live trust-icon rules (tbrand only — never hit inject) */
+.tbrand-section .trust-icon {
+  /* live pull-up lives here only — not on .za-brandsCounts */
+}
+
+.za-brandsCounts .trust-icon,
+.za-brandsCounts .tb-track {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  width: max-content !important;
+  text-align: left !important;
+}
+.za-brandsCounts .trusted-icon-wrap {
+  overflow: hidden;
+  min-height: 100px;
+}
+.za-brandsCounts .marquee-wrapper {
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* Writer heading + live order: heading → stats → logos */
+.za-brandsCounts .za-brands-heading {
+  text-align: center;
+  font-size: 25px;
+  font-family: var(--zf-primary-semibold, inherit);
+  margin: 0 0 8px;
+  padding: 10px 20px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  color: #000;
+  order: 0;
+}
+.za-brandsCounts .brand-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+.za-brandsCounts .za-counts-section { order: 1; }
+.za-brandsCounts .marquee-wrapper {
+  order: 2;
+  margin-top: 28px;
+}
+.za-brandsCounts .trust-icon .ae-icon {
+  opacity: 1 !important;
+  margin: 0 150px 0 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  min-height: 100px;
+  flex-shrink: 0;
+}
+.za-brandsCounts .trust-icon .ae-icon img {
+  display: block !important;
+  opacity: 1 !important;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+}
+@media only screen and (max-width: 576px) {
+  .za-brandsCounts .trust-icon .ae-icon { margin: 0 60px 0 0 !important; min-height: 64px; }
+}
+
+
+
+/* Writer source badge — injected by Web Page Builder (handoff provenance) */
+.writer-source-badge {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: min(340px, calc(100vw - 32px));
+  padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.28);
+  font-family: Zoho_Puvi_Regular, "Puvi", system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  backdrop-filter: blur(8px);
+}
+.writer-source-badge__label {
+  font-family: Zoho_Puvi_Semibold, "Puvi", system-ui, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+.writer-source-badge__title {
+  font-family: Zoho_Puvi_Semibold, "Puvi", system-ui, sans-serif;
+  color: #fff;
+  word-break: break-word;
+}
+.writer-source-badge a.writer-source-badge__link {
+  color: #93c5fd;
+  text-decoration: none;
+  word-break: break-all;
+  font-size: 11px;
+}
+.writer-source-badge a.writer-source-badge__link:hover {
+  text-decoration: underline;
+}
+@media (max-width: 767px) {
+  .writer-source-badge {
+    right: 10px;
+    bottom: 10px;
+    max-width: calc(100vw - 20px);
+    padding: 8px 12px;
+  }
+}
+

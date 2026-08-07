@@ -166,6 +166,26 @@ export function resolveArchetype(briefText, forcedId) {
     if (biSoftware) return biSoftware;
   }
 
+  // Reporting Software product LP — must beat cloud-reporting-tools article TOC
+  // (shared "reporting" / "tools" substrings) and App Connector catalogue force.
+  const isReportingSoftwareLanding =
+    (norm.includes('reporting-software.html') ||
+      norm.includes('reporting software - landing page revamp') ||
+      norm.includes('reporting software - revamp') ||
+      (norm.includes('analytics reporting tool') &&
+        norm.includes('what makes zoho analytics different')) ||
+      (norm.includes('reporting software for enterprise and small businesses') &&
+        norm.includes('reporting software faqs'))) &&
+    !norm.includes('5 best cloud reporting tools') &&
+    !norm.includes('cloud analytics tools at a glance') &&
+    !norm.includes('shopify-advanced-analytics.html') &&
+    !norm.includes('why choose zoho analytics for your shopify') &&
+    !norm.includes('key features of white label reporting software');
+  if (isReportingSoftwareLanding) {
+    const reporting = ranked.find((r) => r.id === 'reporting-software-landing');
+    if (reporting) return reporting;
+  }
+
   const isAppConnectorLanding =
     (norm.includes('shopify-advanced-analytics.html') ||
       norm.includes('shopify analytics page') ||

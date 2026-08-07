@@ -1,6 +1,7 @@
 /**
  * Page template catalogue — real webtemplate-backed Writer archetypes.
- * Chosen template_id → forces section-composites skeleton; brief only fills copy.
+ * Chosen template_id → clone_webtemplate pipeline (end-to-end live clone).
+ * null / Auto-detect → structure-first compose.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -87,22 +88,28 @@ export function sourceMapFromComposite(composite, webtemplateMeta = null) {
 
 /**
  * Resolve a UI template pick to its archetype + composite + skeleton.
- * Catalogue picks always use the clone_webtemplate pipeline (full live clone).
+ * Catalogue picks with a live webtemplate.url use clone_webtemplate.
  * @param {string|null|undefined} templateId
  * @returns {null | { template, archetype, composite, source_map, writer_skeleton, mode, clone_source_url }}
  */
 export function resolvePageTemplate(templateId) {
   if (!templateId) return null;
+
   const catalog = readCatalogRaw();
   const template = (catalog.templates || []).find((t) => t.id === templateId || t.archetype === templateId);
   if (!template) return null;
+
+  // Catalogue cards need a live webtemplate URL (clone path only).
+  if (!template.webtemplate?.url) {
+    return null;
+  }
 
   const composites = loadCompositesSafe();
   const archetype = template.archetype || template.id;
   const composite = composites[archetype] || null;
   if (!composite) return null;
 
-  const clone_source_url = template.webtemplate?.url || null;
+  const clone_source_url = template.webtemplate.url;
 
   return {
     template,
@@ -120,40 +127,43 @@ export function loadPageTemplates() {
   const catalog = readCatalogRaw();
   const composites = loadCompositesSafe();
 
-  const templates = (catalog.templates || []).map((t) => {
-    const composite = composites[t.archetype || t.id] || null;
-    const sectionOrder = (composite?.section_order || []).map((s) => ({
-      type: s.type,
-      class: s.class,
-      layout: s.layout || null
-    }));
-    const sectionLabels =
-      t.short_desc ||
-      sectionOrder
-        .slice(0, 6)
-        .map((s) => s.type)
-        .join(' · ');
+  const templates = (catalog.templates || [])
+    .filter((t) => t.webtemplate?.url)
+    .map((t) => {
+      const composite = composites[t.archetype || t.id] || null;
+      const sectionOrder = (composite?.section_order || []).map((s) => ({
+        type: s.type,
+        class: s.class,
+        layout: s.layout || null
+      }));
+      const sectionLabels =
+        t.short_desc ||
+        sectionOrder
+          .slice(0, 6)
+          .map((s) => s.type)
+          .join(' · ');
 
-    return {
-      id: t.id,
-      name: t.name,
-      desc: `${sectionLabels} · Full live clone · no palette`,
-      kind: t.kind || null,
-      url: t.webtemplate?.url || null,
-      webtemplate_slug: t.webtemplate?.slug || null,
-      webtemplate_label: t.webtemplate?.label || null,
-      archetype: t.archetype || t.id,
-      mode: 'clone_webtemplate',
-      clone_source_url: t.webtemplate?.url || null,
-      writer_skeleton: t.writer_skeleton || [],
-      section_order: sectionOrder,
-      section_count: sectionOrder.length,
-      thumb_key: t.thumb_key || t.id,
-      auto_registered: Boolean(t.auto_registered),
-      registered_at: t.registered_at || null,
-      isAuto: false
-    };
-  });
+      return {
+        id: t.id,
+        name: t.name,
+        desc: `${sectionLabels} · Full live clone · no palette`,
+        kind: t.kind || null,
+        url: t.webtemplate?.url || null,
+        webtemplate_slug: t.webtemplate?.slug || null,
+        webtemplate_label: t.webtemplate?.label || null,
+        archetype: t.archetype || t.id,
+        mode: 'clone_webtemplate',
+        clone_source_url: t.webtemplate?.url || null,
+        writer_skeleton: t.writer_skeleton || [],
+        section_order: sectionOrder,
+        section_count: sectionOrder.length,
+        thumb_key: t.thumb_key || t.id,
+        auto_registered: Boolean(t.auto_registered),
+        registered_at: t.registered_at || null,
+        isAuto: false,
+        isFresh: false
+      };
+    });
 
   return {
     version: catalog.version || 1,

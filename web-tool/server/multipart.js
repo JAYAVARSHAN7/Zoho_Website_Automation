@@ -128,6 +128,113 @@ function extractParts(body, boundary) {
 }
 
 /**
+ * Parse multipart/form-data with zero or more files (all file parts collected).
+ * Text-only payloads are allowed (files may be empty).
+ *
+ * @param {import('http').IncomingMessage} req
+ * @param {{ maxBytes?: number }} [opts]
+ * @returns {Promise<{ fields: Record<string,string>, files: Array<{ fieldname: string, originalname: string, mimetype: string, buffer: Buffer }> }>}
+ */
+export function parseMultipartMulti(req, opts = {}) {
+  const maxBytes = opts.maxBytes || 52_428_800;
+
+  return new Promise((resolve, reject) => {
+    const contentType = req.headers['content-type'] || '';
+    const boundaryMatch = contentType.match(/boundary=([^\s;]+)/);
+    if (!boundaryMatch) {
+      return reject(new Error('No multipart boundary in Content-Type'));
+    }
+    const boundary = boundaryMatch[1].replace(/^"(.*)"$/, '$1');
+
+    const chunks = [];
+    let total = 0;
+
+    req.on('data', (chunk) => {
+      total += chunk.length;
+      if (total > maxBytes) {
+        req.destroy();
+        reject(new Error(`Upload exceeds ${maxBytes} bytes limit`));
+        return;
+      }
+      chunks.push(chunk);
+    });
+
+    req.on('error', reject);
+
+    req.on('end', () => {
+      try {
+        const body = Buffer.concat(chunks);
+        resolve(extractMultiParts(body, boundary));
+      } catch (e) {
+        reject(e);
+      }
+    });
+  });
+}
+
+/**
+ * @param {Buffer} body
+ * @param {string} boundary
+ */
+function extractMultiParts(body, boundary) {
+  const sep = Buffer.from(`--${boundary}`);
+  const CRLF = Buffer.from('\r\n');
+  const CRLFCRLF = Buffer.from('\r\n\r\n');
+
+  const files = [];
+  const fields = {};
+  let pos = 0;
+
+  while (pos < body.length) {
+    const boundaryIdx = indexOfBuf(body, sep, pos);
+    if (boundaryIdx === -1) break;
+
+    pos = boundaryIdx + sep.length;
+    if (body.slice(pos, pos + 2).equals(Buffer.from('--'))) break;
+    if (body.slice(pos, pos + 2).equals(CRLF)) pos += 2;
+
+    const headerEnd = indexOfBuf(body, CRLFCRLF, pos);
+    if (headerEnd === -1) break;
+
+    const headerStr = body.slice(pos, headerEnd).toString('utf8');
+    pos = headerEnd + 4;
+
+    const nextBoundary = indexOfBuf(body, sep, pos);
+    const partEnd = nextBoundary !== -1 ? nextBoundary - 2 : body.length;
+    const partBody = body.slice(pos, partEnd);
+    pos = partEnd;
+
+    const headers = {};
+    for (const line of headerStr.split('\r\n')) {
+      const colon = line.indexOf(':');
+      if (colon > -1) {
+        headers[line.slice(0, colon).trim().toLowerCase()] = line.slice(colon + 1).trim();
+      }
+    }
+
+    const disp = headers['content-disposition'] || '';
+    const nameMatch = disp.match(/\bname="([^"]*)"/);
+    const filenameMatch = disp.match(/\bfilename="([^"]*)"/);
+    const fieldname = nameMatch ? nameMatch[1] : '';
+    const filename = filenameMatch ? filenameMatch[1] : null;
+    const mimetype = headers['content-type'] || 'application/octet-stream';
+
+    if (filename) {
+      files.push({
+        fieldname,
+        originalname: filename,
+        mimetype,
+        buffer: partBody
+      });
+    } else if (fieldname) {
+      fields[fieldname] = partBody.toString('utf8');
+    }
+  }
+
+  return { fields, files };
+}
+
+/**
  * Find the index of needle Buffer inside haystack Buffer starting from offset.
  */
 function indexOfBuf(haystack, needle, offset = 0) {

@@ -1,0 +1,870 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Global typography and utilities — consistent across all pages */
+.page-container h2 {
+    font-size: 32px;
+    line-height: 1.3;
+    text-align: center;
+    font-family: Zoho_Puvi_Bold;
+}
+
+.page-container h3 {
+    font-size: 20px;
+    line-height: 1.4;
+    width: 100%;
+}
+
+.page-container h4 {
+    font-size: 18px;
+    line-height: 1.4;
+    font-family: var(--zf-primary-semibold);
+    margin: 20px 0 10px;
+}
+
+.page-container p,
+.page-container li {
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.t-left {
+    text-align: left !important;
+}
+
+.t-center {
+    text-align: center;
+}
+
+.d-block {
+    display: block;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.d-flex-row {
+    flex-direction: row;
+}
+
+.d-flex-column {
+    flex-direction: column;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.p-90 {
+    padding: 90px 0;
+}
+
+.p-50 {
+    padding: 50px 0;
+}
+
+.title-desc {
+    font-size: 20px;
+    line-height: 1.6;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.m-0 {
+    margin: 0;
+}
+
+.m-t-0 {
+    margin-top: 0 !important;
+}
+
+.p-b-0 {
+    padding-bottom: 0 !important;
+}
+
+.m-t-15 {
+    margin-top: 15px;
+}
+
+.m-b-30 {
+    margin-bottom: 30px;
+}
+
+.f-20 {
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.p-t-0 {
+    padding-top: 0;
+}
+
+.bold-text {
+    font-family: var(--zf-primary-semibold);
+}
+
+:root {
+    --secondary-bg: #FAF5FF;
+    --color-primary: #7E22CE;
+    --color-secondary: #FAF5FF;
+    --color-tertiary: #581C87;
+    --primary-color: #7E22CE;
+    --secondary-color: #581C87;
+    --primary-font-color: #262626;
+    --secondary-font-color: #ffffff;
+    --primary-bg: #FAF5FF;
+    --teritary-bg: #f8f9fc;
+    --color-brand-cta: #e42527;
+    --primary-btn-color: #e42527;
+    --testimonial-peach-bg: var(--color-secondary);
+    --testimonial-peach-border: #F0DCC8;
+    --testimonial-mint-bg: #EEF8F4;
+    --testimonial-mint-border: #C8E8D8;
+    --testimonial-blue-bg: #EEF4FC;
+    --testimonial-blue-border: #D4E4F5;
+}
+
+/* CTA visibility override — zohocustom hides .act-btn until nav loads */
+.page-container .cta-btn.act-btn {
+    display: inline-block;
+    visibility: visible;
+    opacity: 1;
+    background: var(--primary-btn-color);
+    color: #fff;
+    padding: 13px 30px;
+    border-radius: 4px;
+    font-family: var(--zf-primary-semibold);
+    font-size: 16px;
+    text-transform: uppercase;
+    margin-top: 20px;
+    text-decoration: none;
+    border: 0;
+    outline: none;
+    box-shadow: none;
+}
+
+.page-container .cta-btn.act-btn:hover {
+    opacity: 0.92;
+}
+
+.page-container .cta-btn.act-btn:focus,
+.page-container .cta-btn.act-btn:focus-visible,
+.page-container a:focus,
+.page-container a:focus-visible,
+.page-container button:focus,
+.page-container button:focus-visible,
+.page-container [role="button"]:focus,
+.page-container [role="button"]:focus-visible,
+.z-accordianBox h4:focus,
+.z-accordianBox h4:focus-visible,
+.tabs li a:focus,
+.tabs li a:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   1. Hero (scoped to section.banner — left-tab .banner is the sidebar CTA)
+   ========================================================================== */
+
+section.banner {
+    background-color: var(--color-secondary);
+    padding: 120px 0;
+    margin: 32px;
+    margin-top: 0;
+    border-radius: 24px;
+    padding-inline-start: 30px;
+    background-image:
+        radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--color-primary) 16%, transparent) 0, transparent 50%),
+        radial-gradient(circle at 88% 80%, color-mix(in srgb, var(--color-tertiary) 12%, transparent) 0, transparent 45%);
+}
+
+section.banner .banner-main {
+    gap: 50px;
+    width: 100%;
+}
+
+section.banner .banner-main .left-wrapper {
+    width: 50%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+section.banner .banner-main .right-wrapper {
+    width: 50%;
+}
+
+section.banner .banner-main .left-wrapper .banner-content {
+    width: 638px;
+    max-width: 100%;
+}
+
+section.banner .banner-main .left-wrapper h1 {
+    font-size: 40px;
+    line-height: 1.25;
+    font-family: var(--zf-primary-bold);
+    color: var(--primary-font-color);
+    margin-bottom: 16px;
+}
+
+section.banner .banner-main .left-wrapper p {
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--primary-font-color);
+}
+
+section.banner .banner-main .right-wrapper img {
+    /* TODO: replace with final background asset */
+    border: 7px solid rgb(103 126 174 / 20%);
+    border-radius: 24px 0 0 24px;
+    border-right: none;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    min-height: 300px;
+    aspect-ratio: 720 / 460;
+    object-fit: cover;
+    display: block;
+}
+
+/* ==========================================================================
+   2. Tab section — sticky TOC + article column (cloud-reporting format)
+   GOLD: z_workflow/gold-snippets/article-toc-layout.css + output/cloud-analytics
+   ========================================================================== */
+
+.tabsection > .content-wrap {
+    display: flex;
+    align-items: flex-start;
+}
+
+.tabsection > .content-wrap > div {
+    text-align: left;
+    position: relative;
+}
+
+.left-tab {
+    flex: 0 0 340px;
+    width: 340px;
+    position: sticky !important;
+    top: 100px;
+    z-index: 5;
+    box-sizing: border-box;
+    align-self: flex-start;
+    max-height: calc(100vh - 110px);
+    display: flex;
+    flex-direction: column;
+}
+
+#right-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.page-container .tabsection .left-tab > h2 {
+    flex: 0 0 auto;
+    display: block;
+    width: 100%;
+    max-width: none;
+    font-size: 32px;
+    line-height: 1.3;
+    letter-spacing: normal;
+    text-align: left !important;
+    margin: 0 0 12px;
+    padding: 0;
+    font-family: Zoho_Puvi_Bold, var(--zf-primary-bold);
+    color: #000;
+    font-weight: 400;
+}
+
+.page-container .tabsection .left-tab .tabs,
+.page-container .tabsection .left-tab .tabs.fixed {
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0;
+    width: 340px;
+    max-width: 100%;
+    position: relative;
+    list-style: none;
+    min-height: 120px;
+    height: calc(100vh - 200px);
+    max-height: calc(100vh - 200px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    transition: all 0.3s ease 0s;
+}
+
+.page-container .tabsection .left-tab .tabs li {
+    cursor: pointer;
+    position: relative;
+    font-size: 16px;
+    line-height: 1.75;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.page-container .tabsection .left-tab .tabs li a {
+    color: #000;
+    padding: 12px 15px;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    position: relative;
+    text-decoration: none;
+    font-family: var(--zf-primary-semibold);
+    font-size: 16px;
+    line-height: 1.75;
+    outline: none;
+    box-shadow: none;
+    border-radius: 8px;
+}
+
+.page-container .tabsection .left-tab .tabs li a.active {
+    color: #2c66dd;
+    background: rgb(44 102 221 / 10%);
+    border-radius: 8px;
+}
+
+.tabsection span.selected {
+    display: none;
+}
+
+.page-container .tabsection .left-tab .tabs .banner {
+    border-radius: 12px;
+    background-image: linear-gradient(45deg, #ffdbce, #ffd468);
+    padding: 1px;
+    overflow: hidden;
+    margin: 30px 0 0;
+}
+
+.page-container .tabsection .left-tab .tabs .banner .wrapper {
+    background-image: linear-gradient(175deg, #ff88453d 5%, #ff474a2b 67%, #edff4726 112%);
+    backdrop-filter: blur(10px);
+    padding: 30px 24px;
+    text-align: center;
+    background-color: #fff;
+    border-radius: inherit;
+    position: relative;
+    color: #000;
+}
+
+.page-container .tabsection .left-tab .tabs .banner .wrapper h3 {
+    font-size: 19px;
+    font-family: var(--zf-primary-semibold);
+    line-height: 1.5;
+    margin: 0;
+    color: #000;
+    width: auto;
+}
+
+.page-container .tabsection .left-tab .tabs .banner .wrapper .cta-btn.act-btn {
+    color: #fff;
+    border-radius: 6px;
+    padding: 8px 20px;
+    font-family: var(--zf-primary-semibold);
+    font-size: 15px;
+    margin-top: 10px;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+.cont-sec {
+    margin: 0 0 45px 100px;
+    border-bottom: 1px dashed #9a9a9a;
+    padding: 65px 0 24px;
+    box-sizing: border-box;
+}
+
+.cont-sec:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.cont-sec > h2 {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.cont-sec h3 {
+    margin-top: 32px;
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+.cont-sec > h3:first-of-type {
+    margin-top: 24px;
+}
+
+.cont-sec p {
+    margin-bottom: 15px;
+}
+
+.cont-sec ul {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.cont-sec ul li {
+    list-style: disc;
+    margin-inline-start: 16px;
+    padding-bottom: 10px;
+}
+
+/* Feature zigzag — palette secondary wash (not gold cream) */
+.zigzag-row {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin: 48px 0;
+    padding: 36px;
+    border-radius: 16px;
+    background: var(--color-secondary);
+    isolation: isolate;
+    position: relative;
+}
+
+.zigzag-row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-secondary);
+    z-index: 0;
+}
+
+.zigzag-row > * {
+    position: relative;
+    z-index: 1;
+}
+
+.zigzag-row--reverse {
+    flex-direction: row-reverse;
+}
+
+.zigzag-text {
+    flex: 1 1 48%;
+    min-width: 0;
+}
+
+.zigzag-text h3 {
+    margin-top: 0;
+}
+
+.zigzag-media {
+    flex: 1 1 48%;
+    min-width: 0;
+}
+
+.zigzag-media img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 300px;
+    aspect-ratio: 560 / 360;
+    object-fit: cover;
+    border: 2px solid #000;
+    border-radius: 12px;
+}
+
+/* Use-case stacked examples — text above full-width image */
+.cont-sec img.example-dashboard {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 300px;
+    aspect-ratio: 900 / 480;
+    object-fit: cover;
+    border: 2px solid #000;
+    border-radius: 12px;
+    margin: 16px 0 40px;
+}
+
+/* Inline mid-content CTA */
+.cta-inline-banner {
+    background-image:
+        linear-gradient(
+            41deg,
+            color-mix(in srgb, var(--color-secondary) 90%, #fff) 7%,
+            color-mix(in srgb, var(--color-primary) 12%, var(--color-secondary)) 34%,
+            color-mix(in srgb, var(--color-tertiary) 10%, var(--color-secondary))
+        );
+    border-radius: 16px;
+    margin: 36px 0;
+    padding: 30px 40px;
+    text-align: center;
+}
+
+.cta-inline-banner.bg-white {
+    background: #fff;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 14%, #e8e8e8);
+}
+
+.cta-inline-banner .cta-inline-banner__headline {
+    font-size: 22px;
+    font-family: var(--zf-primary-semibold);
+    margin-bottom: 8px;
+}
+
+/* Closing end-banner EB-02 — flat neutral, palette-tinted, dark text */
+#conclusion.pre-banner-section {
+    background: #f8f9fc;
+    background-image:
+        radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--color-secondary) 70%, transparent) 0, transparent 50%),
+        radial-gradient(circle at 90% 80%, color-mix(in srgb, var(--color-primary) 10%, transparent) 0, transparent 45%);
+    padding: 90px 40px;
+    text-align: center;
+    border-bottom: none;
+    border-radius: 16px;
+    margin-left: 100px;
+    margin-bottom: 0;
+}
+
+#conclusion.pre-banner-section h2 {
+    text-align: center;
+    color: var(--primary-font-color);
+    margin-bottom: 12px;
+}
+
+#conclusion.pre-banner-section p {
+    color: var(--primary-font-color);
+    max-width: 640px;
+    margin: 0 auto 8px;
+}
+
+/* Tables — horizontal scroll, never crush mid-word */
+.table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 28px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgb(0 0 0 / 8%);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.cont-sec .table-wrap table.comparison-table {
+    width: 100%;
+    min-width: 960px;
+    border-collapse: collapse;
+    border-radius: 12px;
+    background: #fff;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.cont-sec .table-wrap table.comparison-table-7col {
+    min-width: 1200px;
+    table-layout: fixed;
+}
+
+.cont-sec .table-wrap table.comparison-table thead tr {
+    background-color: var(--color-tertiary);
+}
+
+.cont-sec .table-wrap table.comparison-table th {
+    padding: 18px 24px;
+    color: #fff;
+    font-family: var(--zf-primary-semibold);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border: 0;
+}
+
+.cont-sec .table-wrap table.comparison-table td {
+    padding: 20px 24px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #2c3342;
+    border: 0;
+    border-bottom: 1px solid #eef0f4;
+    vertical-align: top;
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: none;
+}
+
+.cont-sec .table-wrap table.comparison-table tbody tr:nth-child(even) {
+    background-color: var(--color-secondary);
+}
+
+.cont-sec .table-wrap table.comparison-table td:first-child {
+    font-family: var(--zf-primary-semibold);
+    color: var(--color-tertiary);
+    white-space: nowrap;
+}
+
+.cont-sec .table-wrap table.comparison-table td:nth-child(2) {
+    color: var(--color-primary);
+    font-family: var(--zf-primary-semibold);
+}
+
+/* ==========================================================================
+   3. FAQ
+   ========================================================================== */
+
+.faq-section {
+    padding: 90px 0;
+}
+
+.faq-section .content-wrap {
+    max-width: 940px;
+}
+
+.faq-section h2 {
+    text-align: center;
+}
+
+.z-accordian {
+    text-align: left;
+    margin-top: 70px;
+}
+
+.z-accordianBox {
+    border-bottom: 1px solid #ccc;
+}
+
+.z-accordianBox h4 {
+    margin: 0;
+    padding: 25px 0;
+    position: relative;
+    cursor: pointer;
+    font-size: 18px;
+    text-align: left;
+    font-family: var(--zf-primary-semibold);
+    outline: none;
+    box-shadow: none;
+}
+
+.z-accordianBox h4::before {
+    content: "+";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 30px;
+    margin: auto;
+    height: 25px;
+    font-size: 18px;
+    font-family: var(--zf-primary-semibold);
+}
+
+.z-accordianBox h4.active::before {
+    content: "-";
+    right: 32px;
+}
+
+.z-accordianBox > ul {
+    padding: 0 40px 25px 0;
+    display: none;
+}
+
+.z-accordianBox h4.active + ul {
+    display: block;
+}
+
+.z-accordianBox > ul > li {
+    list-style: disc;
+    margin-inline-start: 16px;
+    padding-bottom: 8px;
+}
+
+/* Responsive — 1240 · 1080 · 991 · 767 · 565 · 480 · 350 */
+@media (max-width: 1240px) {
+    section.banner .banner-main .left-wrapper .banner-content {
+        width: 100%;
+        padding-inline-end: 20px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .left-tab {
+        display: none;
+    }
+
+    .cont-sec,
+    #conclusion.pre-banner-section {
+        margin-left: 0;
+    }
+
+    .tabsection > .content-wrap {
+        display: block;
+    }
+
+    .tabsection > .content-wrap > div {
+        display: block;
+        width: 100%;
+    }
+}
+
+@media (max-width: 1080px) {
+    section.banner .banner-main {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    section.banner .banner-main .left-wrapper,
+    section.banner .banner-main .right-wrapper,
+    section.banner .banner-main .left-wrapper .banner-content {
+        width: 100%;
+    }
+
+    section.banner {
+        padding-inline: 30px;
+        padding-block: 60px;
+    }
+
+    section.banner .banner-main .right-wrapper img {
+        border-right: 7px solid rgb(103 126 174 / 20%);
+        border-radius: 24px;
+    }
+
+    section.banner .banner-main .left-wrapper h1 {
+        font-size: 34px;
+    }
+
+    .zigzag-row,
+    .zigzag-row--reverse {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 991px) {
+    .page-container h2 {
+        font-size: 26px;
+    }
+
+    .page-container h3 {
+        font-size: 18px;
+    }
+
+    .page-container p,
+    .page-container li {
+        font-size: 15px;
+    }
+
+    .f-20,
+    .title-desc {
+        font-size: 17px;
+    }
+
+    section.banner .banner-main .left-wrapper p {
+        font-size: 17px;
+    }
+
+    .tabsection {
+        padding: 60px 0;
+    }
+
+    .cont-sec {
+        padding-top: 50px;
+        margin-left: 0;
+    }
+
+    #conclusion.pre-banner-section {
+        padding: 70px 28px;
+    }
+}
+
+@media (max-width: 767px) {
+    .page-container h2 {
+        font-size: 22px;
+    }
+
+    .page-container h3 {
+        font-size: 17px;
+    }
+
+    .p-90 {
+        padding: 65px 0;
+    }
+
+    section.banner {
+        margin: 16px;
+        padding-block: 48px;
+    }
+
+    section.banner .banner-main .left-wrapper h1 {
+        font-size: 28px;
+    }
+
+    .zigzag-row {
+        padding: 24px;
+        margin: 32px 0;
+    }
+
+    .cta-inline-banner {
+        padding: 24px 20px;
+    }
+
+    .cta-inline-banner .cta-inline-banner__headline {
+        font-size: 18px;
+    }
+
+    #conclusion.pre-banner-section {
+        padding: 60px 20px;
+    }
+}
+
+@media (max-width: 565px) {
+    .faq-section {
+        padding: 40px 0;
+    }
+
+    .z-accordian {
+        margin-top: 40px;
+    }
+
+    .z-accordianBox h4 {
+        padding-right: 40px;
+        font-size: 16px;
+    }
+
+    section.banner .banner-main .left-wrapper h1 {
+        font-size: 24px;
+    }
+
+    .zigzag-media img,
+    .cont-sec img.example-dashboard,
+    section.banner .banner-main .right-wrapper img {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-container .cta-btn.act-btn {
+        padding: 12px 22px;
+        font-size: 14px;
+    }
+
+    #conclusion.pre-banner-section {
+        padding: 48px 16px;
+    }
+}
+
+@media (max-width: 350px) {
+    section.banner {
+        margin: 8px;
+        padding-inline: 16px;
+    }
+
+    .zigzag-row {
+        padding: 16px;
+    }
+}

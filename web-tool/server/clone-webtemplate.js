@@ -7,9 +7,13 @@ import path from 'node:path';
 import { config } from './config.js';
 import {
   hydrateCloneTrustedBrandsHtml,
+  needsCloneTrustedBrandsHydrate,
+  needsCloneBrandingSectionCss,
   getCloneTrustedBrandsCss,
+  getCloneBrandingSectionCss,
   getCloneTrustedBrandsJs,
   CLONE_TB_CSS_MARKER,
+  CLONE_BRANDING_CSS_MARKER,
   CLONE_TB_JS_MARKER
 } from '../trusted-brands/clone-hydrate.js';
 
@@ -932,12 +936,33 @@ export function finalizeCloneOutputFiles(opts) {
   finalized = stripExternalScriptTags(finalized);
 
   // Live trustedBrandSlider is disabled in script.js — hydrate empty sprite shells
-  // with absolute zohowebstatic logo <img>s so Dashboard Examples brands load locally.
-  const tbHydrate = hydrateCloneTrustedBrandsHtml(finalized);
+  // with absolute zohowebstatic logo <img>s so ANY catalogue clone that ships
+  // .za-brandsCounts (white-label, dashboard-examples, finance, …) shows logos.
+  // Always re-check after hydrate so a missed/stale write cannot leave 16K shells.
+  let tbHydrate = hydrateCloneTrustedBrandsHtml(finalized);
   if (tbHydrate.changed) {
     finalized = tbHydrate.html;
     onLog?.(
       `Clone finalize: Trusted Brands updated (${tbHydrate.reason}) — logos + canonical 22K/4M counts`
+    );
+  }
+  if (needsCloneTrustedBrandsHydrate(finalized)) {
+    // Parse edge-case retry (malformed nesting / agent rewrite between passes)
+    tbHydrate = hydrateCloneTrustedBrandsHtml(finalized);
+    if (tbHydrate.changed) {
+      finalized = tbHydrate.html;
+      onLog?.(
+        `Clone finalize: Trusted Brands retry hydrate (${tbHydrate.reason})`
+      );
+    }
+    if (needsCloneTrustedBrandsHydrate(finalized)) {
+      onLog?.(
+        'Clone finalize: WARNING — .za-brandsCounts still has empty logo sprites after hydrate; check HTML nesting'
+      );
+    }
+  } else if (/\bza-brandsCounts\b/i.test(finalized)) {
+    onLog?.(
+      'Clone finalize: Trusted Brands band OK (logos present · counts normalized to 22K/4M)'
     );
   }
 
@@ -993,6 +1018,14 @@ export function finalizeCloneOutputFiles(opts) {
     ) {
       finalizedCss += `\n${getCloneTrustedBrandsCss()}\n`;
       onLog?.('Clone finalize: appended Trusted Brands marquee hydrate CSS');
+    }
+    // branding-section sprite CSS when clone dropped zp-trust-brands-sprite rules
+    if (
+      needsCloneBrandingSectionCss(finalized, finalizedCss) &&
+      !finalizedCss.includes(CLONE_BRANDING_CSS_MARKER)
+    ) {
+      finalizedCss += `\n${getCloneBrandingSectionCss()}\n`;
+      onLog?.('Clone finalize: appended Trusted Brands branding-section sprite CSS');
     }
     if (finalizedCss !== css) {
       fs.writeFileSync(cssPath, finalizedCss, 'utf8');

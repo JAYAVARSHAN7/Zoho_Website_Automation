@@ -212,7 +212,9 @@ export const Runs = {
       writer_doc_url,
       slug: slug || null,
       page_title: page_title || null,
+      writer_doc_title: null,
       status: 'extracting',
+      activity: 'Extracting Writer brief…',
       failed_reason: null,
       output_path: null,
       revise_rounds: 0,
@@ -288,7 +290,7 @@ export const RunEvents = {
 // ── Revisions ──────────────────────────────────────────────────
 
 export const Revisions = {
-  create({ run_id, round, scope, section_name, instruction }) {
+  create({ run_id, round, scope, section_name, instruction, image_refs }) {
     const rows = load('revisions');
     const rev = {
       id: newId('rev'),
@@ -297,6 +299,8 @@ export const Revisions = {
       scope, // 'general' | 'section'
       section_name: section_name || null,
       instruction,
+      /** @type {Array<{ filename: string, originalname: string, mimetype: string, rel_path: string, url: string }>} */
+      image_refs: Array.isArray(image_refs) ? image_refs : [],
       created_at: now()
     };
     rows.push(rev);

@@ -1,0 +1,31 @@
+{
+  "extracted_at": "2026-08-06T09:49:00.907Z",
+  "source_file": "C:\\Users\\jegap\\AppData\\Local\\Temp\\zwpb-writer-api\\writer-vsxpw566c6ca356a6462f89e35d6c3d5b6c2e-1786009740570.docx",
+  "output_file": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\z_workflow\\briefs\\build-mshc325s.txt",
+  "extraction_method": "writer_api",
+  "page_count": 1,
+  "merged_length": 13923,
+  "footer_chars": null,
+  "per_page_lengths": [],
+  "quality": {
+    "warnings": [],
+    "errors": []
+  },
+  "inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 12,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 13953
+  },
+  "archetype_guess": "reporting-software-landing",
+  "writer_doc_title": "Reporting Software - Revamp",
+  "source_url": "https://writer.zoho.in/writer/open/vsxpw566c6ca356a6462f89e35d6c3d5b6c2e",
+  "document_id": "vsxpw566c6ca356a6462f89e35d6c3d5b6c2e"
+}

@@ -1103,3 +1103,370 @@ h2.testi-title {
     height: 36px;
   }
 }
+
+
+/* Clone pipeline — CTA visibility (spreadsheet dwnload-btn + white-label book-btn) */
+:root {
+  --primary-btn-color: #e42527;
+  --color-brand-cta: #e42527;
+}
+.page-container .act-btn.dwnload-btn,
+.page-container .act-btn.book-btn,
+.page-container .cta-btn.act-btn {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: var(--primary-btn-color, #e42527);
+  color: #fff;
+  padding: 13px 30px;
+  border-radius: 4px;
+  font-size: 17px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.page-container .banner-section:has(.dwnload-btn) .cta-btn.act-btn:not(.cal-btn-secondary):not(.vimvideo),
+.page-container .za-banner-section:has(.dwnload-btn) .cta-btn.act-btn:not(.cal-btn-secondary):not(.vimvideo) {
+  display: none !important;
+}
+.page-container .act-btn.call-btn,
+.page-container .act-btn.banner-outline-btn,
+.page-container .cta-btn.cal-btn-secondary,
+.page-container .act-btn.cal-btn-secondary {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  border: 1.5px solid rgba(0, 0, 0, 0.55) !important;
+  color: #000 !important;
+  border-radius: 6px;
+}
+.page-container .banner-section .cta-btn.cal-btn-secondary,
+.page-container .za-banner-section .cta-btn.cal-btn-secondary,
+.page-container .banner-section .act-btn.banner-outline-btn,
+.page-container .za-banner-section .act-btn.banner-outline-btn {
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #fff !important;
+}
+.page-container .banner-section .left-wrapper > .act-btn,
+.page-container .banner-section .left-wrapper > .cta-btn {
+  margin-inline-end: 12px;
+  margin-top: 8px;
+}
+.page-container .za-cta-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 24px;
+}
+button:focus, button:focus-visible,
+a.act-btn:focus, a.act-btn:focus-visible,
+[role="button"]:focus, [role="button"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+/*
+ * Horizontal clip only on <html>. Do NOT pair overflow-x:clip with
+ * overflow-y:visible on the same node — CSS computes oy→auto and kills
+ * position:sticky (article left-tab + dashboard scroll-cards).
+ */
+html {
+  overflow-x: clip;
+}
+body,
+.page-container,
+.page-clone-root,
+.zw-template-inner,
+.za-page-wrapper,
+main {
+  overflow: visible;
+}
+.sticky-section .scroll-card {
+  transition: transform 0.3s ease;
+}
+.progress-section .step-image {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.progress-section .step-image.active {
+  display: block !important;
+  opacity: 1 !important;
+}
+.progress-section .acc-wrap {
+  cursor: pointer;
+}
+/* za-clone-hiw-safe — keep step copy readable after IO adds .hiw-visible */
+.how-it-works-section .hiw-step.hiw-visible .hiw-text {
+  opacity: 1 !important;
+  transform: none !important;
+}
+/* Ensure clone scroll transitions are visible (IntersectionObserver → .zwe-om) */
+.page-container .dashboard-wrapper .main-wrapper .image-wrapper {
+  transition: transform 1s ease-in-out;
+}
+.page-container .dashboard-wrapper .main-wrapper .content-wrapper {
+  transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+}
+.page-container .how-it-works-section .hiw-text {
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.page-container .how-it-works-section .hiw-axis::before {
+  transition: border-color 0.5s ease;
+}
+/* Keep report-slider + ratings two-column (clone) */
+.page-container .reported-section .content-wrap {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+.page-container .reported-section .report-slider {
+  width: 55%;
+  flex: 1 1 55%;
+  min-width: 0;
+}
+.page-container .reported-section .content-wrap .trust-section.rated-section {
+  width: 40%;
+  flex: 0 0 40%;
+  min-height: 320px;
+  overflow: auto;
+}
+.page-container .reported-section .rating-table .rating-sec {
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 991px) {
+  .page-container .reported-section .content-wrap {
+    flex-direction: column;
+  }
+  .page-container .reported-section .report-slider,
+  .page-container .reported-section .content-wrap .trust-section.rated-section {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+}
+/* Yellow rating stars — live only expands .anim-star under .content-wrap.animated */
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.four_half1 {
+  width: 90%;
+}
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate1.four_half1 { width: 90%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate2.four_half1 { width: 88%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate3.four_half1 { width: 90%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate4.four_half1 { width: 90%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate5.four_half1 { width: 93%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate6.four_half1 { width: 90%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate7.four_half1 { width: 90%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate8.four_half1 { width: 90%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate9.four_half1 { width: 88%; }
+
+
+/* Clone pipeline — Trusted Brands branding-section sprite hydrate */
+/* ── Trusted Brands · branding-section (live mobile-apps / Shopify) ── */
+@keyframes tb-scaleEffect {
+  0% { visibility: hidden; opacity: 0; transform: scale(0.8); }
+  100% { visibility: visible; opacity: 1; transform: scale(1); }
+}
+
+.branding-section[data-tb-variant="branding-section"] {
+  padding: 90px 0 40px;
+  background: #fff;
+}
+.branding-section[data-tb-variant="branding-section"] .branding-logos {
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+}
+.branding-section[data-tb-variant="branding-section"] .branding-logos h2 {
+  font-size: 38px;
+  line-height: 47.5px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+.branding-section[data-tb-variant="branding-section"] .branding-logos h2 span {
+  display: inline-block;
+  border-bottom: 1px solid #000;
+  padding-bottom: 8px;
+}
+.branding-section[data-tb-variant="branding-section"] .branding-wrap {
+  display: table;
+  width: 100%;
+  margin: 50px auto 0;
+  table-layout: fixed;
+}
+.branding-section[data-tb-variant="branding-section"] .branding-count {
+  display: table-cell;
+  vertical-align: middle;
+}
+.branding-section[data-tb-variant="branding-section"] .branding-wrap .bc1 {
+  width: 220px;
+  background: #fff8f8;
+  border: 1px solid #ffdad1;
+  border-radius: 5px;
+  padding: 28px 16px;
+  text-align: center;
+  box-sizing: border-box;
+}
+.branding-section[data-tb-variant="branding-section"] .branding-wrap .bc2 {
+  padding-left: 60px;
+  text-align: left;
+  width: auto;
+}
+.branding-section[data-tb-variant="branding-section"] .each-count {
+  position: relative;
+  min-height: 120px;
+}
+.branding-section[data-tb-variant="branding-section"] .ec {
+  display: none;
+}
+.branding-section[data-tb-variant="branding-section"] .ec.cshow {
+  display: block;
+}
+.branding-section[data-tb-variant="branding-section"] .ec-num {
+  display: block;
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #ef5065;
+}
+.branding-section[data-tb-variant="branding-section"] .ec-text {
+  margin-top: 6px;
+  font-size: 19px;
+  line-height: 1.35;
+  color: #000;
+  font-weight: 600;
+}
+.branding-section[data-tb-variant="branding-section"] .ec-text span {
+  display: block;
+  color: #ef5065;
+  font-size: 19px;
+  font-weight: 600;
+}
+.branding-section[data-tb-variant="branding-section"] .bc2 ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  overflow: hidden;
+}
+.branding-section[data-tb-variant="branding-section"] .bc2 li {
+  float: left;
+  display: inline-block;
+  position: relative;
+  width: 20%;
+  text-align: left;
+  margin: 25px 0;
+  list-style: none;
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+}
+/* Staggered one-by-one reveal (live zanalytics_solutions scaleEffect) */
+.branding-section[data-tb-variant="branding-section"] .branding-logos.line-animated ul li:nth-child(1) { animation: tb-scaleEffect 0.8s ease-out 0.5s forwards; }
+.branding-section[data-tb-variant="branding-section"] .branding-logos.line-animated ul li:nth-child(2) { animation: tb-scaleEffect 0.8s ease-out 0.7s forwards; }
+.branding-section[data-tb-variant="branding-section"] .branding-logos.line-animated ul li:nth-child(3) { animation: tb-scaleEffect 0.8s ease-out 0.9s forwards; }
+.branding-section[data-tb-variant="branding-section"] .branding-logos.line-animated ul li:nth-child(4) { animation: tb-scaleEffect 0.8s ease-out 1.1s forwards; }
+.branding-section[data-tb-variant="branding-section"] .branding-logos.line-animated ul li:nth-child(5) { animation: tb-scaleEffect 0.8s ease-out 1.3s forwards; }
+.branding-section[data-tb-variant="branding-section"] .branding-logos.line-animated ul li:nth-child(6) { animation: tb-scaleEffect 0.8s ease-out 1.5s forwards; }
+.branding-section[data-tb-variant="branding-section"] .branding-logos.line-animated ul li:nth-child(7) { animation: tb-scaleEffect 0.8s ease-out 1.7s forwards; }
+.branding-section[data-tb-variant="branding-section"] .branding-logos.line-animated ul li:nth-child(8) { animation: tb-scaleEffect 0.8s ease-out 1.9s forwards; }
+.branding-section[data-tb-variant="branding-section"] .branding-logos.line-animated ul li:nth-child(9) { animation: tb-scaleEffect 0.8s ease-out 2.1s forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .branding-section[data-tb-variant="branding-section"] .bc2 li {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+.branding-section[data-tb-variant="branding-section"] .bc2 li span {
+  background-image: url("https://www.zohowebstatic.com/sites/zweb/images/commonroot/zp-trust-brands-sprite.png");
+  display: inline-block;
+  vertical-align: middle;
+  background-size: 1100px auto;
+  background-repeat: no-repeat;
+  height: 40px;
+  width: 115px;
+  font-size: 0;
+  color: transparent;
+}
+.branding-section[data-tb-variant="branding-section"] .bc2 li span.zicon-ikea {
+  background-position: 0 -524px;
+  width: 92px;
+  background-size: 1050px auto;
+}
+.branding-section[data-tb-variant="branding-section"] .bc2 li span.zicon-suzuki {
+  background-position: -880px -555px;
+  width: 85px;
+}
+.branding-section[data-tb-variant="branding-section"] .bc2 li span.zicon-laliga {
+  background-position: -121px -576px;
+  width: 100px;
+  background-size: 1050px auto;
+}
+.branding-section[data-tb-variant="branding-section"] .bc2 li span.zicon-mobile {
+  background-position: -186px -460px;
+  width: 115px;
+  background-size: 850px auto;
+}
+.branding-section[data-tb-variant="branding-section"] .bc2 li span.zicon-hp-wrap {
+  background-position: -1048px -49px;
+  width: 40px;
+  background-size: 1300px auto;
+  position: relative;
+  left: 30px;
+}
+.branding-section[data-tb-variant="branding-section"] .bc2 li span.zicon-allianz {
+  width: 85px;
+  background-position: -993px -500px;
+}
+.branding-section[data-tb-variant="branding-section"] .bc2 li span.zicon-johnson {
+  background-position: -986px -554px;
+  width: 90px;
+}
+.branding-section[data-tb-variant="branding-section"] .bc2 li span.zicon-life {
+  background-position: -85px -469px;
+  width: 96px;
+  background-size: 950px auto;
+}
+.branding-section[data-tb-variant="branding-section"] .bc2 li span.zicon-crs {
+  background-position: -6px -602px;
+  width: 110px;
+}
+@media (max-width: 991px) {
+  .branding-section[data-tb-variant="branding-section"] .branding-wrap {
+    display: block;
+  }
+  .branding-section[data-tb-variant="branding-section"] .branding-count {
+    display: block;
+  }
+  .branding-section[data-tb-variant="branding-section"] .branding-wrap .bc1 {
+    width: 220px;
+    margin: 0 auto 36px;
+  }
+  .branding-section[data-tb-variant="branding-section"] .branding-wrap .bc2 {
+    padding-left: 0;
+  }
+  .branding-section[data-tb-variant="branding-section"] .bc2 li {
+    width: 33.333%;
+    text-align: center;
+  }
+  .branding-section[data-tb-variant="branding-section"] .bc2 li span.zicon-hp-wrap {
+    left: 0;
+  }
+}
+@media (max-width: 565px) {
+  .branding-section[data-tb-variant="branding-section"] {
+    padding: 60px 0 30px;
+  }
+  .branding-section[data-tb-variant="branding-section"] .bc2 li {
+    width: 50%;
+    margin: 18px 0;
+  }
+}
+

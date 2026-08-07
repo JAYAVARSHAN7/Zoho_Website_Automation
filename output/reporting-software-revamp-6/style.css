@@ -1,0 +1,878 @@
+/* ==========================================================================
+   reporting-software-revamp-6 — Fresh Compose · P-25 Cool Glacier
+   Invented layouts under team BEM · Puvi via var(--zf-primary-*)
+   ========================================================================== */
+
+/* Global typography and utilities */
+.page-container h1 {
+    font-size: var(--font-size-4xl);
+    line-height: 1.4;
+    font-family: var(--zf-primary-bold);
+    color: var(--color-tertiary);
+    margin: 0 0 20px;
+}
+
+.page-container h2 {
+    font-size: var(--font-size-3xl);
+    line-height: 1.4;
+    text-align: center;
+    font-family: var(--zf-primary-bold);
+    color: var(--color-tertiary);
+    margin: 0 0 16px;
+}
+
+.page-container h3 {
+    font-size: var(--font-size-lg);
+    line-height: 1.4;
+    width: 100%;
+    font-family: var(--zf-primary-semibold);
+    color: var(--color-tertiary);
+    margin: 0 0 12px;
+}
+
+.page-container h4 {
+    font-size: var(--font-size-md);
+    line-height: 1.4;
+    font-family: var(--zf-primary-semibold);
+    color: var(--color-tertiary);
+    margin: 20px 0 10px;
+}
+
+.page-container p,
+.page-container li {
+    font-size: var(--font-size-base);
+    line-height: 1.7;
+    font-family: var(--zf-primary-regular);
+    color: var(--color-text-body);
+}
+
+.t-left {
+    text-align: left !important;
+}
+
+.t-center {
+    text-align: center;
+}
+
+.d-block {
+    display: block;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.p-90 {
+    padding: 90px 0;
+}
+
+.p-50 {
+    padding: 50px 0;
+}
+
+.title-desc {
+    font-size: var(--font-size-lg);
+    line-height: 1.5;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 40px;
+    text-align: center;
+    font-family: var(--zf-primary-regular);
+    color: var(--color-text-muted);
+}
+
+.m-0 {
+    margin: 0;
+}
+
+.m-b-30 {
+    margin-bottom: 30px;
+}
+
+/* -------------------------------------------------------------------------- */
+:root {
+    --secondary-bg: #F0F9FF;
+    --primary-bg: #F0F9FF;
+    --secondary-color: #0C4A6E;
+    --primary-color: #0284C7;
+    /* Typography scale */
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-base: 16px;
+    --font-size-md: 18px;
+    --font-size-lg: 20px;
+    --font-size-xl: 24px;
+    --font-size-2xl: 28px;
+    --font-size-3xl: 36px;
+    --font-size-4xl: 48px;
+
+    /* P-25 Cool Glacier */
+    --color-primary: #0284C7;
+    --color-secondary: #F0F9FF;
+    --color-tertiary: #0C4A6E;
+
+    /* Immutable brand CTA */
+    --color-brand-cta: #e42527;
+    --primary-btn-color: #e42527;
+
+    --color-text-dark: #000;
+    --color-text-body: #333;
+    --color-text-muted: #666;
+    --color-bg-light: #f7f7f7;
+    --color-border: #e4e4e4;
+    --color-white: #fff;
+
+    /* Testimonial pastels — fixed, never theme-tinted */
+    --testimonial-peach-bg: var(--color-secondary);
+    --testimonial-peach-border: #F0DCC8;
+    --testimonial-mint-bg: #EEF8F4;
+    --testimonial-mint-border: #C8E8D8;
+    --testimonial-blue-bg: #EEF4FC;
+    --testimonial-blue-border: #D4E4F5;
+}
+
+/* CTA visibility override */
+.page-container .cta-btn.act-btn {
+    display: inline-block;
+    visibility: visible;
+    opacity: 1;
+    background: var(--primary-btn-color);
+    color: #fff;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.page-container .cta-btn.act-btn:hover {
+    background: var(--primary-btn-color);
+    opacity: 0.92;
+}
+
+.page-container .cta-btn.act-btn:focus,
+.page-container .cta-btn.act-btn:focus-visible,
+.box-icon-section__trigger:focus,
+.box-icon-section__trigger:focus-visible,
+.faq-section__q:focus,
+.faq-section__q:focus-visible,
+a:focus,
+a:focus-visible,
+button:focus,
+button:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.testimonials-section .content-wrap a {
+    color: var(--primary-btn-color);
+    font-family: var(--zf-primary-semibold);
+    text-decoration: none;
+}
+
+.testimonials-section .content-wrap a .arrow {
+    border-color: var(--primary-btn-color);
+}
+
+/* --------------------------------------------------------------------------
+   1. Hero — split-asymmetric
+   -------------------------------------------------------------------------- */
+.banner-section {
+    background-color: var(--color-secondary);
+    background-image:
+        radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--color-primary) 18%, transparent) 0, transparent 42%),
+        linear-gradient(165deg, var(--color-secondary) 0%, #fff 70%);
+    padding: 80px 0 70px;
+    overflow: hidden;
+}
+
+.banner-section__split {
+    display: grid;
+    grid-template-columns: 58% 42%;
+    gap: 40px;
+    align-items: center;
+}
+
+.banner-section__copy h1 {
+    font-size: var(--font-size-4xl);
+}
+
+.banner-section__copy p {
+    max-width: 540px;
+    margin: 0 0 28px;
+}
+
+.banner-section__cta {
+    margin-top: 8px;
+}
+
+.banner-section__media {
+    position: relative;
+    min-height: 360px;
+    border-radius: 4px 4px 4px 48px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-primary) 12%, #fff);
+    box-shadow: -12px 16px 0 color-mix(in srgb, var(--color-tertiary) 14%, transparent);
+}
+
+.banner-section__media::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: var(--color-primary);
+    z-index: 1;
+}
+
+.banner-section__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 360px;
+    object-fit: cover;
+    max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   2. Features — accordion-focus under .box-icon-section
+   -------------------------------------------------------------------------- */
+.box-icon-section {
+    background: var(--color-white);
+}
+
+.box-icon-section__accordion {
+    counter-reset: feature-step;
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.box-icon-section__item {
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-white);
+    overflow: hidden;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.box-icon-section__item.is-open {
+    border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+    background: var(--color-secondary);
+}
+
+.box-icon-section__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--zf-primary-semibold);
+    font-size: var(--font-size-lg);
+    color: var(--color-tertiary);
+    line-height: 1.4;
+}
+
+.box-icon-section__num {
+    counter-increment: feature-step;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--color-primary) 14%, #fff);
+    color: var(--color-primary);
+    font-family: var(--zf-primary-bold);
+    font-size: var(--font-size-md);
+}
+
+.box-icon-section__num::before {
+    content: counter(feature-step, decimal-leading-zero);
+}
+
+.box-icon-section__item.is-open .box-icon-section__num {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.box-icon-section__label {
+    flex: 1;
+}
+
+.box-icon-section__panel {
+    display: none;
+    padding: 0 24px 24px 80px;
+}
+
+.box-icon-section__item.is-open .box-icon-section__panel {
+    display: block;
+}
+
+.box-icon-section__panel-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.box-icon-section__panel-copy p {
+    margin: 0 0 16px;
+}
+
+.box-icon-section__link {
+    font-family: var(--zf-primary-semibold);
+    font-size: var(--font-size-base);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.box-icon-section__link:hover {
+    text-decoration: underline;
+}
+
+.box-icon-section__panel-media {
+    min-height: 220px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-secondary) 80%, #fff);
+}
+
+.box-icon-section__panel-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 220px;
+    object-fit: cover;
+    max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   3–5 + 9. Mid / closing CTA bands
+   -------------------------------------------------------------------------- */
+.pre-banner-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.pre-banner-section.mid-cta {
+    background: var(--color-white);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.pre-banner-section.mid-cta-2 {
+    background-color: color-mix(in srgb, var(--color-primary) 10%, var(--color-secondary));
+    background-image:
+        radial-gradient(circle at 20% 40%, color-mix(in srgb, var(--color-primary) 20%, transparent) 0, transparent 50%),
+        radial-gradient(circle at 85% 60%, color-mix(in srgb, var(--color-tertiary) 12%, transparent) 0, transparent 45%);
+    padding: 70px 0;
+}
+
+.pre-banner-section__inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* EB-04 Soft theme color wash — closing */
+.pre-banner-section#conclusion,
+.pre-banner-section.bottom-section {
+    background-color: #eef5ff;
+    background-image:
+        radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--color-primary) 22%, transparent) 0, transparent 45%),
+        radial-gradient(circle at 90% 80%, color-mix(in srgb, var(--color-secondary) 18%, transparent) 0, transparent 50%);
+    padding: 90px 0;
+    text-align: center;
+    color: var(--color-text-dark);
+}
+
+/* --------------------------------------------------------------------------
+   4. Audience — comparison-columns
+   -------------------------------------------------------------------------- */
+.comparison-container {
+    background: var(--color-secondary);
+}
+
+.comparison-container__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 36px;
+    align-items: stretch;
+}
+
+.comparison-container__col {
+    background: var(--color-white);
+    border-radius: 16px;
+    padding: 32px 28px;
+    border-top: 5px solid var(--color-primary);
+    box-shadow: 0 8px 28px rgba(12, 74, 110, 0.06);
+}
+
+.comparison-container__col--ent {
+    border-top-color: var(--color-tertiary);
+}
+
+.comparison-container__col h3 {
+    font-size: var(--font-size-xl);
+    margin-bottom: 16px;
+}
+
+.comparison-container__col ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.comparison-container__col li {
+    margin-bottom: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Use cases — mosaic-cards
+   -------------------------------------------------------------------------- */
+.dashboard-wrapper {
+    background: var(--color-white);
+}
+
+.dashboard-wrapper__mosaic {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 36px;
+}
+
+.dashboard-wrapper__card {
+    background: var(--color-secondary);
+    border-radius: 14px;
+    padding: 28px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+    min-height: 280px;
+}
+
+.dashboard-wrapper__card--wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 12px 28px;
+    min-height: 300px;
+}
+
+.dashboard-wrapper__card--wide h3 {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.dashboard-wrapper__card--wide p {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+}
+
+.dashboard-wrapper__card--wide .dashboard-wrapper__sample {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+}
+
+.dashboard-wrapper__card--wide img {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    max-width: 100%;
+}
+
+.dashboard-wrapper__card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: auto;
+    max-width: 100%;
+}
+
+.dashboard-wrapper__sample {
+    font-family: var(--zf-primary-semibold);
+    font-size: var(--font-size-base);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.dashboard-wrapper__sample:hover {
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   7. Testimonials header
+   -------------------------------------------------------------------------- */
+.testimonials-section {
+    padding: 70px 0 40px;
+    background: var(--color-white);
+}
+
+.testimonials-section .content-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.testimonials-section .content-wrap h2 {
+    text-align: left;
+    margin: 0;
+}
+
+.testimonials-section .content-wrap a .arrow {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid;
+    border-right: 2px solid;
+    transform: rotate(45deg);
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+/* Injected card pastel lock */
+.zwc-nav-box:nth-child(1),
+.zwc-nav-box:nth-child(4) {
+    background-color: var(--testimonial-peach-bg);
+    border-color: var(--testimonial-peach-border);
+}
+
+.zwc-nav-box:nth-child(2),
+.zwc-nav-box:nth-child(5) {
+    background-color: var(--testimonial-mint-bg);
+    border-color: var(--testimonial-mint-border);
+}
+
+.zwc-nav-box:nth-child(3),
+.zwc-nav-box:nth-child(6) {
+    background-color: var(--testimonial-blue-bg);
+    border-color: var(--testimonial-blue-border);
+}
+
+.zwc-nav-box:nth-child(1) .descriptions-wrapper,
+.zwc-nav-box:nth-child(4) .descriptions-wrapper {
+    background-color: rgba(240, 220, 200, 0.45);
+    border: 1px solid rgba(240, 220, 200, 0.45);
+}
+
+.zwc-nav-box:nth-child(2) .descriptions-wrapper,
+.zwc-nav-box:nth-child(5) .descriptions-wrapper {
+    background-color: rgba(200, 232, 216, 0.45);
+    border: 1px solid rgba(200, 232, 216, 0.45);
+}
+
+.zwc-nav-box:nth-child(3) .descriptions-wrapper,
+.zwc-nav-box:nth-child(6) .descriptions-wrapper {
+    background-color: rgba(212, 228, 245, 0.45);
+    border: 1px solid rgba(212, 228, 245, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   8. Ratings placeholder
+   -------------------------------------------------------------------------- */
+.reported-section {
+    background: var(--color-secondary);
+    padding-top: 50px;
+    padding-bottom: 70px;
+}
+
+.reported-section__note {
+    color: var(--color-text-muted);
+    margin: 0 0 28px;
+}
+
+.reported-section__row {
+    min-height: 120px;
+}
+
+.reported-section__row img {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    min-height: 120px;
+    object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   10. FAQ — accordion-focus
+   -------------------------------------------------------------------------- */
+.faq-section {
+    background: var(--color-white);
+}
+
+.faq-section__list {
+    max-width: 860px;
+    margin: 36px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.faq-section__item {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.faq-section__q {
+    width: 100%;
+    text-align: left;
+    padding: 18px 40px 18px 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: var(--zf-primary-semibold);
+    font-size: var(--font-size-md);
+    color: var(--color-tertiary);
+    line-height: 1.4;
+    position: relative;
+}
+
+.faq-section__q::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--zf-primary-bold);
+    color: var(--color-primary);
+    font-size: var(--font-size-xl);
+}
+
+.faq-section__item.is-open .faq-section__q::after {
+    content: "–";
+}
+
+.faq-section__a {
+    display: none;
+    padding: 0 0 20px;
+}
+
+.faq-section__item.is-open .faq-section__a {
+    display: block;
+}
+
+.faq-section__a ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+
+.faq-section__a li {
+    margin-bottom: 6px;
+}
+
+/* ★ Trusted Brands isolation (when inject lands after hero) */
+.za-brandsCounts .trust-icon,
+.za-brandsCounts .tb-track {
+    margin: 0 !important;
+}
+
+.za-brandsCounts .marquee-wrapper {
+    overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Breakpoints — 1240 · 1080 · 991 · 767 · 565 · 480 · 350
+   -------------------------------------------------------------------------- */
+@media (max-width: 1240px) {
+    .banner-section__split {
+        gap: 28px;
+    }
+
+    .box-icon-section__panel {
+        padding-left: 24px;
+    }
+}
+
+@media (max-width: 1080px) {
+    .banner-section__split {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard-wrapper__card--wide {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 991px) {
+    .page-container h1 {
+        font-size: 36px;
+    }
+
+    .page-container h2 {
+        font-size: 26px;
+    }
+
+    .page-container h3 {
+        font-size: 18px;
+    }
+
+    .page-container p,
+    .page-container li {
+        font-size: 15px;
+    }
+
+    .title-desc {
+        font-size: 17px;
+    }
+
+    .banner-section__split {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-section__media {
+        min-height: 280px;
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    .box-icon-section__panel-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-container__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-wrapper__card--wide {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .dashboard-wrapper__card--wide h3,
+    .dashboard-wrapper__card--wide p,
+    .dashboard-wrapper__card--wide .dashboard-wrapper__sample,
+    .dashboard-wrapper__card--wide img {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 767px) {
+    .page-container h1 {
+        font-size: 30px;
+    }
+
+    .page-container h2 {
+        font-size: 22px;
+    }
+
+    .page-container h3 {
+        font-size: 17px;
+    }
+
+    .p-90 {
+        padding: 65px 0;
+    }
+
+    .banner-section {
+        padding: 50px 0 40px;
+    }
+
+    .box-icon-section__trigger {
+        font-size: var(--font-size-md);
+        padding: 16px 18px;
+    }
+
+    .dashboard-wrapper__mosaic {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-wrapper__card--wide {
+        grid-column: auto;
+    }
+
+    .testimonials-section .content-wrap {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .testimonials-section .content-wrap h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 565px) {
+    .p-90 {
+        padding: 40px 0;
+    }
+
+    .comparison-container__col {
+        padding: 24px 20px;
+    }
+
+    .box-icon-section__num {
+        width: 34px;
+        height: 34px;
+        font-size: var(--font-size-sm);
+    }
+
+    .pre-banner-section#conclusion,
+    .pre-banner-section.bottom-section,
+    .pre-banner-section.mid-cta-2 {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-container h1 {
+        font-size: 26px;
+    }
+
+    .banner-section__media {
+        min-height: 220px;
+        border-radius: 4px 4px 4px 24px;
+    }
+
+    .banner-section__media img {
+        min-height: 220px;
+    }
+
+    .box-icon-section__trigger {
+        gap: 12px;
+        font-size: var(--font-size-base);
+    }
+
+    .faq-section__q {
+        font-size: var(--font-size-base);
+        padding-right: 32px;
+    }
+}
+
+@media (max-width: 350px) {
+    .page-container h1 {
+        font-size: 24px;
+    }
+
+    .page-container h2 {
+        font-size: 20px;
+    }
+
+    .box-icon-section__panel {
+        padding: 0 16px 16px;
+    }
+
+    .dashboard-wrapper__card {
+        padding: 20px 16px 16px;
+        min-height: 0;
+    }
+}

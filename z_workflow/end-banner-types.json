@@ -150,6 +150,7 @@
     "firebird-db-landing": ["EB-07", "EB-02", "EB-04", "EB-01"],
     "app-connector-landing": ["EB-04", "EB-02", "EB-07", "EB-01"],
     "mobile-apps-landing": ["EB-02", "EB-04", "EB-07", "EB-01"],
+    "reporting-software-landing": ["EB-05", "EB-02", "EB-04", "EB-07"],
     "integration-campaign": ["EB-03", "EB-05", "EB-01"],
     "_default": ["EB-02", "EB-04", "EB-07", "EB-08", "EB-06", "EB-01", "EB-03", "EB-05"]
   }

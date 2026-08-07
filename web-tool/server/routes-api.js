@@ -6,7 +6,7 @@ import { requireAuth } from './auth-zoho.js';
 import { Runs, RunEvents, Revisions, Approvals } from './store.js';
 import { subscribe } from './sse.js';
 import { startRun, reviseRun, startRunFromDocx } from './orchestrator.js';
-import { parseMultipart } from './multipart.js';
+import { parseMultipart, parseMultipartMulti } from './multipart.js';
 import { extractDocx } from '../../z_workflow/scripts/extract-docx.mjs';
 import { createZip } from './zip.js';
 import { buildDownloadEntries, rewriteSitesUrls } from './download-package.js';
@@ -44,6 +44,87 @@ function resolveCodeFile(run, fileName) {
   const target = path.normalize(path.join(dir, fileName));
   if (!target.startsWith(dir)) return null;
   return target;
+}
+
+const REVISE_IMAGE_MIMES = new Set([
+  'image/png',
+  'image/jpeg',
+  'image/jpg',
+  'image/webp',
+  'image/gif'
+]);
+const REVISE_IMAGE_MAX = 5;
+const REVISE_IMAGE_MAX_BYTES = 8_000_000; // per image
+
+function reviseRefsDir(runId) {
+  return path.join(config.dataDir, 'revise-refs', runId);
+}
+
+function extForMime(mimetype, originalname) {
+  const fromName = path.extname(originalname || '').toLowerCase();
+  if (/\.(png|jpe?g|webp|gif)$/i.test(fromName)) return fromName.replace(/jpeg/i, 'jpg');
+  if (mimetype === 'image/png') return '.png';
+  if (mimetype === 'image/webp') return '.webp';
+  if (mimetype === 'image/gif') return '.gif';
+  return '.jpg';
+}
+
+function normalizeMime(mimetype, originalname) {
+  const m = String(mimetype || '').toLowerCase();
+  if (REVISE_IMAGE_MIMES.has(m)) return m === 'image/jpg' ? 'image/jpeg' : m;
+  const ext = path.extname(originalname || '').toLowerCase();
+  if (ext === '.png') return 'image/png';
+  if (ext === '.webp') return 'image/webp';
+  if (ext === '.gif') return 'image/gif';
+  if (ext === '.jpg' || ext === '.jpeg') return 'image/jpeg';
+  return null;
+}
+
+/**
+ * Persist revise reference images under web-tool/data/revise-refs/{runId}/.
+ * @returns {{ image_refs: object[], error?: string }}
+ */
+function saveReviseImages(run, round, files) {
+  const imageFiles = (files || []).filter((f) =>
+    /^(images?|reference|file)$/i.test(f.fieldname || '') || normalizeMime(f.mimetype, f.originalname)
+  );
+  if (!imageFiles.length) return { image_refs: [] };
+  if (imageFiles.length > REVISE_IMAGE_MAX) {
+    return { image_refs: [], error: `At most ${REVISE_IMAGE_MAX} reference images are allowed.` };
+  }
+
+  const dir = reviseRefsDir(run.id);
+  fs.mkdirSync(dir, { recursive: true });
+  const image_refs = [];
+
+  for (let i = 0; i < imageFiles.length; i++) {
+    const f = imageFiles[i];
+    const mime = normalizeMime(f.mimetype, f.originalname);
+    if (!mime) {
+      return { image_refs: [], error: `Unsupported image type: ${f.originalname || f.mimetype}` };
+    }
+    if (!f.buffer?.length) {
+      return { image_refs: [], error: 'Empty image upload.' };
+    }
+    if (f.buffer.length > REVISE_IMAGE_MAX_BYTES) {
+      return { image_refs: [], error: `Image "${f.originalname}" exceeds 8 MB limit.` };
+    }
+    const filename = `r${round}-${i + 1}${extForMime(mime, f.originalname)}`;
+    const abs = path.join(dir, filename);
+    fs.writeFileSync(abs, f.buffer);
+    const rel_path = path
+      .relative(config.pipelineRoot, abs)
+      .split(path.sep)
+      .join('/');
+    image_refs.push({
+      filename,
+      originalname: f.originalname || filename,
+      mimetype: mime,
+      rel_path,
+      url: `/api/runs/${run.id}/revise-refs/${encodeURIComponent(filename)}`
+    });
+  }
+  return { image_refs };
 }
 
 export function registerApiRoutes(app) {
@@ -387,32 +468,119 @@ export function registerApiRoutes(app) {
     res.send(zip);
   });
 
-  // ── Revise (general or section) ──────────────────────────────
-  api.post('/runs/:id/revise', (req, res) => {
+  // ── Revise reference images (auth'd preview) ─────────────────
+  api.get('/runs/:id/revise-refs/:filename', (req, res) => {
+    const run = Runs.get(req.params.id);
+    if (!ownsRun(req, run)) return res.status(404).json({ error: 'not_found' });
+    const safe = path.basename(String(req.params.filename || ''));
+    if (!safe || safe !== req.params.filename) {
+      return res.status(400).json({ error: 'invalid_filename' });
+    }
+    const dir = reviseRefsDir(run.id);
+    const target = path.resolve(dir, safe);
+    const rel = path.relative(path.resolve(dir), target);
+    if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
+      return res.status(400).json({ error: 'invalid_path' });
+    }
+    if (!fs.existsSync(target)) return res.status(404).json({ error: 'not_found' });
+    const ext = path.extname(safe).toLowerCase();
+    const type =
+      ext === '.png' ? 'image/png'
+        : ext === '.webp' ? 'image/webp'
+          : ext === '.gif' ? 'image/gif'
+            : 'image/jpeg';
+    res.setHeader('Cache-Control', 'private, max-age=3600');
+    res.type(type).sendFile(target);
+  });
+
+  // ── Revise (general or section) — optional image references ──
+  // Accepts application/json OR multipart/form-data (fields + images[]).
+  api.post('/runs/:id/revise', async (req, res) => {
     const run = Runs.get(req.params.id);
     if (!ownsRun(req, run)) return res.status(404).json({ error: 'not_found' });
     if (!['awaiting_review', 'approved'].includes(run.status)) {
       return res.status(409).json({ error: 'not_reviseable', status: run.status });
     }
-    const { scope, section_name, instruction } = req.body || {};
-    if (!['general', 'section'].includes(scope)) {
-      return res.status(400).json({ error: 'invalid_scope' });
+
+    try {
+      const isMultipart = /multipart\/form-data/i.test(req.headers['content-type'] || '');
+      let scope;
+      let section_name = null;
+      let instruction = '';
+      let files = [];
+
+      if (isMultipart) {
+        const parsed = await parseMultipartMulti(req, { maxBytes: 45_000_000 });
+        scope = parsed.fields.scope;
+        section_name = parsed.fields.section_name || null;
+        instruction = parsed.fields.instruction || '';
+        files = parsed.files || [];
+      } else {
+        scope = req.body?.scope;
+        section_name = req.body?.section_name || null;
+        instruction = req.body?.instruction || '';
+        // Optional JSON base64 images: [{ name, mime, data }]
+        const rawImages = Array.isArray(req.body?.images) ? req.body.images : [];
+        for (const img of rawImages) {
+          if (!img?.data) continue;
+          const b64 = String(img.data).replace(/^data:image\/\w+;base64,/, '');
+          files.push({
+            fieldname: 'images',
+            originalname: img.name || 'reference.png',
+            mimetype: img.mime || 'image/png',
+            buffer: Buffer.from(b64, 'base64')
+          });
+        }
+      }
+
+      if (!['general', 'section'].includes(scope)) {
+        return res.status(400).json({ error: 'invalid_scope' });
+      }
+      if (scope === 'section' && !section_name) {
+        return res.status(400).json({ error: 'section_name_required' });
+      }
+
+      const trimmed = String(instruction || '').trim();
+      if (!trimmed && !files.length) {
+        return res.status(400).json({
+          error: 'instruction_required',
+          message: 'Add a revise instruction and/or attach a reference image.'
+        });
+      }
+
+      const round = (run.revise_rounds || 0) + 1;
+      const saved = saveReviseImages(run, round, files);
+      if (saved.error) {
+        return res.status(400).json({ error: 'invalid_image', message: saved.error });
+      }
+
+      const finalInstruction = trimmed ||
+        'Match the attached visual reference image(s). Apply the layout, spacing, and visual treatment shown.';
+
+      const revision = Revisions.create({
+        run_id: run.id,
+        round,
+        scope,
+        section_name: scope === 'section' ? section_name : null,
+        instruction: finalInstruction,
+        image_refs: saved.image_refs
+      });
+      RunEvents.append(run.id, 'system', 'revise_requested', revision);
+      setImmediate(() => reviseRun(run.id, revision));
+      res.status(202).json({ ok: true, revision });
+    } catch (e) {
+      if (e.message?.includes('boundary') || e.message?.includes('multipart')) {
+        return res.status(400).json({
+          error: 'bad_upload',
+          message: 'Expected multipart/form-data or JSON for revise.'
+        });
+      }
+      if (e.message?.includes('exceeds')) {
+        return res.status(413).json({ error: 'too_large', message: e.message });
+      }
+      console.error('Revise error:', e);
+      res.status(500).json({ error: 'revise_failed', message: e.message });
     }
-    if (scope === 'section' && !section_name) {
-      return res.status(400).json({ error: 'section_name_required' });
-    }
-    if (!instruction || !instruction.trim()) {
-      return res.status(400).json({ error: 'instruction_required' });
-    }
-    const round = (run.revise_rounds || 0) + 1;
-    const revision = Revisions.create({
-      run_id: run.id, round, scope,
-      section_name: scope === 'section' ? section_name : null,
-      instruction: instruction.trim()
-    });
-    RunEvents.append(run.id, 'system', 'revise_requested', revision);
-    setImmediate(() => reviseRun(run.id, revision));
-    res.status(202).json({ ok: true, revision });
   });
 
   app.use('/api', api);

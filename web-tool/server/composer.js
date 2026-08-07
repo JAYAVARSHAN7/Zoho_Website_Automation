@@ -40,7 +40,7 @@ function compositeUsesDashboardZigzag(composite) {
 }
 
 /** Build the exact instruction the agent must follow (mirrors the workflow). */
-export function buildComposerPrompt({ slug, briefFile, revise, archetype, composite, trustedBrands, reportSlider, endBanner, palette }) {
+export function buildComposerPrompt({ slug, briefFile, revise, archetype, composite, trustedBrands, reportSlider, endBanner, palette, structureMode }) {
   const base = [
     'You are the Zoho Web Page Builder agent operating inside the Web-pages repo.',
     'Follow z_workflow/AGENT-PROJECT-WORKFLOW.md (Phases 1, 2, 6), z_workflow/Rulesbook.md,',
@@ -217,6 +217,7 @@ export function buildComposerPrompt({ slug, briefFile, revise, archetype, compos
   const isDatabaseConnector = archetype === 'database-connector-landing';
   const isAppConnector = archetype === 'app-connector-landing';
   const isMobileApps = archetype === 'mobile-apps-landing';
+  const isWhiteLabelReporting = archetype === 'white-label-reporting-landing';
   const needsDashboardZigzag =
     !isSpreadsheetLanding &&
     !isWhatIsBiGuide &&
@@ -224,7 +225,36 @@ export function buildComposerPrompt({ slug, briefFile, revise, archetype, compos
     !isDatabaseConnector &&
     !isAppConnector &&
     !isMobileApps &&
+    !isWhiteLabelReporting &&
     (DASHBOARD_ZIGZAG_ARCHETYPES.has(archetype) || compositeUsesDashboardZigzag(composite));
+
+  if (isWhiteLabelReporting) {
+    base.push('');
+    base.push('WHITE-LABEL REPORTING LANDING (mandatory — GOLD STANDARD compose path):');
+    base.push('Gold live: https://www.zoho.com/analytics/white-label-reporting-tool.html');
+    base.push('Gold CSS: https://www.zohowebstatic.com/sites/zweb/css/translation/analytics/30805.css');
+    base.push('Gold CSS snippet (COPY wholesale into style.css): z_workflow/gold-snippets/white-label-reporting-layout.css');
+    base.push('Compose brief sections + REQUIRED Components sticky. Skip webinar unless brief includes it.');
+    base.push('Live / brief BEM order:');
+    base.push('  1) .za-banner-section — dark #1a1a1a · h1 with <span class="gradient-text">White Label Reporting Tool</span> …');
+    base.push('     CTAs: Book my Demo (.cta-btn.act-btn / .book-btn) + Get a Price Quote (.call-btn / .cal-btn-secondary)');
+    base.push('  2) .za-brandsCounts — ★ Trusted Brands inject after hero (compose path)');
+    base.push('  3) .za-insights-section — Key features: card1 Connect · card2 Pre-built · card3 ul×3 (Domain / Create / No-Code)');
+    base.push('     ❌ NEVER five equal insight cards — live packs last three into one row');
+    base.push('  4) .sticky-section — REQUIRED "Components of white label reporting" · .each-box-fort > .scroll-card.card1–4');
+    base.push('     Cards: White label dashboards · Dynamic reports · Visualization builder · White label mobile apps');
+    base.push('     Each: .left-wrapper (h3+p) + .right-wrapper (img prezohoweb + TODO) — dark sticky stack with dashboard imagery');
+    base.push('     ❌ NEVER put How-to-build steps in .sticky-section');
+    base.push('  5) .how-it-works-section — How to Build… · .hiw-timeline .hiw-step×6 (odd right-text / even left-text)');
+    base.push('  6) .bvb-section — Build vs Buy · .bvb-acc-item×3 (Build In-House / Buy / Hybrid) + .bvb-img panel');
+    base.push('  7) .why-wlr-section — Why should businesses… · dark .wlr-grid .wlr-item×4 (01–04 gradient nums)');
+    base.push('     ❌ NEVER .box-icon-section / peach benefit cards for this block');
+    base.push('  8) .za-bottom-section#conclusion — dark closing · Book my Demo + Get a Price Quote');
+    base.push('     ❌ NEVER soft peach .pre-banner-section / end-banner-pool for white-label closing');
+    base.push('  9) .faq-section — .z-accordian ×N from brief (no invented FAQs)');
+    base.push('JS: sticky scroll-cards stay position:sticky · hiw IntersectionObserver → .hiw-visible · bvb accordion + image swap · FAQ toggle');
+    base.push('Images: https://prezohoweb.zoho.com/ + <!-- TODO: replace with final asset --> on every img.');
+  }
 
   if (isBiSoftwareLanding) {
     base.push('');
@@ -589,6 +619,7 @@ export function buildComposerPrompt({ slug, briefFile, revise, archetype, compos
       base.push('REVISE (general): apply this change across the page, rewriting only affected file(s).');
     }
     base.push(`REVISE instruction: ${revise.instruction}`);
+    appendReviseImageRefs(base, revise);
     base.push('Do not re-run Phase 0. Keep all other sections unchanged.');
   }
   return base.join('\n');
@@ -652,9 +683,32 @@ export function buildCloneFillPrompt({ slug, briefFile, revise, archetype, compo
       base.push('REVISE (general): apply this change; keep cloned structure/images.');
     }
     base.push(`REVISE instruction: ${revise.instruction}`);
+    appendReviseImageRefs(base, revise);
   }
 
   return base.join('\n');
+}
+
+/** Tell the agent to Read attached screenshots as visual change references. */
+function appendReviseImageRefs(base, revise) {
+  const refs = Array.isArray(revise?.image_refs) ? revise.image_refs.filter((r) => r?.rel_path) : [];
+  if (!refs.length) return;
+  base.push('');
+  base.push('REVISE visual references (REQUIRED):');
+  base.push('The user attached screenshot(s) showing the desired look / change.');
+  base.push('You MUST open each file with the Read tool (images are supported) before editing, then match layout, spacing, hierarchy, and visual treatment from the image(s).');
+  base.push('Do not invent a different pattern when the image clearly shows one.');
+  refs.forEach((r, i) => {
+    const label = r.originalname ? ` (${r.originalname})` : '';
+    base.push(`  ${i + 1}. ${r.rel_path}${label}`);
+  });
+  base.push('<image_files>');
+  base.push('The following images were provided by the user and saved to the workspace for future use:');
+  refs.forEach((r, i) => {
+    base.push(`${i + 1}. ${r.rel_path}`);
+  });
+  base.push('These images can be copied for use in other locations.');
+  base.push('</image_files>');
 }
 
 /**
@@ -696,16 +750,29 @@ export function runCloneFill({ slug, briefFile, revise, archetype, composite, cl
  * Run the external composer command.
  * @returns {Promise<{ok:boolean, reason?:string, manual?:boolean}>}
  */
-export function runComposer({ slug, briefFile, revise, archetype, composite, trustedBrands, reportSlider, endBanner, palette, onLog }) {
+export function runComposer({ slug, briefFile, revise, archetype, composite, trustedBrands, reportSlider, endBanner, palette, structureMode, onLog }) {
   return new Promise((resolve) => {
-    const prompt = buildComposerPrompt({ slug, briefFile, revise, archetype, composite, trustedBrands, reportSlider, endBanner, palette });
+    const prompt = buildComposerPrompt({
+      slug,
+      briefFile,
+      revise,
+      archetype,
+      composite,
+      trustedBrands,
+      reportSlider,
+      endBanner,
+      palette,
+      structureMode
+    });
 
     if (!config.composerSpawn) {
       onLog?.(
         'No COMPOSER_CMD configured. Phase 1/2/6 composition is agent (LLM) work and ' +
           'cannot be performed by a deterministic script.'
       );
-      onLog?.('Build context prepared for a human/agent to compose:');
+      onLog?.(
+        'Build context prepared for a human/agent to compose:'
+      );
       onLog?.(prompt);
       return resolve({
         ok: false,

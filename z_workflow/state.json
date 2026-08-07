@@ -1,30 +1,33 @@
 {
-  "run_id": "run_D6EcegRIqU9A",
-  "page_slug": "financial-dashboard-examples-4",
-  "writer_url": "https://writer.zoho.in/writer/open/kksoa797d44a0002b402fb1f6e59e359621fd",
+  "run_id": "run_igdBW0ZyqDH1",
+  "page_slug": "testing-19",
+  "writer_url": "https://writer.zoho.in/writer/open/qqpdy3997422f71654b0a84c1715933337c61",
+  "template_id": null,
+  "trusted_brands": true,
+  "report_slider": true,
   "writer_brief": {
-    "raw_content_file": "z_workflow/briefs/financial-dashboard-examples-4.txt",
-    "page_title": "Financial dashboard examples",
-    "page_type": "agency-landing",
+    "raw_content_file": "z_workflow/briefs/testing-19.txt",
+    "page_title": "Sales dashboard examples - Landing page",
+    "page_type": "product-landing",
     "product_name": "Zoho Analytics",
     "archetype": "dashboard-examples-landing-sales",
     "sections_required": [
       "hero",
-      "intro",
       "content-blocks",
-      "benefits",
-      "comparison",
-      "cta",
+      "mid-cta",
+      "features",
+      "steps",
+      "closing",
       "faq"
     ],
-    "capability_count": 5,
+    "capability_count": 8,
     "feature_card_count": 6,
-    "benefit_card_count": 3,
-    "faq_count": 7,
-    "char_count": 8074,
+    "benefit_card_count": 0,
+    "faq_count": 5,
+    "char_count": 6991,
     "source": "writer_api",
-    "source_url": "https://writer.zoho.in/writer/open/kksoa797d44a0002b402fb1f6e59e359621fd",
-    "notes": "ppc-agency-client-dashboard · banner → intro → zigzag×5 → icon-border×3 → integrations×6 → cta-intro → pre-banner EB-01 → faq×7 · P-23 Triadic Jewel · CTA Book a free demo",
+    "source_url": "https://writer.zoho.in/writer/open/qqpdy3997422f71654b0a84c1715933337c61",
+    "notes": "dashboard-examples-landing-sales · P-15 Berry Analogous · TB inject · Report Slider slot · zigzag×8 · CRM×6 · steps×4 · EB-02 · FAQ×5",
     "inventory": {
       "step_count": 4,
       "step_numbers": [
@@ -33,20 +36,20 @@
         3,
         4
       ],
-      "faq_count": 8,
+      "faq_count": 5,
       "page_markers": [],
       "image_placeholder_count": 0,
       "has_testimonials_heading": false,
       "has_see_all_testimonials": false,
       "has_dresner": false,
-      "has_how_it_works": false,
+      "has_how_it_works": true,
       "rating_platforms": [],
-      "char_count": 9890,
-      "example_row_count": 0,
+      "char_count": 6991,
+      "example_row_count": 8,
       "example_row_missing": [],
       "impl_step_count": 4,
       "impl_step_missing": [],
-      "feature_block_count": 0,
+      "feature_block_count": 6,
       "feature_block_missing": [],
       "persona_block_count": 0,
       "persona_block_missing": [],
@@ -55,309 +58,291 @@
       "customer_story_count": 0,
       "customer_story_missing": []
     },
-    "writer_skeleton": [
-      "Hero — Explore 50+ Sales Dashboard Examples & Templates + Explore Examples CTA",
-      "Trusted Brands — live .za-brandsCounts logo marquee + 22K/4M counts (clone hydrates logos; inject stays OFF)",
-      "Sales Dashboard Examples by Type — zigzag dashboard rows ×N from brief",
-      "Create these dashboards in one-click — Build Sales Dashboards Now",
-      "Connect popular CRMs you already use — integration cards ×N",
-      "How to create sales dashboards — STEP 1–4",
-      "Recognition / testimonials placeholders (keep live bands if present)",
-      "Closing CTA — Ready to build + START FOR FREE",
-      "Frequently asked questions ×N from brief"
-    ]
+    "writer_skeleton": null
   },
   "similarity": {
-    "structure_mode": "clone_webtemplate",
+    "structure_mode": "compose",
     "archetype": "dashboard-examples-landing-sales",
     "archetype_forced": true,
-    "primary_source": "webtemplate/dashboard-examples-sales",
+    "primary_source": "Executive-Dashboards",
     "source_map": [
       {
         "brief_section": "hero",
         "section": "hero",
         "class": "banner-section",
-        "best": "Executive-Dashboards",
+        "source_folder": "Executive-Dashboards",
         "source_type": "reference",
-        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
-        "layout": null,
-        "banner_slot": "hero",
-        "bg_treatment": "gradient-hero",
+        "layout_intent": "split text left, image right",
+        "layout": "split-asymmetric",
         "order": 1,
-        "pattern_notes": null
+        "banner_slot": "hero",
+        "cta": "Explore Examples",
+        "pattern_notes": "H-07 berry secondary wash + primary/tertiary radials"
       },
       {
         "brief_section": "content-blocks",
         "section": "content-blocks",
         "class": "dashboard-wrapper",
-        "best": "Executive-Dashboards",
+        "source_folder": "output/testing-3",
         "source_type": "reference",
-        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
+        "layout_intent": "zigzag",
         "layout": "zigzag",
-        "banner_slot": null,
-        "bg_treatment": null,
         "order": 2,
-        "pattern_notes": null
+        "repeat_count": 8,
+        "pattern_notes": "55% rectangle panels · no clip-path · data-onscroll + zwe-om"
       },
       {
-        "brief_section": "cta",
-        "section": "cta",
+        "brief_section": "mid-cta",
+        "section": "mid-cta",
         "class": "pre-banner-section",
-        "best": "Executive-Dashboards",
+        "source_folder": "Executive-Dashboards",
         "source_type": "reference",
-        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
-        "layout": null,
+        "layout_intent": "stack-centered",
+        "layout": "stack-centered",
+        "order": 3,
         "banner_slot": "mid-cta",
         "bg_treatment": "bg-white",
-        "order": 3,
-        "pattern_notes": "Add class bg-white — flat white band; NOT same bg as hero or closing"
+        "id": "one-click-cta",
+        "cta": "Build Sales Dashboards Now",
+        "pattern_notes": "Add class bg-white — flat white band"
       },
       {
         "brief_section": "features",
         "section": "features",
         "class": "box-icon-section",
-        "best": "sales-dashboard-examples",
+        "source_folder": "sales-dashboard-examples",
         "source_type": "reference",
-        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
-        "layout": null,
-        "banner_slot": null,
-        "bg_treatment": null,
+        "layout_intent": "card-grid",
+        "layout": "card-grid",
         "order": 4,
-        "pattern_notes": null
+        "repeat_count": 6,
+        "pattern_notes": "CRM integration cards ×6"
       },
       {
         "brief_section": "steps",
         "section": "steps",
         "class": "steps-section",
-        "best": "Executive-Dashboards",
+        "source_folder": "Executive-Dashboards",
         "source_type": "reference",
-        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
-        "layout": null,
-        "banner_slot": null,
-        "bg_treatment": null,
+        "layout_intent": "tabbed-steps",
+        "layout": "tabbed-steps",
         "order": 5,
-        "pattern_notes": null
+        "repeat_count": 4,
+        "pattern_notes": "STEP 1–4 auto-advance progress"
       },
       {
-        "brief_section": "cta",
-        "section": "cta",
+        "brief_section": "closing",
+        "section": "closing",
         "class": "pre-banner-section",
-        "best": "Marketing-Agencies",
+        "source_folder": "Executive-Dashboards",
         "source_type": "reference",
-        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
-        "layout": null,
-        "banner_slot": "closing-cta",
-        "bg_treatment": "end-banner-pool",
+        "layout_intent": "closing-band",
+        "layout": "closing-band",
         "order": 6,
-        "pattern_notes": "Pick from end-banner-types.json (state.similarity.end_banner) — must differ from hero + mid-cta"
+        "banner_slot": "closing-cta",
+        "id": "conclusion",
+        "cta": "START FOR FREE",
+        "end_banner_id": "EB-02",
+        "bg_treatment": "flat-neutral",
+        "pattern_notes": "EB-02 #f8f9fc + berry palette tint — before FAQ"
       },
       {
         "brief_section": "faq",
         "section": "faq",
         "class": "faq-section",
-        "best": "Executive-Dashboards",
+        "source_folder": "Executive-Dashboards",
         "source_type": "reference",
-        "source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
-        "layout": null,
-        "banner_slot": null,
-        "bg_treatment": null,
+        "layout_intent": "accordion-focus",
+        "layout": "accordion-focus",
         "order": 7,
-        "pattern_notes": null
+        "repeat_count": 5,
+        "pattern_notes": "z-accordianBox ×5 after closing"
       }
     ],
-    "end_banner": null,
-    "webtemplate": {
-      "slug": "dashboard-examples-sales",
-      "url": "https://www.zoho.com/analytics/dashboard-examples/sales.html",
-      "label": "dashboard-examples/sales.html"
+    "end_banner": {
+      "id": "EB-02",
+      "name": "flat-neutral",
+      "label": "Clean flat #f8f9fc",
+      "bg_treatment": "flat-neutral",
+      "html_modifier": "",
+      "text_color": "dark",
+      "reference": "Reference-Site/Executive-Dashboards",
+      "webtemplate_examples": [
+        "https://www.zoho.com/analytics/auto-reporting-tool.html",
+        "https://www.zoho.com/analytics/business-intelligence-reporting-tools.html"
+      ],
+      "css_markers": [
+        "#f8f9fc"
+      ],
+      "css_skeleton": "background: #f8f9fc;\npadding: 90px 0;\ntext-align: center;",
+      "html_note": "",
+      "pool": [
+        "EB-04",
+        "EB-02",
+        "EB-08",
+        "EB-07",
+        "EB-06",
+        "EB-01"
+      ]
     },
-    "clone_source_url": "https://www.zoho.com/analytics/dashboard-examples/sales.html"
+    "webtemplate": null,
+    "clone_source_url": null
   },
   "phase_1": {
-    "status": "skipped_clone",
+    "status": "complete",
+    "palette_id": "P-15",
     "design_tokens": {
-      "--color-primary": "#4F46E5",
-      "--color-secondary": "#F5F3FF",
-      "--color-tertiary": "#059669",
+      "--color-primary": "#C026D3",
+      "--color-secondary": "#FDF4FF",
+      "--color-tertiary": "#86198F",
       "--color-brand-cta": "#e42527",
       "--primary-btn-color": "#e42527",
-      "--primary-color": "#4F46E5",
-      "--secondary-color": "#F5F3FF",
-      "--primary-font-color": "#262626",
-      "--primary-bg": "#F5F3FF",
-      "--teritary-bg": "#F5F3FF",
       "--testimonial-peach-bg": "#FFF4E8",
       "--testimonial-peach-border": "#F0DCC8",
       "--testimonial-mint-bg": "#EEF8F4",
       "--testimonial-mint-border": "#C8E8D8",
       "--testimonial-blue-bg": "#EEF4FC",
       "--testimonial-blue-border": "#D4E4F5",
-      "hero_bg": "#F5F3FF soft wash + primary/tertiary tinted H-03 gradient (≠ closing)",
-      "mid_cta_bg": "none — cta-intro is white/flat; no mid red band",
-      "closing_bg": "EB-01 soft texture + primary/secondary radials (dark text)",
-      "end_banner": "EB-01 soft-texture",
-      "value_band_bg": "#4F46E5",
-      "accent_mid": "#059669",
-      "type_scale": "h1 ~40 · h2 32 · h3 20 · p 16/1.75 · lead 20",
-      "fonts": "var(--zf-primary-bold) / var(--zf-primary-regular) / var(--zf-primary-semibold)",
-      "breakpoints": [
-        1240,
-        1080,
-        991,
-        767,
-        565,
-        480,
-        350
-      ]
+      "hero_bg": "#FDF4FF",
+      "value_band_bg": "#C026D3",
+      "accent_mid": "#86198F",
+      "closing_bg": "#f8f9fc"
     },
-    "team_flavour": "Agency client-dashboard landing: H-03 pastel hero remapped to Triadic Jewel secondary wash, zigzag feature rows, dark icon-border benefits, 3×2 feature grid, EB-01 textured closing; brand CTA red immutable.",
-    "palette_id": null,
-    "palette_name": "Triadic Jewel",
-    "note": "clone_webtemplate — live theme colours retained"
+    "team_flavour": "Sales dashboard examples compose · team BEM zigzag + Puvi · Berry Analogous theme · brand-red CTAs"
   },
   "phase_2": {
     "status": "complete",
     "webpage_blueprint": {
-      "page_slug": "client-dashboard-software",
-      "archetype": "ppc-agency-client-dashboard",
+      "archetype": "dashboard-examples-landing-sales",
       "structure_mode": "compose",
-      "palette_id": "P-23",
-      "end_banner_id": "EB-01",
-      "top_level_sections": [
-        "banner",
-        "agency-intro-section",
-        "dashboard-wrapper",
-        "icon-border-section",
-        "integrations-grid-section",
-        "cta-intro-section",
-        "pre-banner-section",
-        "faq-section"
-      ],
-      "inject_notes": {
-        "trusted_brands": "pipeline injects .za-brandsCounts marquee after hero — do not build",
-        "report_slider": "pipeline injects empty .reported-section before #conclusion — do not build"
-      },
       "sections": [
         {
-          "brief_section": "hero",
-          "source_site": "Marketing-Agencies",
-          "source_section_id": "banner",
-          "source_type": "reference",
-          "repeat_count": 1,
+          "order": 1,
+          "type": "hero",
+          "class": "banner-section",
           "banner_slot": "hero",
-          "bg_treatment": "gradient-hero",
-          "cta": "Book a free demo",
-          "copy": {
-            "h1": "Client dashboard software built for agencies that report to clients",
-            "lead": "Client dashboard software that makes the monthly report a thing of the past. Zoho Analytics helps agencies create dashboards with custom branding, so clients can check their own numbers whenever they want and agencies stop rebuilding the same report by hand every time for every client."
-          }
-        },
-        {
-          "brief_section": "intro",
-          "source_site": "Marketing-Agencies",
-          "source_section_id": "agency-intro-section",
           "source_type": "reference",
-          "repeat_count": 1,
-          "copy": {
-            "h2": "Everything an agency needs to run a client's dashboard from one place",
-            "lead": "You're managing ten clients, each on a different set of platforms, each expecting a report with their name on it. Zoho Analytics is built for that load. Connect every client's tools, build their dashboard once, and let the numbers and the reports take care of themselves."
-          }
-        },
-        {
-          "brief_section": "content-blocks",
           "source_site": "Executive-Dashboards",
-          "source_section_id": "dashboard-wrapper",
-          "source_type": "reference",
-          "css_gold": "output/testing-3",
-          "repeat_count": 5,
-          "layout_style": "zigzag-writer-tables",
-          "adaptation_notes": "5 Writer feature rows · 55% ::before panels · no clip-path · data-onscroll"
-        },
-        {
-          "brief_section": "benefits",
-          "source_site": "Marketing-Agencies",
-          "source_section_id": "icon-border-section",
-          "source_type": "reference",
-          "repeat_count": 3,
-          "copy": {
-            "h2": "Built for the way agencies report to clients",
-            "cards": [
-              "Cross-channel analysis",
-              "White-labeled client dashboards",
-              "Put AI in your clients' hands"
-            ]
-          }
-        },
-        {
-          "brief_section": "comparison",
-          "source_site": "Marketing-Agencies",
-          "source_section_id": "integrations-grid-section",
-          "source_type": "reference",
-          "repeat_count": 6,
-          "copy": {
-            "h2": "What key features to look for in a client dashboard tool?",
-            "lead": "A client dashboard should do two things. It has to make reporting faster for your team, and make your work obvious to the client. When you're comparing tools, these are the features that matter once you're managing more than a handful of accounts."
-          }
-        },
-        {
-          "brief_section": "cta",
-          "source_site": "Marketing-Agencies",
-          "source_section_id": "cta-intro-section",
-          "source_type": "reference",
+          "layout_intent": "split text left, image right",
+          "bg_treatment": "gradient-hero",
+          "cta": "Explore Examples",
           "repeat_count": 1,
-          "copy": {
-            "h2": "Ready to give every client a dashboard they'll actually open?",
-            "lead": "See how Zoho Analytics pulls all your client data into branded, live dashboards, automates the monthly report, and hands clients AI that feels like your own. Book a free demo and we'll show you how agencies are saving 10+ hours a week."
-          }
+          "adaptation_notes": "Berry secondary hero wash; copy from brief only"
         },
         {
-          "brief_section": "cta",
-          "source_site": "Marketing-Agencies",
-          "source_section_id": "pre-banner-section",
+          "order": 2,
+          "type": "brands",
+          "class": "za-brandsCounts",
+          "inject_only": true,
+          "repeat_count": 0,
+          "adaptation_notes": "★ Trusted Brands marquee inject — omit from agent HTML; comment slot after hero"
+        },
+        {
+          "order": 3,
+          "type": "content-blocks",
+          "class": "dashboard-wrapper",
           "source_type": "reference",
+          "source_site": "output/testing-3",
+          "layout_intent": "zigzag",
+          "block_count": 8,
+          "adaptation_notes": "8 dashboard types alternating right/left; secondary panel wash"
+        },
+        {
+          "order": 4,
+          "type": "cta",
+          "class": "pre-banner-section",
+          "id": "one-click-cta",
+          "banner_slot": "mid-cta",
+          "bg_treatment": "bg-white",
+          "cta": "Build Sales Dashboards Now",
+          "layout_intent": "stack-centered",
+          "source_type": "reference",
+          "repeat_count": 1
+        },
+        {
+          "order": 5,
+          "type": "features",
+          "class": "box-icon-section",
+          "source_type": "reference",
+          "source_site": "sales-dashboard-examples",
+          "layout_intent": "card-grid",
+          "block_count": 6,
+          "adaptation_notes": "CRM cards: Zoho CRM, Salesforce, Dynamics, HubSpot, Bigin, Pipedrive"
+        },
+        {
+          "order": 6,
+          "type": "steps",
+          "class": "steps-section",
+          "source_type": "reference",
+          "source_site": "Executive-Dashboards",
+          "layout_intent": "tabbed-steps",
+          "block_count": 4,
+          "adaptation_notes": "STEP 1–4 from brief"
+        },
+        {
+          "order": 7,
+          "type": "ratings",
+          "class": "reported-section",
+          "inject_only": true,
+          "adaptation_notes": "★ Report Slider inject immediately before #conclusion — omit agent .reported-section"
+        },
+        {
+          "order": 8,
+          "type": "cta",
+          "class": "pre-banner-section",
           "id": "conclusion",
           "banner_slot": "closing-cta",
-          "bg_treatment": "texture-closing",
-          "end_banner_id": "EB-01",
-          "cta": "Book a free demo",
-          "copy": {
-            "bullets": [
-              "No commitment required",
-              "30-minute demo",
-              "See it working with your data"
-            ]
-          }
+          "cta": "START FOR FREE",
+          "layout_intent": "closing-band",
+          "end_banner_id": "EB-02",
+          "bg_treatment": "flat-neutral",
+          "source_type": "reference"
         },
         {
-          "brief_section": "faq",
-          "source_site": "Marketing-Agencies",
-          "source_section_id": "faq-section",
-          "child_class": "z-accordian",
-          "repeat_count": 7
+          "order": 9,
+          "type": "faq",
+          "class": "faq-section",
+          "source_type": "reference",
+          "source_site": "Executive-Dashboards",
+          "layout_intent": "accordion-focus",
+          "block_count": 5,
+          "adaptation_notes": "AFTER closing"
         }
       ]
     }
   },
   "phase_6": {
-    "status": "clone_fill_done",
-    "output_dir": "output/financial-dashboard-examples-4",
-    "output_path": "output/financial-dashboard-examples-4/",
-    "revise_rounds": 0,
+    "status": "complete",
+    "output_dir": "output/testing-19",
+    "output_path": "output/testing-19/",
     "approved": false,
-    "pipeline": "clone_webtemplate",
-    "notes": "clone_fill done · finance brief into sales.html clone · hero Finance · zigzag×10 · mid-cta Build Finance Dashboards Now · integrations×9 finance tools · steps×4 · reported/testimonials kept · closing START FOR FREE · faq×8 · live images/TB/RS shells retained · no palette · no prezohoweb swap",
-    "trusted_brands_injected": false,
-    "trusted_brands_variant": null,
-    "clone_fill": true
+    "revise_rounds": 0,
+    "notes": "compose · dashboard-examples-landing-sales · P-15 Berry Analogous · zigzag×8 · CRM×6 · steps×4 · FAQ×5 · TB inject slot · Report Slider slot before #conclusion · EB-02 flat-neutral closing · CTAs: Explore Examples / Build Sales Dashboards Now / START FOR FREE",
+    "pipeline": "compose",
+    "files": [
+      "index.html",
+      "style.css",
+      "script.js"
+    ],
+    "trusted_brands_injected": true,
+    "trusted_brands_variant": "marquee",
+    "report_slider_injected": false
   },
   "build_options": {
-    "trusted_brands": false,
-    "report_slider": false,
-    "end_banner_id": null,
-    "trusted_brands_variant": null,
-    "palette_id": null,
-    "template_id": "dashboard-examples-landing-sales",
-    "structure_mode": "clone_webtemplate",
-    "palette": null
+    "trusted_brands": true,
+    "report_slider": true,
+    "end_banner_id": "EB-02",
+    "trusted_brands_variant": "marquee",
+    "palette_id": "P-15",
+    "template_id": null,
+    "structure_mode": "compose",
+    "palette": {
+      "id": "P-15",
+      "name": "berry-analogous",
+      "label": "Berry Analogous",
+      "primary": "#C026D3",
+      "secondary": "#FDF4FF",
+      "tertiary": "#86198F"
+    }
   }
 }

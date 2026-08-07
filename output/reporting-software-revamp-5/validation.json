@@ -1,0 +1,98 @@
+{
+  "pass": true,
+  "output_dir": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\output\\reporting-software-revamp-5",
+  "slug": "reporting-software-revamp-5",
+  "archetype": "reporting-software-landing",
+  "inventory": {
+    "example_row": 0,
+    "impl_step": 0,
+    "feature_block": 0,
+    "persona_block": 0,
+    "benefit_block": 0,
+    "za_inner_testimonials": 0,
+    "z_accordian_box": 11,
+    "cont_sec": 0,
+    "banner": 6,
+    "tabsection": 0,
+    "faq_section": 1,
+    "cta_button_count": 6,
+    "cta_texts": [
+      "START NOW",
+      "Learn more about integration",
+      "View all connectors",
+      "Try Zoho Analytics for free",
+      "Access Zoho Analytics",
+      "Start your free trial"
+    ],
+    "h1_count": 1,
+    "has_page_container": true,
+    "has_nav_placeholder": true,
+    "has_footer_placeholder": true,
+    "has_zoho_placeholder": true,
+    "has_placehold_co": false,
+    "has_local_assets": false,
+    "has_cta_visibility_override": true,
+    "has_brand_cta_token": true,
+    "pre_banner_section": 3,
+    "has_pre_banner_background": true
+  },
+  "brief_inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 12,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 13953,
+    "example_row_count": 0,
+    "example_row_missing": [],
+    "impl_step_count": 0,
+    "impl_step_missing": [],
+    "feature_block_count": 0,
+    "feature_block_missing": [],
+    "persona_block_count": 0,
+    "persona_block_missing": [],
+    "benefit_block_count": 0,
+    "benefit_block_missing": [],
+    "customer_story_count": 0,
+    "customer_story_missing": []
+  },
+  "banner_audit": {
+    "hero_bg_fingerprint": null,
+    "closing_bg_fingerprint": null,
+    "mid_white_bg_fingerprint": "background:#fff",
+    "slots": [
+      {
+        "type": "hero",
+        "class": "header-section",
+        "banner_slot": "hero",
+        "bg_treatment": "header-hero"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner-section",
+        "banner_slot": "mid-cta",
+        "bg_treatment": "bg-white or soft wash"
+      },
+      {
+        "type": "cta",
+        "class": "pre-banner-section",
+        "banner_slot": "mid-cta-2",
+        "bg_treatment": "soft theme wash"
+      },
+      {
+        "type": "cta",
+        "class": "bottom-section",
+        "banner_slot": "closing-cta",
+        "id": "conclusion"
+      }
+    ]
+  },
+  "errors": [],
+  "warnings": [],
+  "validated_at": "2026-08-06T10:26:43.764Z"
+}

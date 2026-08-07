@@ -137,7 +137,7 @@ Print match results and source map. Wait one cycle for user **OVERRIDE** or auto
 > **Do not clone whole reference pages.** Each build is a fresh composition from the writer's doc.
 > Similarity matching picks section patterns and design flavour — not a page to copy wholesale.
 
-Set `similarity.structure_mode: "compose"` in `state.json`.
+Set `similarity.structure_mode: "compose"` in `state.json` for Auto-detect. When a catalogue Template card is selected, set `structure_mode: "clone_webtemplate"` instead.
 
 Use `team-dna.json` + `section-index.json` alternates when a required section type is missing from the top 3 matches.
 

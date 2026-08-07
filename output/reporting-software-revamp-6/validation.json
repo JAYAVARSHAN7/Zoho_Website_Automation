@@ -1,0 +1,18 @@
+{
+  "pass": true,
+  "mode": "fresh_compose",
+  "output_dir": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\output\\reporting-software-revamp-6",
+  "slug": "reporting-software-revamp-6",
+  "breakpoints_found": [
+    "1240",
+    "1080",
+    "991",
+    "767",
+    "565",
+    "480",
+    "350"
+  ],
+  "source_map_checked": 10,
+  "errors": [],
+  "warnings": []
+}

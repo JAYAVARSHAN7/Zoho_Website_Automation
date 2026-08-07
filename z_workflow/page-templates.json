@@ -80,7 +80,7 @@
     {
       "id": "white-label-reporting-landing",
       "name": "White Label Reporting",
-      "short_desc": "Hero · Insights · Sticky stack · Benefits · Ratings · FAQ",
+      "short_desc": "Hero · Insights · Components sticky · How-it-works · BvB · FAQ",
       "kind": "product-landing",
       "webtemplate": {
         "slug": "white-label-reporting-tool",
@@ -89,15 +89,15 @@
       },
       "archetype": "white-label-reporting-landing",
       "writer_skeleton": [
-        "Hero — white label reporting + Book my Demo",
-        "Webinar / intro band",
-        "Key features insights (×5)",
-        "Sticky stack — build steps (×4)",
-        "Build vs buy / benefits icon grid",
-        "Customer stories placeholder",
-        "Ratings + analyst badges",
-        "Closing CTA",
-        "FAQs"
+        "Hero — dark za-banner · gradient-text h1 · Book my Demo + Get a Price Quote",
+        "Trusted Brands — .za-brandsCounts logo marquee + 22K/4M",
+        "Key features insights — card1 Connect · card2 Pre-built · card3 Domain/Create/No-Code triple",
+        "Components sticky — White label dashboards · Dynamic reports · Visualization builder · White label mobile apps (×4 scroll-cards)",
+        "How to Build — .how-it-works-section timeline ×6 (NOT sticky)",
+        "Build vs Buy — .bvb-section accordion ×3 + image panel",
+        "Why choose — .why-wlr-section dark .wlr-grid ×4",
+        "Closing — .za-bottom-section#conclusion dark · Book my Demo + Get a Price Quote",
+        "FAQs — .faq-section .z-accordian ×N from brief"
       ],
       "thumb_key": "white-label"
     },

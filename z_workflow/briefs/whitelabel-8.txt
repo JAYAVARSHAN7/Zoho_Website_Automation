@@ -1,0 +1,79 @@
+=== CLONE DIRECTIVE ===
+Template: White Label Reporting
+Archetype (FORCED): white-label-reporting-landing
+Mode: clone_webtemplate
+Live source: https://www.zoho.com/analytics/white-label-reporting-tool.html
+Pipeline ALWAYS clones the FULL live page end-to-end (images, banners, CSS, JS, motion) then fills Writer copy.
+Strip header/nav/footer only. Do NOT use colour palettes. Do NOT replace live images with prezohoweb.
+Writer skeleton slots:
+1. Hero — white label reporting + Book my Demo
+2. Webinar / intro band
+3. Key features insights (×5)
+4. Sticky stack — build steps (×4)
+5. Build vs buy / benefits icon grid
+6. Customer stories placeholder
+7. Ratings + analyst badges
+8. Closing CTA
+9. FAQs
+=== END CLONE DIRECTIVE ===
+whitelabel
+
+# White Label Reporting Tool for Customizable Dashboards
+Zoho Analytics provides white-label reporting for businesses that want analytics to appear as part of their own product or service. Dashboards, reports, and visualizations can be branded with your organization's identity, creating a consistent experience for customers and internal users.
+The platform is well suited to SaaS providers, software vendors, agencies, and enterprises that deliver analytics to multiple users or customer accounts. Whether you're embedding dashboards into a product or managing reporting for several clients, white-label reporting helps you deliver a branded analytics experience without building and maintaining your own BI infrastructure.
+----------------------------------------------------------------------------------------------------
+# Key features of white label reporting software
+## Connect to 500+ Platforms
+Bring together data from databases, business applications, cloud warehouses, files, feeds, and web URLs into a single reporting environment. Instead of combining information manually across different systems, teams can prepare one data model that supports customer-facing dashboards.
+For example, a SaaS provider might combine product usage from its application database, subscription information from Stripe, and support activity from Zendesk to present customers with a unified view of account performance.
+## Pre-built Reports to Get Started
+The platform includes pre-built reports and dashboards that provide a starting point for common reporting scenarios. Teams can customize these templates to match their own data model, branding, and business requirements rather than designing every dashboard from scratch.
+For agencies managing multiple client accounts, reusable templates also make it easier to maintain a consistent reporting structure while applying client-specific branding where required.
+## Your Domain and Branding
+Publish dashboards under your own domain or subdomain with your organization's branding applied throughout the experience. Logos, colors, navigation, and other interface elements can be configured to match the surrounding application or customer portal.
+This creates a more consistent user experience by presenting analytics as part of your product rather than as a separate third-party service.
+## Create Your Own Reports
+Design reports and dashboards using a drag-and-drop builder that supports a wide range of visualization types. Teams can organize analytical views around different user groups, business functions, or customer segments without developing separate reporting systems.
+For example, enterprise customers may require detailed operational dashboards, while smaller customers only need high-level usage summaries.
+## No-Code and Low-Code Customization
+Organizations can extend the platform through configuration options, APIs, and sandbox environments without rebuilding core reporting capabilities. Smaller changes, such as updating layouts or adding calculated metrics, can often be completed through configuration, while APIs provide additional flexibility for product-specific requirements.
+This approach allows teams to tailor the analytics experience while continuing to rely on the platform for core reporting infrastructure.
+# How to Build a White Label Dashboard in Simple Steps
+### 1. Connect Your Data
+Start by connecting the data sources you want to report on. Zoho Analytics supports more than 500 connectors, including databases, CRM systems, billing platforms, cloud applications, spreadsheets, and data warehouses, allowing information from different systems to be analyzed together.
+### 2. Prepare the Data Model
+Once the data is available, define the relationships between tables and create the calculations your reports depend on. A well-structured data model helps ensure dashboards display consistent metrics across customers and teams.
+### 3. Create the Dashboard
+Build reports using the drag-and-drop designer and combine them into dashboards that match how your users consume information. Charts, tables, KPI widgets, filters, and drill-down views can be arranged to support different reporting requirements.
+### 4. Apply Your Brand
+Customize the analytics experience with your own logo, colors, navigation, and domain so the dashboards align with the rest of your product or customer portal. This creates a consistent experience for end users without exposing the underlying analytics platform.
+### 5. Configure User Access
+Define permissions for different users, teams, or customer accounts. Role-based access and data-level security help ensure each user only sees the information available to them.
+### 6. Publish the Dashboard
+The completed dashboard can be embedded into your application or made available through a branded customer portal. Depending on your deployment, dashboards can also be shared securely with internal teams, partners, or external customers.
+## Build vs. Buy White Label Reporting
+Organizations can introduce white label reporting either by developing the required capabilities internally or by adopting an existing platform. The choice depends on factors such as engineering capacity, reporting requirements, customization needs, and long-term maintenance responsibilities. Understanding where the two approaches differ helps teams choose the option that best fits their product and development priorities.
+### Build In-House
+Building internally gives organizations complete control over the reporting infrastructure. Development teams are responsible for creating and maintaining data pipelines, report generation, dashboard rendering, branding, authentication, permissions, and customer-level data isolation. This approach is generally suited to products with highly specialized reporting requirements that cannot be addressed through an existing platform.
+### Buy a White Label Reporting Platform
+A white label reporting platform provides the underlying analytics infrastructure while allowing teams to customize branding, data models, dashboards, and the embedded user experience. Instead of developing core reporting capabilities from scratch, engineering teams can focus on the parts of the product that are unique to their business.
+### Hybrid Approach
+Some organizations combine both approaches by adopting a reporting platform for data connectivity, visualization, security, and embedding while building custom business logic, workflows, and customer-specific experiences on top. This approach reduces infrastructure ownership while preserving flexibility where customization is required.
+# Why should businesses choose white label reporting tool?
+Organizations adopt white label reporting for different reasons depending on their product strategy, customer expectations, and internal resources. While the outcomes vary across implementations, the following are some of the most common business drivers.
+### Create New Revenue Opportunities
+White label reporting can become part of a product's commercial offering by supporting premium analytics packages, customer reporting portals, or value-added services. For software vendors and service providers, analytics may also create new monetization opportunities without requiring a separate reporting platform. For example, one telecom provider reported generating $3–4 million in additional annual revenue after introducing a white label analytics solution.
+### Increase Customer Engagement
+Keeping dashboards within the product encourages customers to interact with their own data as part of their regular workflow rather than relying on external reporting tools. This can increase how often analytics is used and make product data more accessible to different user groups. One customer reported analyzing 25% more data after adopting white label dashboards.
+### Strengthen Customer Retention
+Branded analytics creates a more consistent product experience by keeping reporting within the same interface customers already use. As organizations rely more heavily on those dashboards, analytics can become part of their ongoing business processes. In one logistics deployment, customers reported a 30% reduction in time spent per project after implementing the platform.
+### Differentiate the Product
+Building reporting capabilities internally can require significant development effort. White label reporting allows teams to introduce customer-facing analytics while focusing engineering resources on features that are unique to the product. One customer reported a 50% increase in productivity after implementing the platform as part of their reporting workflow.
+Frequently Asked Questions
+(additional questions)
+### How do you remove "Powered by" logos from client reports?
+Zoho Analytics includes white-label options that allow organizations to replace vendor branding with their own. Depending on the configuration, reports and dashboards can be presented using your logo, domain, colors, and other brand elements so customers experience analytics as part of your product.
+### Is white label reporting the same as embedded analytics?
+No. White label reporting focuses on branding, while embedded analytics focuses on where analytics is delivered. With white label reporting, reports and dashboards are presented using your organization's visual identity. Embedded analytics places those dashboards inside another application or customer portal. Many organizations use both together so analytics appears as a branded part of their product experience.
+### Can white label dashboards support multi-tenant SaaS applications?
+Yes. Zoho Analytics supports multi-tenant deployments where different customer accounts can access separate dashboards and data from a shared platform. Access can be managed through role-based permissions and customer-level data controls so each account sees only the information available to it while maintaining a consistent branded experience.

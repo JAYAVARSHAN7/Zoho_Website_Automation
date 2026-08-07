@@ -37,6 +37,8 @@ output/{page-slug}/
 | Use Writer doc as **only** copy source | Invent headings, sections, or lorem ipsum |
 | Leave nav/footer as **comment placeholders** | Build nav or footer code |
 
+**Two modes only:** Auto-detect (`compose`) stitches section patterns; Template (`clone_webtemplate`) clones a live catalogue architecture then fills Writer copy.
+
 ---
 
 ## 2. How to start a build

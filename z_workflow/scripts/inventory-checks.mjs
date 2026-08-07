@@ -881,6 +881,91 @@ export function checkOutputInventory(inventory, composite, files = {}, briefInve
     }
   }
 
+  // White-label reporting — live 30805 architecture + gold snippet
+  if (checks.require_white_label_gold_css) {
+    const css = files.css || '';
+    const html = files.html || '';
+    const hasDarkHero =
+      /\.za-banner-section/.test(css) &&
+      (/--figma-dark-bg|#1a1a1a/.test(css) || /background(-color)?:\s*#1a1a1a/.test(css));
+    const hasHiw = /how-it-works-section/.test(html) && /\.hiw-timeline|\.hiw-step/.test(css + html);
+    const hasBvb = /bvb-section/.test(html) && /bvb-acc-/.test(css + html);
+    const hasWhy = /why-wlr-section/.test(html) && /wlr-grid|wlr-item/.test(css + html);
+    const hasBottom = /za-bottom-section/.test(html);
+    const hasGradient = /gradient-text|--figma-orange-grad/.test(css + html);
+    if (!hasDarkHero) {
+      issues.push(
+        'White-label hero: .za-banner-section must use dark #1a1a1a / --figma-dark-bg (gold-snippets/white-label-reporting-layout.css)'
+      );
+    }
+    if (!hasGradient) {
+      warnings.push(
+        'White-label hero: prefer <span class="gradient-text"> + --figma-orange-grad on first h1 clause'
+      );
+    }
+    if (!hasHiw) {
+      issues.push(
+        'White-label how-to-build: need .how-it-works-section + .hiw-timeline steps (NOT .sticky-section) — gold-snippets/white-label-reporting-layout.css'
+      );
+    }
+    if (!hasBvb) {
+      issues.push(
+        'White-label build-vs-buy: need .bvb-section + .bvb-acc-item accordion — gold-snippets/white-label-reporting-layout.css'
+      );
+    }
+    if (!hasWhy) {
+      issues.push(
+        'White-label benefits: need .why-wlr-section + .wlr-grid rows (NOT .box-icon-section)'
+      );
+    }
+    if (!hasBottom) {
+      issues.push(
+        'White-label closing: need .za-bottom-section#conclusion (dark) — not peach .pre-banner-section'
+      );
+    }
+    // Type scale: h1 65 · h2 45 · body 17
+    const h1Rule = extractTopLevelRule(css, '.page-container h1') || extractTopLevelRule(css, '.za-banner-cont h1');
+    const h2Rule = extractTopLevelRule(css, '.page-container h2');
+    if (h1Rule && !/65px/.test(h1Rule) && !/font-size:\s*65/.test(h1Rule)) {
+      warnings.push(
+        'White-label type scale: h1 should be 65px (live 30805 / gold-snippets/white-label-reporting-layout.css)'
+      );
+    }
+    if (h2Rule && !/45px/.test(h2Rule) && !/font-size:\s*45/.test(h2Rule)) {
+      warnings.push(
+        'White-label type scale: h2 should be 45px (live 30805 / gold-snippets/white-label-reporting-layout.css)'
+      );
+    }
+  }
+
+  if (checks.require_white_label_components_sticky) {
+    const html = files.html || '';
+    const hasSticky = /sticky-section/.test(html);
+    const scrollCards = (html.match(/class=["'][^"']*\bscroll-card\b[^"']*["']/gi) || []).length;
+    const hasHeading = /Components of white label reporting/i.test(html);
+    const hasDashboards = /White label dashboards/i.test(html);
+    if (!hasSticky || scrollCards < 4) {
+      issues.push(
+        'White-label Components sticky missing — need .sticky-section with ≥4 .scroll-card (White label dashboards · Dynamic reports · Visualization builder · White label mobile apps)'
+      );
+    }
+    if (!hasHeading) {
+      issues.push('White-label Components: missing h2 "Components of white label reporting"');
+    }
+    if (!hasDashboards) {
+      issues.push('White-label Components: missing "White label dashboards" scroll-card (dashboard imagery column)');
+    }
+  }
+
+  for (const cls of checks.forbid_classes || []) {
+    const count = inventory.countSelectorOccurrences(`.${cls}`);
+    if (count) {
+      issues.push(
+        `Forbidden class \`.${cls}\` found ×${count} — white-label benefits use .why-wlr-section, not box-icon cards`
+      );
+    }
+  }
+
   if (checks.require_testimonials_placeholder) {
     const html = files.html || '';
     // Match real cards only — ignore TODO comments that mention zwc-nav-box

@@ -107,8 +107,14 @@ export function verifyTrustedBrandsHtml(html, opts = {}) {
     if (html.includes('data-tb-variant="branding-section"')) {
       errors.push('Wrong Trusted Brands variant: found branding-section but architecture expects marquee');
     }
+    // Zigzag .dashboard-wrapper layout is Auto-detect / spreadsheet archetype.
     if (!html.includes('dashboard-wrapper')) {
       warnings.push('No .dashboard-wrapper found — expected for dashboard zigzag builds');
+    }
+    const leftRows = (html.match(/main-wrapper left-content/g) || []).length;
+    const rightRows = (html.match(/main-wrapper right-content/g) || []).length;
+    if (html.includes('dashboard-wrapper') && (leftRows < 1 || rightRows < 1)) {
+      errors.push('dashboard-wrapper must include alternating .left-content and .right-content rows');
     }
     if (!html.includes('trusted-icon-wrap')) {
       errors.push('Missing .trusted-icon-wrap marquee container');
@@ -141,12 +147,6 @@ export function verifyTrustedBrandsHtml(html, opts = {}) {
     const expectedMin = DEFAULT_BRAND_LIST.length;
     if (logoCount < expectedMin) {
       errors.push(`Expected at least ${expectedMin} brand logos, found ${logoCount}`);
-    }
-
-    const leftRows = (html.match(/main-wrapper left-content/g) || []).length;
-    const rightRows = (html.match(/main-wrapper right-content/g) || []).length;
-    if (html.includes('dashboard-wrapper') && (leftRows < 1 || rightRows < 1)) {
-      errors.push('dashboard-wrapper must include alternating .left-content and .right-content rows');
     }
   }
 

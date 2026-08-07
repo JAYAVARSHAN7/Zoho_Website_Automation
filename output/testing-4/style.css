@@ -52,7 +52,7 @@
     --testimonial-mint-border: #C8E8D8;
     --testimonial-blue-bg: #EEF4FC;
     --testimonial-blue-border: #D4E4F5;
-    --pre-banner-texture: url('https://prezohoweb.zoho.com/sites/zweb/images/analytics/blue-shadow-with-texture.png');
+    --pre-banner-texture: url('https://www.zohowebstatic.com/sites/zweb/images/analytics/blue-shadow-with-texture.png');
 }
 
 .page-container .cta-btn.act-btn {
@@ -699,3 +699,224 @@
         font-size: 16px;
     }
 }
+
+
+/* Clone pipeline — CTA visibility (spreadsheet dwnload-btn + white-label book-btn) */
+:root {
+  --primary-btn-color: #e42527;
+  --color-brand-cta: #e42527;
+}
+.page-container .act-btn.dwnload-btn,
+.page-container .act-btn.book-btn,
+.page-container .cta-btn.act-btn {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: var(--primary-btn-color, #e42527);
+  color: #fff;
+  padding: 13px 30px;
+  border-radius: 4px;
+  font-size: 17px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.page-container .banner-section:has(.dwnload-btn) .cta-btn.act-btn:not(.cal-btn-secondary):not(.vimvideo),
+.page-container .za-banner-section:has(.dwnload-btn) .cta-btn.act-btn:not(.cal-btn-secondary):not(.vimvideo) {
+  display: none !important;
+}
+.page-container .act-btn.call-btn,
+.page-container .act-btn.banner-outline-btn,
+.page-container .cta-btn.cal-btn-secondary,
+.page-container .act-btn.cal-btn-secondary {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  border: 1.5px solid rgba(0, 0, 0, 0.55) !important;
+  color: #000 !important;
+  border-radius: 6px;
+}
+.page-container .banner-section .cta-btn.cal-btn-secondary,
+.page-container .za-banner-section .cta-btn.cal-btn-secondary,
+.page-container .banner-section .act-btn.banner-outline-btn,
+.page-container .za-banner-section .act-btn.banner-outline-btn {
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #fff !important;
+}
+.page-container .banner-section .left-wrapper > .act-btn,
+.page-container .banner-section .left-wrapper > .cta-btn {
+  margin-inline-end: 12px;
+  margin-top: 8px;
+}
+.page-container .za-cta-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 24px;
+}
+button:focus, button:focus-visible,
+a.act-btn:focus, a.act-btn:focus-visible,
+[role="button"]:focus, [role="button"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+/*
+ * Horizontal clip only on <html>. Do NOT pair overflow-x:clip with
+ * overflow-y:visible on the same node — CSS computes oy→auto and kills
+ * position:sticky (article left-tab + dashboard scroll-cards).
+ */
+html {
+  overflow-x: clip;
+}
+body,
+.page-container,
+.page-clone-root,
+.zw-template-inner,
+.za-page-wrapper,
+main {
+  overflow: visible;
+}
+.sticky-section .scroll-card {
+  transition: transform 0.3s ease;
+}
+.progress-section .step-image {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.progress-section .step-image.active {
+  display: block !important;
+  opacity: 1 !important;
+}
+.progress-section .acc-wrap {
+  cursor: pointer;
+}
+/* za-clone-hiw-safe — keep step copy readable after IO adds .hiw-visible */
+.how-it-works-section .hiw-step.hiw-visible .hiw-text {
+  opacity: 1 !important;
+  transform: none !important;
+}
+/* Ensure clone scroll transitions are visible (IntersectionObserver → .zwe-om) */
+.page-container .dashboard-wrapper .main-wrapper .image-wrapper {
+  transition: transform 1s ease-in-out;
+}
+.page-container .dashboard-wrapper .main-wrapper .content-wrapper {
+  transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+}
+.page-container .how-it-works-section .hiw-text {
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.page-container .how-it-works-section .hiw-axis::before {
+  transition: border-color 0.5s ease;
+}
+/* Keep report-slider + ratings two-column (clone) */
+.page-container .reported-section .content-wrap {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+.page-container .reported-section .report-slider {
+  width: 55%;
+  flex: 1 1 55%;
+  min-width: 0;
+}
+.page-container .reported-section .content-wrap .trust-section.rated-section {
+  width: 40%;
+  flex: 0 0 40%;
+  min-height: 320px;
+  overflow: auto;
+}
+.page-container .reported-section .rating-table .rating-sec {
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 991px) {
+  .page-container .reported-section .content-wrap {
+    flex-direction: column;
+  }
+  .page-container .reported-section .report-slider,
+  .page-container .reported-section .content-wrap .trust-section.rated-section {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+}
+/* Yellow rating stars — live only expands .anim-star under .content-wrap.animated */
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.four_half1 {
+  width: 90%;
+}
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate1.four_half1 { width: 90%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate2.four_half1 { width: 88%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate3.four_half1 { width: 90%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate4.four_half1 { width: 90%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate5.four_half1 { width: 93%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate6.four_half1 { width: 90%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate7.four_half1 { width: 90%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate8.four_half1 { width: 90%; }
+.page-container .reported-section .content-wrap.animated .anim-star.svg-sprites.rate9.four_half1 { width: 88%; }
+
+
+/* Clone pipeline — Trusted Brands marquee hydrate */
+.za-brandsCounts {
+  position: relative;
+  z-index: 1;
+}
+.za-brandsCounts .brand-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+.za-brandsCounts .trusted-icon-wrap,
+.za-brandsCounts .trust-icon-wrap {
+  overflow: hidden;
+  display: flex;
+  width: 100%;
+  min-height: 100px;
+}
+.za-brandsCounts .trust-icon,
+.za-brandsCounts .tb-track {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  width: max-content !important;
+  will-change: transform;
+  background: transparent !important;
+}
+@keyframes za-clone-tb-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(var(--tb-scroll-end, -50%), 0, 0); }
+}
+.za-brandsCounts .tb-track.tb-track--playing {
+  animation: za-clone-tb-scroll var(--tb-marquee-duration, 90s) linear infinite;
+}
+.za-brandsCounts .tb-track.tb-track--playing:hover {
+  animation-play-state: paused;
+}
+.za-brandsCounts .trust-icon .ae-icon {
+  margin: 0 150px 0 0 !important;
+  font-size: 0;
+  display: inline-flex !important;
+  align-items: center;
+  min-height: 100px;
+  flex-shrink: 0;
+  opacity: 1 !important;
+  float: none;
+}
+.za-brandsCounts .trust-icon .ae-icon img {
+  display: block !important;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+  opacity: 1 !important;
+  transform: scale(1.15);
+}
+@media only screen and (max-width: 576px) {
+  .za-brandsCounts .trust-icon .ae-icon {
+    margin: 0 60px 0 0 !important;
+    min-height: 64px;
+  }
+}
+

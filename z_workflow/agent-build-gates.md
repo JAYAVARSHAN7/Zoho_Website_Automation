@@ -175,6 +175,26 @@ Pipeline: `web-tool/trusted-brands/inject.js` · variant resolver `variants.js`.
 
 Pipeline module: `web-tool/trusted-brands/inject.js` — used on **every** build path (Writer URL, DOCX upload, revise).
 
+### 3b-clone. Catalogue clone (`structure_mode: clone_webtemplate`)
+
+Triggered by **UI architecture pick** (Templates catalogue) only — Auto-detect stays structure-first compose.
+
+**White-label compose map (mandatory):** insights → **Components `.sticky-section` ×4 (White label dashboards…)** → build steps `.how-it-works-section` · Build vs Buy → `.bvb-section` · Why choose → `.why-wlr-section` · closing → `.za-bottom-section#conclusion`. Never put build steps in sticky; never `.box-icon-section` / peach `.pre-banner-section`. Gold CSS: `z_workflow/gold-snippets/white-label-reporting-layout.css`.
+
+When the live webtemplate already has a Trusted Brands band, **do not** turn ★ Trusted Brands inject ON (inject strips/replaces the live shell). Instead `finalizeCloneOutputFiles` auto-hydrates:
+
+| Gate | Requirement |
+|------|-------------|
+| **Detect** | Cloned HTML contains `.za-brandsCounts` **or** `.branding-section` (analyse the live shell — white-label, dashboard-examples, finance, Shopify, mobile-apps, …) |
+| **Marquee logos** | Empty `.ae-icon.tb-iconN` sprites → absolute `zohowebstatic` / `otherbrandlogos` `<img>`s + `.tb-track` (`web-tool/trusted-brands/clone-hydrate.js`) |
+| **branding-section** | Tag `data-tb-variant="branding-section"` + append sprite CSS when `zp-trust-brands-sprite` missing from clone `style.css` |
+| **Counts** | Always normalize to **22K Customers / 4M Users** (never leave live 16K/3M) |
+| **CSS / JS** | Append marquee and/or branding-section CSS markers + `getCloneTrustedBrandsJs()` inside `clone-motion.js` |
+| **Verify** | After hydrate, `needsCloneTrustedBrandsHydrate` must be false for marquee bands — finalize retries once and logs WARNING if still empty |
+| **Inject** | ★ Trusted Brands checkbox stays **OFF** on catalogue picks — live band + hydrate only |
+
+Applies to **every** Build-page catalogue card whose live URL ships the marquee — no per-template manual fix.
+
 ---
 
 ## 3c. Report Slider builds (★ Report Slider checkbox)

@@ -1,0 +1,846 @@
+/* ==========================================================================
+   reporting-software-revamp-7 — Fresh Compose · P-27 Copper Warm
+   Invented layouts under team BEM · Puvi via var(--zf-primary-*)
+   ========================================================================== */
+
+/* Global typography and utilities */
+.page-container h1 {
+    font-size: var(--font-size-4xl);
+    line-height: 1.4;
+    font-family: var(--zf-primary-bold);
+    color: var(--color-tertiary);
+    margin: 0 0 20px;
+}
+
+.page-container h2 {
+    font-size: var(--font-size-3xl);
+    line-height: 1.4;
+    text-align: center;
+    font-family: var(--zf-primary-bold);
+    color: var(--color-tertiary);
+    margin: 0 0 16px;
+}
+
+.page-container h3 {
+    font-size: var(--font-size-lg);
+    line-height: 1.4;
+    width: 100%;
+    font-family: var(--zf-primary-semibold);
+    color: var(--color-tertiary);
+    margin: 0 0 12px;
+}
+
+.page-container h4 {
+    font-size: var(--font-size-md);
+    line-height: 1.4;
+    font-family: var(--zf-primary-semibold);
+    color: var(--color-tertiary);
+    margin: 20px 0 10px;
+}
+
+.page-container p,
+.page-container li {
+    font-size: var(--font-size-base);
+    line-height: 1.7;
+    font-family: var(--zf-primary-regular);
+    color: var(--color-text-body);
+}
+
+.t-left {
+    text-align: left !important;
+}
+
+.t-center {
+    text-align: center;
+}
+
+.d-block {
+    display: block;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.p-90 {
+    padding: 90px 0;
+}
+
+.p-50 {
+    padding: 50px 0;
+}
+
+.title-desc {
+    font-size: var(--font-size-lg);
+    line-height: 1.5;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 28px;
+    text-align: center;
+    font-family: var(--zf-primary-regular);
+    color: var(--color-text-muted);
+}
+
+.m-0 {
+    margin: 0;
+}
+
+.m-b-30 {
+    margin-bottom: 30px;
+}
+
+/* -------------------------------------------------------------------------- */
+:root {
+    --secondary-bg: #FFF7ED;
+    --primary-bg: #FFF7ED;
+    --secondary-color: #7C2D12;
+    --primary-color: #B45309;
+
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-base: 16px;
+    --font-size-md: 18px;
+    --font-size-lg: 20px;
+    --font-size-xl: 24px;
+    --font-size-2xl: 28px;
+    --font-size-3xl: 36px;
+    --font-size-4xl: 48px;
+
+    --color-primary: #B45309;
+    --color-secondary: #FFF7ED;
+    --color-tertiary: #7C2D12;
+    --color-brand-cta: #e42527;
+    --primary-btn-color: #e42527;
+    --color-text-dark: #000;
+    --color-text-body: #333;
+    --color-text-muted: #666;
+    --color-bg-light: #f7f7f7;
+    --color-border: #e4e4e4;
+    --color-white: #fff;
+
+    --testimonial-peach-bg: var(--color-secondary);
+    --testimonial-peach-border: #F0DCC8;
+    --testimonial-mint-bg: #EEF8F4;
+    --testimonial-mint-border: #C8E8D8;
+    --testimonial-blue-bg: #EEF4FC;
+    --testimonial-blue-border: #D4E4F5;
+
+    --eb-mint: #e7f6f1;
+    --eb-mint-deep: #d4efe8;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* CTA visibility + brand red */
+.page-container .cta-btn.act-btn {
+    display: inline-block;
+    visibility: visible;
+    opacity: 1;
+    background: var(--primary-btn-color);
+    color: #fff;
+}
+
+.page-container .cta-btn.act-btn:focus,
+.page-container .cta-btn.act-btn:focus-visible,
+.box-icon-section__trigger:focus,
+.box-icon-section__trigger:focus-visible,
+.faq-section__q:focus,
+.faq-section__q:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.testimonials-section .content-wrap a {
+    color: var(--primary-btn-color);
+}
+
+.testimonials-section .content-wrap a .arrow {
+    border-color: var(--primary-btn-color);
+}
+
+/* Immutable testimonial pastels */
+.zwc-nav-box:nth-child(1),
+.zwc-nav-box:nth-child(4) {
+    background-color: var(--testimonial-peach-bg);
+    border-color: var(--testimonial-peach-border);
+}
+.zwc-nav-box:nth-child(2),
+.zwc-nav-box:nth-child(5) {
+    background-color: var(--testimonial-mint-bg);
+    border-color: var(--testimonial-mint-border);
+}
+.zwc-nav-box:nth-child(3),
+.zwc-nav-box:nth-child(6) {
+    background-color: var(--testimonial-blue-bg);
+    border-color: var(--testimonial-blue-border);
+}
+.zwc-nav-box:nth-child(1) .descriptions-wrapper,
+.zwc-nav-box:nth-child(4) .descriptions-wrapper {
+    background-color: rgba(240, 220, 200, 0.45);
+    border: 1px solid rgba(240, 220, 200, 0.45);
+}
+.zwc-nav-box:nth-child(2) .descriptions-wrapper,
+.zwc-nav-box:nth-child(5) .descriptions-wrapper {
+    background-color: rgba(200, 232, 216, 0.45);
+    border: 1px solid rgba(200, 232, 216, 0.45);
+}
+.zwc-nav-box:nth-child(3) .descriptions-wrapper,
+.zwc-nav-box:nth-child(6) .descriptions-wrapper {
+    background-color: rgba(212, 228, 245, 0.45);
+    border: 1px solid rgba(212, 228, 245, 0.45);
+}
+
+/* ==========================================================================
+   1. Hero — split-asymmetric · media LEFT 42% / copy RIGHT 58%
+   ========================================================================== */
+.banner-section {
+    padding: 72px 0 80px;
+    background:
+        linear-gradient(135deg, rgba(180, 83, 9, 0.08) 0%, transparent 42%),
+        var(--color-secondary);
+}
+
+.banner-section__plane {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    gap: 48px;
+    align-items: center;
+}
+
+.banner-section__media {
+    position: relative;
+    min-height: 360px;
+}
+
+.banner-section__media::before {
+    content: "";
+    position: absolute;
+    inset: 18px -18px -18px 18px;
+    background: var(--color-primary);
+    opacity: 0.12;
+    z-index: 0;
+}
+
+.banner-section__media img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 360px;
+    object-fit: cover;
+}
+
+.banner-section__copy {
+    padding-left: 12px;
+    border-left: 4px solid var(--color-primary);
+}
+
+.banner-section__product {
+    font-family: var(--zf-primary-semibold);
+    font-size: var(--font-size-md);
+    color: var(--color-primary);
+    margin: 0 0 10px;
+    letter-spacing: 0.02em;
+}
+
+.banner-section__cta {
+    margin-top: 28px;
+}
+
+/* ==========================================================================
+   2. Features — accordion-focus · numbered copper rail
+   ========================================================================== */
+.box-icon-section {
+    background: var(--color-white);
+}
+
+.box-icon-section__head {
+    max-width: 640px;
+    margin-bottom: 40px;
+}
+
+.box-icon-section__lead {
+    font-size: var(--font-size-lg);
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.box-icon-section__rail {
+    counter-reset: feature-idx;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.box-icon-section__item {
+    border-bottom: 1px solid var(--color-border);
+    counter-increment: feature-idx;
+}
+
+.box-icon-section__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 8px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--zf-primary-semibold);
+    font-size: var(--font-size-lg);
+    color: var(--color-tertiary);
+}
+
+.box-icon-section__idx {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-secondary);
+    color: var(--color-primary);
+    font-family: var(--zf-primary-bold);
+    font-size: var(--font-size-md);
+}
+
+.box-icon-section__idx::before {
+    content: counter(feature-idx, decimal-leading-zero);
+}
+
+.box-icon-section__item.is-open .box-icon-section__idx {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.box-icon-section__label {
+    flex: 1;
+}
+
+.box-icon-section__panel {
+    display: none;
+    padding: 0 8px 28px 72px;
+}
+
+.box-icon-section__item.is-open .box-icon-section__panel {
+    display: block;
+}
+
+.box-icon-section__split {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 32px;
+    align-items: start;
+    background: var(--color-secondary);
+    padding: 28px;
+}
+
+.box-icon-section__visual img {
+    width: 100%;
+    min-height: 220px;
+    object-fit: cover;
+}
+
+.box-icon-section__link {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: var(--zf-primary-semibold);
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.box-icon-section__note {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: rgba(124, 45, 18, 0.06);
+    font-family: var(--zf-primary-medium);
+    font-size: var(--font-size-sm);
+    color: var(--color-tertiary);
+}
+
+/* ==========================================================================
+   3 / 5 Mid CTAs · stack-centered + metric-band
+   ========================================================================== */
+.pre-banner-section.mid-cta {
+    padding: 56px 0;
+    background: var(--color-secondary);
+    text-align: center;
+}
+
+.pre-banner-section__cluster {
+    text-align: center;
+}
+
+.pre-banner-section.mid-cta-2 {
+    padding: 72px 0;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255, 247, 237, 0.22) 0, transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(124, 45, 18, 0.35) 0, transparent 50%),
+        var(--color-primary);
+    text-align: center;
+}
+
+.pre-banner-section__band {
+    text-align: center;
+}
+
+/* ==========================================================================
+   4. Audience — comparison-columns · offset panes
+   ========================================================================== */
+.comparison-container {
+    background: #fafafa;
+}
+
+.comparison-container__pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 40px;
+    align-items: stretch;
+}
+
+.comparison-container__pane {
+    background: var(--color-white);
+    padding: 36px 28px 32px;
+    border-top: 5px solid var(--color-primary);
+    box-shadow: 0 8px 28px rgba(124, 45, 18, 0.06);
+}
+
+.comparison-container__pane--ent {
+    border-top-color: var(--color-tertiary);
+    margin-top: 28px;
+}
+
+.comparison-container__tag {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 4px 12px;
+    font-family: var(--zf-primary-semibold);
+    font-size: var(--font-size-sm);
+    color: var(--color-primary);
+    background: var(--color-secondary);
+}
+
+.comparison-container__pane--ent .comparison-container__tag {
+    color: var(--color-white);
+    background: var(--color-tertiary);
+}
+
+.comparison-container__pane ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.comparison-container__pane li + li {
+    margin-top: 8px;
+}
+
+/* ==========================================================================
+   6. Use cases — mosaic-cards
+   ========================================================================== */
+.dashboard-wrapper {
+    background: var(--color-white);
+}
+
+.dashboard-wrapper__mosaic {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 36px;
+}
+
+.dashboard-wrapper__tile {
+    background: var(--color-secondary);
+    padding: 28px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dashboard-wrapper__tile--hero {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: center;
+    background:
+        linear-gradient(90deg, var(--color-secondary) 0%, #ffe8d2 100%);
+    padding: 36px 32px;
+}
+
+.dashboard-wrapper__tile-media img,
+.dashboard-wrapper__tile > img {
+    width: 100%;
+    min-height: 180px;
+    object-fit: cover;
+    margin-top: auto;
+}
+
+.dashboard-wrapper__tile--hero .dashboard-wrapper__tile-media img {
+    min-height: 240px;
+}
+
+.dashboard-wrapper__cta {
+    font-family: var(--zf-primary-semibold);
+    color: var(--color-primary);
+    text-decoration: underline;
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   9. Closing — EB-07 soft mint
+   ========================================================================== */
+.pre-banner-section.soft-mint-closing {
+    background-color: var(--eb-mint);
+    background-image:
+        radial-gradient(circle at 80% 0%, rgba(16, 185, 129, 0.16) 0, transparent 50%),
+        radial-gradient(circle at 10% 100%, rgba(6, 95, 70, 0.08) 0, transparent 45%);
+    padding: 90px 0;
+    text-align: center;
+}
+
+.pre-banner-section__close h2 {
+    color: var(--color-tertiary);
+}
+
+.pre-banner-section__close .title-desc {
+    color: var(--color-text-body);
+}
+
+/* ==========================================================================
+   10. FAQ — accordion-focus · copper edge
+   ========================================================================== */
+.faq-section {
+    background: var(--color-white);
+}
+
+.faq-section__list {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.faq-section__item {
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid var(--color-border);
+    padding-left: 16px;
+    margin-bottom: 0;
+}
+
+.faq-section__item.is-open {
+    border-left-color: var(--color-primary);
+    background: rgba(255, 247, 237, 0.45);
+}
+
+.faq-section__q {
+    width: 100%;
+    display: block;
+    padding: 20px 12px 20px 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--zf-primary-semibold);
+    font-size: var(--font-size-md);
+    color: var(--color-tertiary);
+}
+
+.faq-section__a {
+    display: none;
+    padding: 0 12px 22px 0;
+}
+
+.faq-section__item.is-open .faq-section__a {
+    display: block;
+}
+
+.faq-section__a ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+
+/* ==========================================================================
+   Responsive — 7 breakpoints
+   ========================================================================== */
+@media (max-width: 1240px) {
+    .banner-section__plane {
+        gap: 36px;
+    }
+
+    .dashboard-wrapper__tile--hero {
+        padding: 28px 24px;
+    }
+}
+
+@media (max-width: 1080px) {
+    .banner-section__plane {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .box-icon-section__split {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-container__pane--ent {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 991px) {
+    .page-container h1 {
+        font-size: 36px;
+    }
+
+    .page-container h2 {
+        font-size: 26px;
+    }
+
+    .page-container h3 {
+        font-size: 18px;
+    }
+
+    .page-container p,
+    .page-container li {
+        font-size: 15px;
+    }
+
+    .title-desc,
+    .box-icon-section__lead {
+        font-size: 17px;
+    }
+
+    .banner-section__plane {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-section__media {
+        order: -1;
+    }
+
+    .banner-section__copy {
+        border-left: 0;
+        border-top: 4px solid var(--color-primary);
+        padding-left: 0;
+        padding-top: 20px;
+    }
+
+    .dashboard-wrapper__tile--hero {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-container__pair {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .page-container h2 {
+        font-size: 22px;
+    }
+
+    .page-container h3 {
+        font-size: 17px;
+    }
+
+    .p-90 {
+        padding: 65px 0;
+    }
+
+    .box-icon-section__panel {
+        padding-left: 8px;
+    }
+
+    .box-icon-section__split {
+        padding: 20px;
+    }
+
+    .dashboard-wrapper__mosaic {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 565px) {
+    .p-90 {
+        padding: 40px 0;
+    }
+
+    .banner-section {
+        padding: 48px 0 56px;
+    }
+
+    .box-icon-section__trigger {
+        gap: 14px;
+        padding: 18px 4px;
+        font-size: var(--font-size-md);
+    }
+
+    .pre-banner-section.soft-mint-closing {
+        padding: 64px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-container h1 {
+        font-size: 28px;
+    }
+
+    .box-icon-section__idx {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+        font-size: var(--font-size-sm);
+    }
+
+    .comparison-container__pane {
+        padding: 24px 18px;
+    }
+}
+
+@media (max-width: 350px) {
+    .banner-section__cta .cta-btn,
+    .pre-banner-section .cta-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .box-icon-section__trigger {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ★ Trusted Brands isolation (auto-appended after inject) */
+/* Gold: isolate Trusted Brands inject from live BI .trust-icon rules
+ * Gold page: output/bi-software-3 · Reference-Site/agent-reference/bi-software-3
+ *
+ * Live 23064 uses .trust-icon { margin:-120px } for .tbrand-section.
+ * Web Page Builder inject reuses .trust-icon.tb-track — unscoped live rules
+ * clip the logo marquee inside .brand-wrapper { overflow:hidden }.
+ *
+ * COPY into style.css AFTER layout CSS when ★ Trusted Brands inject is on.
+ * Prefer SKIP composing .trust-section / .tbrand-section — inject only.
+ */
+
+/* Scope any leftover live trust-icon rules (tbrand only — never hit inject) */
+.tbrand-section .trust-icon {
+  /* live pull-up lives here only — not on .za-brandsCounts */
+}
+
+.za-brandsCounts .trust-icon,
+.za-brandsCounts .tb-track {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  width: max-content !important;
+  text-align: left !important;
+}
+.za-brandsCounts .trusted-icon-wrap {
+  overflow: hidden;
+  min-height: 100px;
+}
+.za-brandsCounts .marquee-wrapper {
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* Writer heading + live order: heading → stats → logos */
+.za-brandsCounts .za-brands-heading {
+  text-align: center;
+  font-size: 25px;
+  font-family: var(--zf-primary-semibold, inherit);
+  margin: 0 0 8px;
+  padding: 10px 20px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  color: #000;
+  order: 0;
+}
+.za-brandsCounts .brand-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+.za-brandsCounts .za-counts-section { order: 1; }
+.za-brandsCounts .marquee-wrapper {
+  order: 2;
+  margin-top: 28px;
+}
+.za-brandsCounts .trust-icon .ae-icon {
+  opacity: 1 !important;
+  margin: 0 150px 0 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  min-height: 100px;
+  flex-shrink: 0;
+}
+.za-brandsCounts .trust-icon .ae-icon img {
+  display: block !important;
+  opacity: 1 !important;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+}
+@media only screen and (max-width: 576px) {
+  .za-brandsCounts .trust-icon .ae-icon { margin: 0 60px 0 0 !important; min-height: 64px; }
+}
+
+
+
+/* Writer source badge — injected by Web Page Builder (handoff provenance) */
+.writer-source-badge {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: min(340px, calc(100vw - 32px));
+  padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.28);
+  font-family: Zoho_Puvi_Regular, "Puvi", system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  backdrop-filter: blur(8px);
+}
+.writer-source-badge__label {
+  font-family: Zoho_Puvi_Semibold, "Puvi", system-ui, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+.writer-source-badge__title {
+  font-family: Zoho_Puvi_Semibold, "Puvi", system-ui, sans-serif;
+  color: #fff;
+  word-break: break-word;
+}
+.writer-source-badge a.writer-source-badge__link {
+  color: #93c5fd;
+  text-decoration: none;
+  word-break: break-all;
+  font-size: 11px;
+}
+.writer-source-badge a.writer-source-badge__link:hover {
+  text-decoration: underline;
+}
+@media (max-width: 767px) {
+  .writer-source-badge {
+    right: 10px;
+    bottom: 10px;
+    max-width: calc(100vw - 20px);
+    padding: 8px 12px;
+  }
+}
+

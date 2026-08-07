@@ -1,0 +1,823 @@
+/**
+ * Gold CSS for white-label-reporting-landing
+ * Source live: https://www.zoho.com/analytics/white-label-reporting-tool.html
+ * CDN: https://www.zohowebstatic.com/sites/zweb/css/translation/analytics/30805.css
+ *
+ * COPY these rules into output/{slug}/style.css for every white-label compose build
+ * (and keep them when clone-filling — do not replace with soft peach scaffold heroes).
+ *
+ * Architecture:
+ *   1. .za-banner-section          dark hero · gradient-text h1 · Book my Demo + Get a Price Quote
+ *   2. .za-brandsCounts            ★ Trusted Brands inject (marquee + 22K/4M)
+ *   3. .za-insights-section        key features — 2 large cards + 1 triple-col card
+ *   4. .sticky-section             Components of white label reporting · scroll-card×4 (dashboards)
+ *   5. .how-it-works-section       6-step timeline (build steps — NOT sticky)
+ *   6. .bvb-section                Build vs Buy accordion + image panel
+ *   7. .why-wlr-section            dark benefits rows (.wlr-grid ×4)
+ *   8. .za-bottom-section#conclusion  dark closing · Book my Demo + Get a Price Quote
+ *   9. .faq-section                .z-accordian ×N from brief
+ */
+
+:root {
+    --color-brand-cta: #e42527;
+    --primary-btn-color: #e42527;
+    --figma-dark-bg: #1a1a1a;
+    --figma-section-light: #f5f7fb;
+    --figma-orange-grad: linear-gradient(170.94deg, #ff6f00 12.2%, #ffc2a9 52.4%);
+    --figma-peach-glow: #feac894f;
+}
+
+/* —— CTA visibility (zohocustom hides .cta-btn until nav loads) —— */
+.page-container .cta-btn.act-btn,
+.page-container .act-btn.book-btn {
+    display: inline-block;
+    visibility: visible;
+    opacity: 1;
+    background: var(--primary-btn-color);
+    color: #fff;
+    border: 0;
+    padding: 13px 30px;
+    border-radius: 4px;
+    font-size: 17px;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.page-container .act-btn.call-btn,
+.page-container .act-btn.cal-btn-secondary {
+    display: inline-block;
+    visibility: visible;
+    opacity: 1;
+    margin-inline-start: 10px;
+    padding: 13px 30px;
+    border-radius: 6px;
+    font-size: 17px;
+    text-decoration: none;
+    background: transparent;
+    border: 1.5px solid #000;
+    color: #000;
+}
+
+.page-container .cta-btn.act-btn:focus,
+.page-container .cta-btn.act-btn:focus-visible,
+.page-container .act-btn.book-btn:focus,
+.page-container .act-btn.book-btn:focus-visible,
+.page-container .act-btn.call-btn:focus,
+.page-container .act-btn.call-btn:focus-visible,
+.page-container .act-btn.cal-btn-secondary:focus,
+.page-container .act-btn.cal-btn-secondary:focus-visible,
+.page-container .bvb-acc-trigger:focus,
+.page-container .bvb-acc-trigger:focus-visible,
+.page-container .z-accordianBox h4:focus,
+.page-container .z-accordianBox h4:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+/* —— Type scale (30805) —— */
+.page-container h1 {
+    font-size: 65px;
+    line-height: 1.23;
+    letter-spacing: -2.2px;
+    font-family: var(--zf-secondary-semibold), Zoho_Puvi_SemiBold, sans-serif;
+    margin: 0 0 20px;
+}
+
+.page-container h2 {
+    font-size: 45px;
+    line-height: 1.25;
+    letter-spacing: -1.2px;
+    text-align: center;
+    font-family: var(--zf-primary-bold), Zoho_Puvi_Bold, sans-serif;
+    margin: 0 0 20px;
+}
+
+.page-container h3 {
+    font-size: 20px;
+    line-height: 1.4;
+    width: 100%;
+    font-family: var(--zf-primary-semibold), Zoho_Puvi_SemiBold, sans-serif;
+    margin: 0 0 12px;
+}
+
+.page-container h4 {
+    font-size: 18px;
+    line-height: 1.4;
+    font-family: var(--zf-primary-semibold), Zoho_Puvi_SemiBold, sans-serif;
+    margin: 0 0 10px;
+}
+
+.page-container p,
+.page-container li {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.title-desc,
+.page-container p.title-desc {
+    font-size: 18px;
+    line-height: 1.6;
+    width: 80%;
+    max-width: 900px;
+    margin: 0 auto 10px;
+    text-align: center;
+}
+
+.gradient-text {
+    background: var(--figma-orange-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* —— 1. Hero —— */
+.za-banner-section {
+    padding: 120px 0 100px;
+    background-color: var(--figma-dark-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.za-banner-section::before,
+.za-banner-section::after {
+    content: '';
+    position: absolute;
+    width: 73%;
+    height: 73%;
+    background-image: radial-gradient(var(--figma-peach-glow) 0, transparent 71%);
+    pointer-events: none;
+}
+
+.za-banner-section::before {
+    top: -24%;
+    left: -24%;
+}
+
+.za-banner-section::after {
+    bottom: -24%;
+    right: -24%;
+}
+
+.za-banner-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.za-banner-cont {
+    width: 58%;
+}
+
+.za-banner-cont h1 {
+    max-width: 730px;
+    color: #fff;
+}
+
+.za-banner-cont p {
+    font-size: 20px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0 0 16px;
+}
+
+.za-cta-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 36px;
+}
+
+.za-banner-section .act-btn.call-btn,
+.za-banner-section .act-btn.cal-btn-secondary {
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #fff;
+}
+
+.za-banner-img {
+    width: 42%;
+}
+
+.za-banner-img .bimg,
+.za-banner-img img {
+    max-width: 530px;
+    width: 100%;
+    height: auto;
+    margin: 0 0 0 auto;
+    display: block;
+}
+
+/* —— 3. Key features insights —— */
+.za-insights-section {
+    padding: 90px 0;
+}
+
+.za-insights-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.za-insights-box > .za-insights-item:not(:nth-child(3)) {
+    width: calc(50% - 13px);
+    display: grid;
+    grid-template-rows: repeat(2, max-content) 1fr;
+}
+
+.za-insights-item {
+    background: #f5f5f7;
+    padding: 32px;
+    border-radius: 8px;
+}
+
+.za-insights-item:first-child {
+    background: #fff5eb;
+}
+
+.za-insights-item:nth-child(2) {
+    background: #f0f4ff;
+}
+
+.za-insights-item:nth-child(3) {
+    width: 100%;
+    background: #f5f5f7;
+}
+
+.za-insights-item > p {
+    margin-bottom: 24px;
+}
+
+.za-insights-item img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+}
+
+.za-insights-item > ul {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.za-insights-item > ul li {
+    width: 30%;
+}
+
+.za-insights-item > ul li .za-insights-img {
+    display: flex;
+    min-height: 180px;
+    align-items: flex-end;
+    margin-bottom: 28px;
+}
+
+/* —— 4. Components sticky stack (White label dashboards ×4) —— */
+.sticky-section {
+    padding: 90px 0;
+    background-color: var(--figma-dark-bg);
+}
+
+.sticky-section .content-wrap > .content-main h2,
+.sticky-section .content-wrap > h2,
+.sticky-section .content-wrap h2 {
+    margin: 0;
+    background: var(--figma-orange-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sticky-section .each-box-fort {
+    margin-top: 55px;
+}
+
+.sticky-section .scroll-card {
+    margin-top: 50px;
+    box-sizing: border-box;
+    border-radius: 32px;
+    position: sticky;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #2b2b2b;
+    padding: 30px 40px;
+    box-shadow: 0 0 60px 0 rgba(255, 111, 0, 0.08);
+    transition: transform 0.3s ease;
+    height: 651px;
+}
+
+.sticky-section .scroll-card.card1 { top: 80px; z-index: 1; }
+.sticky-section .scroll-card.card2 { top: 90px; z-index: 2; }
+.sticky-section .scroll-card.card3 { top: 100px; z-index: 3; }
+.sticky-section .scroll-card.card4 { top: 110px; z-index: 4; }
+
+.sticky-section .scroll-card .left-wrapper {
+    width: 40%;
+}
+
+.sticky-section .scroll-card .right-wrapper {
+    width: 60%;
+    text-align: center;
+}
+
+.sticky-section .scroll-card .right-wrapper img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.sticky-section .scroll-card h3 {
+    color: #fff;
+    font-size: 32px;
+    line-height: 1.25;
+    margin: 0 0 16px;
+}
+
+.sticky-section .scroll-card p {
+    color: rgba(255, 255, 255, 0.75);
+    margin: 0;
+}
+
+/* —— 5. How-it-works timeline (6 steps) —— */
+.how-it-works-section {
+    padding: 90px 0;
+    background-color: var(--figma-section-light);
+}
+
+.how-it-works-section .section-header {
+    margin-bottom: 60px;
+}
+
+.how-it-works-section .hiw-timeline {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.how-it-works-section .hiw-step {
+    display: grid;
+    grid-template-columns: 1fr 48px 1fr;
+    align-items: center;
+    min-height: 200px;
+}
+
+.how-it-works-section .step-even .hiw-axis {
+    grid-column: 2;
+}
+
+.how-it-works-section .step-even .hiw-text {
+    grid-column: 3;
+}
+
+.how-it-works-section .hiw-axis {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 100%;
+}
+
+.how-it-works-section .hiw-axis::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    border-left: 2px dashed #d0d7e6;
+    z-index: 0;
+}
+
+.how-it-works-section .hiw-step.hiw-visible .hiw-axis::before {
+    border-left-color: #006fda;
+}
+
+.how-it-works-section .hiw-step:first-child .hiw-axis::before {
+    top: 50%;
+}
+
+.how-it-works-section .hiw-step:last-child .hiw-axis::before {
+    bottom: 50%;
+}
+
+.how-it-works-section .hiw-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    line-height: 1;
+    transform: scale(0);
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+}
+
+.how-it-works-section .hiw-step.hiw-visible .hiw-num {
+    transform: scale(1);
+    background: #ff6f00;
+}
+
+.how-it-works-section .hiw-text {
+    padding: 30px 40px;
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.how-it-works-section .step-odd .hiw-text {
+    transform: translateX(-40px);
+}
+
+.how-it-works-section .step-even .hiw-text {
+    transform: translateX(40px);
+}
+
+.how-it-works-section .hiw-step.hiw-visible .hiw-text {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.how-it-works-section .hiw-text.t-right {
+    padding-right: 50px;
+    padding-left: 0;
+    text-align: right;
+}
+
+.how-it-works-section .hiw-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #93a2b6;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+}
+
+.how-it-works-section .hiw-text h3 {
+    font-size: 20px;
+}
+
+.how-it-works-section .hiw-text p {
+    margin: 0;
+}
+
+/* —— 5. Build vs Buy accordion —— */
+.bvb-section {
+    padding: 90px 0;
+    background-color: var(--figma-section-light);
+}
+
+.bvb-accordion-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+    margin-top: 50px;
+}
+
+.bvb-accordion {
+    flex: 1;
+    min-width: 0;
+}
+
+.bvb-acc-item {
+    border: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.bvb-acc-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+    font-size: 20px;
+    font-family: var(--zf-primary-semibold), Zoho_Puvi_SemiBold, sans-serif;
+    color: #1a1a1a;
+}
+
+.bvb-acc-item.open .bvb-acc-trigger {
+    color: #ff6f00;
+}
+
+.bvb-acc-icon {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.bvb-acc-icon::before,
+.bvb-acc-icon::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.bvb-acc-icon::before {
+    width: 14px;
+    height: 2px;
+}
+
+.bvb-acc-icon::after {
+    width: 2px;
+    height: 14px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.bvb-acc-item.open .bvb-acc-icon::after {
+    transform: translate(-50%, -50%) scaleY(0);
+    opacity: 0;
+}
+
+.bvb-acc-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+}
+
+.bvb-acc-item.open .bvb-acc-body {
+    max-height: 320px;
+}
+
+.bvb-acc-body p {
+    margin: 0 0 24px;
+    padding-right: 24px;
+    color: rgba(0, 0, 0, 0.72);
+}
+
+.bvb-image-panel {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    min-height: 360px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.bvb-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.bvb-img.active {
+    opacity: 1;
+}
+
+/* —— 6. Why choose (dark benefit rows) —— */
+.why-wlr-section {
+    padding: 90px 0;
+    background-color: var(--figma-dark-bg);
+}
+
+.why-wlr-section h2 {
+    color: #fff;
+}
+
+.why-wlr-section .title-desc {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.wlr-grid {
+    display: flex;
+    flex-direction: column;
+    margin-top: 52px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wlr-item {
+    display: grid;
+    grid-template-columns: 80px 280px 1fr;
+    align-items: start;
+    gap: 0 40px;
+    padding: 36px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wlr-num {
+    display: block;
+    font-size: 40px;
+    line-height: 1;
+    font-family: var(--zf-primary-bold), Zoho_Puvi_Bold, sans-serif;
+    letter-spacing: -1px;
+    background: var(--figma-orange-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.wlr-item h3 {
+    font-size: 20px;
+    line-height: 1.4;
+    margin: 0;
+    color: #fff;
+}
+
+.wlr-item p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0;
+}
+
+/* —— 7. Closing CTA —— */
+.za-bottom-section {
+    text-align: center;
+    padding: 90px 0;
+    background-color: var(--figma-dark-bg);
+}
+
+.za-bottom-section h2 {
+    max-width: 920px;
+    margin: 0 auto 36px;
+    letter-spacing: -1.6px;
+    line-height: 1.2;
+    color: #fff;
+}
+
+.za-bottom-section .act-btn.call-btn,
+.za-bottom-section .act-btn.cal-btn-secondary {
+    border-color: rgba(255, 255, 255, 0.6) !important;
+    color: #fff !important;
+}
+
+/* —— 8. FAQ —— */
+.faq-section {
+    padding: 90px 0;
+}
+
+.z-accordian {
+    max-width: 920px;
+    margin: 40px auto 0;
+}
+
+.z-accordianBox {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.z-accordianBox h4 {
+    position: relative;
+    padding: 22px 40px 22px 0;
+    margin: 0;
+    cursor: pointer;
+    font-size: 18px;
+    font-family: var(--zf-primary-semibold), Zoho_Puvi_SemiBold, sans-serif;
+}
+
+.z-accordianBox h4:before {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    line-height: 1;
+    color: #93a2b6;
+}
+
+.z-accordianBox h4.active:before {
+    content: '–';
+    color: #ff6f00;
+}
+
+.z-accordianBox > ul {
+    display: none;
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+}
+
+.z-accordianBox > ul > li {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(0, 0, 0, 0.72);
+}
+
+/* —— Responsive —— */
+@media (max-width: 1240px) {
+    .page-container h1 { font-size: 52px; }
+    .page-container h2 { font-size: 38px; }
+    .wlr-item { grid-template-columns: 70px 220px 1fr; gap: 0 28px; }
+}
+
+@media (max-width: 1080px) {
+    .za-banner-box { flex-direction: column; }
+    .za-banner-cont,
+    .za-banner-img { width: 100%; }
+    .za-banner-img .bimg,
+    .za-banner-img img { margin: 0 auto; }
+    .bvb-accordion-wrap { flex-direction: column; gap: 32px; }
+    .bvb-image-panel { min-height: 280px; width: 100%; }
+    .sticky-section .scroll-card {
+        flex-wrap: wrap;
+        height: auto;
+        position: static;
+        margin: 20px 0 30px;
+        padding: 30px 20px;
+        text-align: center;
+    }
+    .sticky-section .scroll-card .left-wrapper,
+    .sticky-section .scroll-card .right-wrapper { width: 100%; }
+}
+
+@media (max-width: 991px) {
+    .page-container h1 { font-size: 40px; letter-spacing: -1px; }
+    .page-container h2 { font-size: 32px; }
+    .page-container h3 { font-size: 18px; }
+    .page-container p,
+    .page-container li { font-size: 15px; }
+    .za-banner-cont p { font-size: 17px; }
+    .za-insights-box > .za-insights-item:not(:nth-child(3)) { width: 100%; }
+    .za-insights-item > ul { flex-direction: column; }
+    .za-insights-item > ul li { width: 100%; }
+    .how-it-works-section .hiw-step {
+        grid-template-columns: 40px 1fr;
+        min-height: 0;
+        gap: 8px 16px;
+        margin-bottom: 28px;
+    }
+    .how-it-works-section .hiw-axis { grid-column: 1; grid-row: 1; }
+    .how-it-works-section .step-odd .hiw-text,
+    .how-it-works-section .step-even .hiw-text,
+    .how-it-works-section .step-even .hiw-axis {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+        padding: 0;
+        transform: none;
+    }
+    .how-it-works-section .hiw-text.t-right { text-align: left; padding: 0; }
+    .how-it-works-section .hiw-step.hiw-visible .hiw-text { transform: none; }
+    .wlr-item { grid-template-columns: 60px 1fr; gap: 8px 20px; }
+    .wlr-item h3 { grid-column: 2; }
+    .wlr-item p { grid-column: 1 / -1; }
+}
+
+@media (max-width: 767px) {
+    .za-banner-section,
+    .za-insights-section,
+    .sticky-section,
+    .how-it-works-section,
+    .bvb-section,
+    .why-wlr-section,
+    .za-bottom-section,
+    .faq-section { padding: 65px 0; }
+    .page-container h1 { font-size: 32px; }
+    .page-container h2 { font-size: 26px; }
+    .wlr-num { font-size: 32px; }
+    .za-cta-box { flex-direction: column; align-items: stretch; }
+    .page-container .act-btn.call-btn,
+    .page-container .act-btn.cal-btn-secondary { margin-inline-start: 0; }
+}
+
+@media (max-width: 565px) {
+    .za-banner-section,
+    .za-insights-section,
+    .sticky-section,
+    .how-it-works-section,
+    .bvb-section,
+    .why-wlr-section,
+    .za-bottom-section,
+    .faq-section { padding: 40px 0; }
+    .page-container h1 { font-size: 28px; }
+    .page-container h2 { font-size: 22px; }
+    .title-desc { width: 100%; }
+}
+
+@media (max-width: 480px) {
+    .za-insights-item { padding: 24px; }
+    .bvb-acc-trigger { font-size: 17px; }
+}
+
+@media (max-width: 350px) {
+    .page-container h1 { font-size: 24px; }
+}

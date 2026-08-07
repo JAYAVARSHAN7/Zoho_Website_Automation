@@ -1,0 +1,31 @@
+{
+  "extracted_at": "2026-08-06T08:51:17.459Z",
+  "source_file": "C:\\Users\\jegap\\AppData\\Local\\Temp\\zwpb-writer-api\\writer-0tpwm8b4c9d9e4a3e424dbdf7e942cdf89956-1786006277212.docx",
+  "output_file": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\z_workflow\\briefs\\build-msha0tsf.txt",
+  "extraction_method": "writer_api",
+  "page_count": 1,
+  "merged_length": 9934,
+  "footer_chars": null,
+  "per_page_lengths": [],
+  "quality": {
+    "warnings": [],
+    "errors": []
+  },
+  "inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 3,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 9947
+  },
+  "archetype_guess": "white-label-reporting-landing",
+  "writer_doc_title": "whitelabel",
+  "source_url": "https://writer.zoho.in/writer/open/0tpwm8b4c9d9e4a3e424dbdf7e942cdf89956",
+  "document_id": "0tpwm8b4c9d9e4a3e424dbdf7e942cdf89956"
+}

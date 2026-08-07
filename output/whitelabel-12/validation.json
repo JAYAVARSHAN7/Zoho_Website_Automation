@@ -1,0 +1,84 @@
+{
+  "pass": true,
+  "output_dir": "C:\\Users\\jegap\\Downloads\\Web-pages (1)\\Web-pages\\output\\whitelabel-12",
+  "slug": "whitelabel-12",
+  "archetype": "white-label-reporting-landing",
+  "inventory": {
+    "example_row": 0,
+    "impl_step": 0,
+    "feature_block": 0,
+    "persona_block": 0,
+    "benefit_block": 0,
+    "za_inner_testimonials": 0,
+    "z_accordian_box": 3,
+    "cont_sec": 0,
+    "banner": 4,
+    "tabsection": 0,
+    "faq_section": 1,
+    "cta_button_count": 2,
+    "cta_texts": [
+      "Book my Demo",
+      "Book my Demo"
+    ],
+    "h1_count": 1,
+    "has_page_container": true,
+    "has_nav_placeholder": true,
+    "has_footer_placeholder": true,
+    "has_zoho_placeholder": true,
+    "has_placehold_co": false,
+    "has_local_assets": false,
+    "has_cta_visibility_override": true,
+    "has_brand_cta_token": true,
+    "pre_banner_section": 0,
+    "has_pre_banner_background": false
+  },
+  "brief_inventory": {
+    "step_count": 0,
+    "step_numbers": [],
+    "faq_count": 3,
+    "page_markers": [],
+    "image_placeholder_count": 0,
+    "has_testimonials_heading": false,
+    "has_see_all_testimonials": false,
+    "has_dresner": false,
+    "has_how_it_works": false,
+    "rating_platforms": [],
+    "char_count": 9947,
+    "example_row_count": 0,
+    "example_row_missing": [],
+    "impl_step_count": 0,
+    "impl_step_missing": [],
+    "feature_block_count": 0,
+    "feature_block_missing": [],
+    "persona_block_count": 0,
+    "persona_block_missing": [],
+    "benefit_block_count": 0,
+    "benefit_block_missing": [],
+    "customer_story_count": 0,
+    "customer_story_missing": []
+  },
+  "banner_audit": {
+    "hero_bg_fingerprint": "background-color:var(--figma-dark-bg)",
+    "closing_bg_fingerprint": null,
+    "mid_white_bg_fingerprint": null,
+    "slots": [
+      {
+        "type": "hero",
+        "class": "za-banner-section",
+        "banner_slot": "hero",
+        "bg_treatment": "figma-dark-bg"
+      },
+      {
+        "type": "cta",
+        "class": "za-bottom-section",
+        "banner_slot": "closing-cta",
+        "bg_treatment": "figma-dark-bg"
+      }
+    ]
+  },
+  "errors": [],
+  "warnings": [
+    "Mandatory CSS snippet may be missing or altered: COPY wholesale: z_workflow/gold-snippets/white-label-reporti…"
+  ],
+  "validated_at": "2026-08-06T09:02:41.581Z"
+}

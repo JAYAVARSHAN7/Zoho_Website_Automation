@@ -17,8 +17,12 @@ const state = {
   es: null,
   reviseOpen: false,
   reviseScope: 'general',
+  /** Pending revise reference images: [{ id, file, name, previewUrl }] */
+  reviseImages: [],
   building: false,
-  selectedTemplate: null,  // null = auto-detect, or a template id string
+  selectedTemplate: null,  // null = auto-detect, or a catalogue clone template id
+  /** Explicit build type: 'auto' | 'template' — drives the two mode cards */
+  architectureKind: 'auto',
   selectedPalette: null,   // null = reference colours, or P-01…P-10
   pagePalettes: [],        // loaded from GET /api/palettes
   livePreview: {           // unused — live pages load inside each card iframe
@@ -44,13 +48,50 @@ const state = {
     saving: false,
     status: '',
     error: ''
-  }
+  },
+  /** Phase log accordion open */
+  phasesExpanded: false,
+  /** Elapsed-time ticker for the active pipeline step */
+  activityTimer: null
 };
 
 // ── Template catalogue (webtemplate archetypes from GET /api/templates) ─
 let TEMPLATES = [
-  { id: null, name: 'Auto-detect', desc: 'Match Writer brief → best architecture', url: null, isAuto: true, thumb: null }
+  { id: null, name: 'Auto-detect', desc: 'Match Writer brief → section patterns · compose', url: null, isAuto: true, thumb: null }
 ];
+
+/** Build mode: 'auto' | 'template' */
+function architectureMode() {
+  if (state.architectureKind === 'auto' || state.architectureKind === 'template') {
+    return state.architectureKind;
+  }
+  if (!state.selectedTemplate) return 'auto';
+  return 'template';
+}
+
+function syncArchitectureKindFromTemplate() {
+  if (!state.selectedTemplate) state.architectureKind = 'auto';
+  else state.architectureKind = 'template';
+}
+
+function isCloneTemplateId(id = state.selectedTemplate) {
+  if (!id) return false;
+  const t = TEMPLATES.find((x) => x.id === id);
+  if (!t) return true;
+  return t.mode === 'clone_webtemplate' || !t.isAuto;
+}
+
+function selectBuildMode(kind) {
+  state.architectureKind = kind;
+  if (kind === 'auto') {
+    state.selectedTemplate = null;
+  } else if (kind === 'template') {
+    // Leaving Auto — clear so user explicitly picks a catalogue card
+    if (!state.selectedTemplate) {
+      state.selectedTemplate = null;
+    }
+  }
+}
 
 const THUMB_SVGS = {
   spreadsheet: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
@@ -189,6 +230,18 @@ const PHASE_META = {
   6: 'Phase 6 — Production build',
   validation: 'Validation — validate:output'
 };
+
+/** Built-in pipeline steps — mirrors orchestrator PIPELINE_STEPS. */
+const PIPELINE_STEPS = [
+  { id: 'extract', label: 'Extract Writer brief' },
+  { id: 'validate_brief', label: 'Validate brief' },
+  { id: 'match', label: 'Match section patterns' },
+  { id: 'tokens', label: 'Design tokens' },
+  { id: 'blueprint', label: 'Page blueprint' },
+  { id: 'compose', label: 'Compose page' },
+  { id: 'validate_output', label: 'Validate output' }
+];
+
 const HARD_STOP_TITLES = {
   login_wall: 'Zoho login wall',
   extraction_failed: 'Writer extraction failed',
@@ -230,11 +283,11 @@ async function loadTemplates() {
     const data = await api('/api/templates');
     const list = data.templates || [];
     TEMPLATES = list
-      .filter((t) => t.isAuto || t.id !== 'firebird-landing')
+      .filter((t) => t.isAuto || (t.id !== 'firebird-landing' && t.mode === 'clone_webtemplate'))
       .map((t) => ({
-      ...t,
-      thumb: thumbFor(t)
-    }));
+        ...t,
+        thumb: thumbFor(t)
+      }));
   } catch {
     // Keep Auto-detect fallback already in TEMPLATES
   }
@@ -582,15 +635,21 @@ function wireCatalogueLiveFrames(root) {
 }
 
 function renderCatalogue() {
-  const auto = TEMPLATES.find((t) => t.isAuto) || TEMPLATES[0];
-  const clones = TEMPLATES.filter((t) => !t.isAuto && t.id !== 'firebird-landing');
+  const mode = architectureMode();
+  const clones = TEMPLATES.filter(
+    (t) => !t.isAuto && t.id !== 'firebird-landing'
+  );
+  const showTemplateGrid = mode === 'template';
+  const selectedTpl = showTemplateGrid
+    ? TEMPLATES.find((t) => t.id === state.selectedTemplate)
+    : null;
 
   return `
     <section class="architecture-section" aria-labelledby="architecture-heading">
       <div class="architecture-header">
         <div>
-          <h3 class="step-title" id="architecture-heading">2. Select architecture</h3>
-          <p class="architecture-sub">Live Zoho pages load inside each card — scroll the site in the box. Click <strong>Use this</strong> to lock the architecture.</p>
+          <h3 class="step-title" id="architecture-heading">2. Select build type</h3>
+          <p class="architecture-sub">Choose one: <strong>Auto-detect</strong> or <strong>Template</strong> (pick a live clone architecture).</p>
         </div>
         <div id="tpl-badge-container">
           <div id="tpl-badge-url"></div>
@@ -599,23 +658,25 @@ function renderCatalogue() {
       </div>
 
       <div class="architecture-body">
-        <div class="catalogue-pane">
-          ${auto ? `
-          <div class="tpl-card auto-card${state.selectedTemplate === null ? ' selected' : ''}" data-tpl-id="__auto__" role="button" tabindex="0" aria-pressed="${state.selectedTemplate === null ? 'true' : 'false'}">
-            <div class="tpl-check" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="tpl-thumb-auto">✨</div>
-            <div class="tpl-info">
-              <div class="tpl-name-row">
-                <div class="tpl-name">${esc(auto.name)}</div>
-              </div>
-              <div class="tpl-desc">${esc(auto.desc)}</div>
-            </div>
-          </div>` : ''}
+        <div class="build-mode-row" role="radiogroup" aria-label="Build type">
+          <button type="button" class="build-mode-card${mode === 'auto' ? ' selected' : ''}" data-build-mode="auto" aria-pressed="${mode === 'auto' ? 'true' : 'false'}">
+            <span class="build-mode-icon" aria-hidden="true">✨</span>
+            <span class="build-mode-body">
+              <strong>Auto-detect</strong>
+              <small>Match Writer brief → section patterns · compose</small>
+            </span>
+          </button>
+          <button type="button" class="build-mode-card${mode === 'template' ? ' selected' : ''}" data-build-mode="template" aria-pressed="${mode === 'template' ? 'true' : 'false'}">
+            <span class="build-mode-icon" aria-hidden="true">📐</span>
+            <span class="build-mode-body">
+              <strong>Template</strong>
+              <small>${selectedTpl ? `Selected: ${esc(selectedTpl.name)}` : 'Pick a live clone architecture below'}</small>
+            </span>
+          </button>
+        </div>
 
+        <div class="catalogue-pane${showTemplateGrid ? '' : ' is-collapsed'}" id="template-catalogue-pane" ${showTemplateGrid ? '' : 'hidden'}>
+          <div class="catalogue-pane-label">Clone architectures — click <strong>Use this</strong> to lock one</div>
           <div class="catalogue-scroll" id="catalogue-grid" role="listbox" aria-label="Clone architectures">
             <div class="catalogue-grid">
               ${clones.map((t) => `
@@ -748,28 +809,28 @@ function renderNewBuild(el) {
       <div class="step-section build-step" style="margin-top:0">
         <h3 class="step-title">3. Build your page</h3>
 
-        ${state.selectedTemplate
+        ${isCloneTemplateId()
           ? `<div class="clone-palette-note" role="status">
               <strong>Clone architecture</strong>
               <small>Full live webtemplate clone · live colours, brands &amp; report slider kept · palette / injects disabled</small>
             </div>`
           : renderPalettePicker()}
 
-        <div class="build-options${state.selectedTemplate ? ' build-options-clone-locked' : ''}" id="build-options" role="group" aria-label="Optional inject blocks" ${state.selectedTemplate ? 'aria-disabled="true"' : ''}>
+        <div class="build-options${isCloneTemplateId() ? ' build-options-clone-locked' : ''}" id="build-options" role="group" aria-label="Optional inject blocks" ${isCloneTemplateId() ? 'aria-disabled="true"' : ''}>
           <label class="build-option" title="Inject Trusted Brands after hero — variant follows architecture (marquee vs branding-section)">
-            <input type="checkbox" id="opt-trusted-brands" ${state.selectedTemplate ? 'disabled' : ''} />
+            <input type="checkbox" id="opt-trusted-brands" ${isCloneTemplateId() ? 'disabled' : ''} />
             <span class="build-option-text">
               <strong>★ Trusted Brands</strong>
-              <small id="tb-variant-hint">${state.selectedTemplate
+              <small id="tb-variant-hint">${isCloneTemplateId()
                 ? 'Off for clone — live brand band / counts stay on the page'
                 : 'Variant from architecture: <em>marquee</em> (BI default) or <em>branding-section</em> (Mobile Apps / Shopify — counter LEFT + logo grid)'}</small>
             </span>
           </label>
           <label class="build-option" title="Inject empty analysts quotes + ratings shell before closing CTA">
-            <input type="checkbox" id="opt-report-slider" ${state.selectedTemplate ? 'disabled' : ''} />
+            <input type="checkbox" id="opt-report-slider" ${isCloneTemplateId() ? 'disabled' : ''} />
             <span class="build-option-text">
               <strong>★ Report Slider</strong>
-              <small>${state.selectedTemplate
+              <small>${isCloneTemplateId()
                 ? 'Off for clone — live .report-slider / ratings hydrate from cloned JS'
                 : 'Black/white placeholder shell before Ready to build… banner'}</small>
             </span>
@@ -800,9 +861,10 @@ function renderNewBuild(el) {
   // ── Catalogue selection ─────────────────────
   function updateTemplateBadges() {
     const tpl = TEMPLATES.find((t) => t.id === state.selectedTemplate);
-    const badgeHtml = tpl && !tpl.isAuto
-      ? `<div class="tpl-active-badge">📐 ${esc(tpl.name)} clone architecture locked <button id="clear-tpl" aria-label="Clear template">✕</button></div>`
-      : '';
+    let badgeHtml = '';
+    if (isCloneTemplateId()) {
+      badgeHtml = `<div class="tpl-active-badge">📐 ${esc(tpl?.name || 'Clone')} clone architecture locked <button id="clear-tpl" aria-label="Clear template">✕</button></div>`;
+    }
     const badgeUrl  = document.getElementById('tpl-badge-url');
     const badgeDocx = document.getElementById('tpl-badge-docx');
     if (badgeUrl)  badgeUrl.innerHTML  = badgeHtml;
@@ -811,6 +873,7 @@ function renderNewBuild(el) {
       btn.onclick = (e) => {
         e.stopPropagation();
         state.selectedTemplate = null;
+        state.architectureKind = 'auto';
         renderNewBuild(el);
       };
     });
@@ -819,20 +882,21 @@ function renderNewBuild(el) {
   function syncPaletteSlot() {
     const buildStep = el.querySelector('.build-step');
     if (!buildStep) return;
-    const oldPicker = buildStep.querySelector('.palette-picker, .clone-palette-note');
+    buildStep.querySelectorAll('.palette-picker, .clone-palette-note').forEach((n) => n.remove());
     const wrap = document.createElement('div');
-    wrap.innerHTML = state.selectedTemplate
-      ? `<div class="clone-palette-note" role="status">
+    if (isCloneTemplateId()) {
+      wrap.innerHTML = `<div class="clone-palette-note" role="status">
            <strong>Clone architecture</strong>
            <small>Full live webtemplate clone · live colours, brands &amp; report slider kept · palette / injects disabled</small>
-         </div>`
-      : renderPalettePicker();
-    const next = wrap.firstElementChild;
-    if (oldPicker && next) oldPicker.replaceWith(next);
-    else if (!oldPicker && next) {
-      const opts = buildStep.querySelector('.build-options');
-      if (opts) buildStep.insertBefore(next, opts);
+         </div>`;
+    } else {
+      wrap.innerHTML = renderPalettePicker();
     }
+    const opts = buildStep.querySelector('.build-options');
+    [...wrap.children].forEach((n) => {
+      if (opts) buildStep.insertBefore(n, opts);
+      else buildStep.appendChild(n);
+    });
     document.getElementById('palette-grid')?.addEventListener('click', onPaletteClick);
   }
 
@@ -843,7 +907,7 @@ function renderNewBuild(el) {
     const optRs = document.getElementById('opt-report-slider');
     const tbHint = document.getElementById('tb-variant-hint');
     const rsLabel = optRs?.closest('.build-option')?.querySelector('.build-option-text small');
-    const locked = Boolean(state.selectedTemplate);
+    const locked = isCloneTemplateId();
     if (opts) {
       opts.classList.toggle('build-options-clone-locked', locked);
       opts.setAttribute('aria-disabled', locked ? 'true' : 'false');
@@ -869,7 +933,7 @@ function renderNewBuild(el) {
   }
 
   function onPaletteClick(e) {
-    if (state.selectedTemplate) return;
+    if (isCloneTemplateId()) return;
     const card = e.target.closest('.palette-card');
     if (!card) return;
     const raw = card.dataset.paletteId;
@@ -883,43 +947,38 @@ function renderNewBuild(el) {
 
   function selectArchitecture(chosen) {
     state.selectedTemplate = chosen;
-    if (chosen) state.selectedPalette = null;
-    document.querySelectorAll('.architecture-section .tpl-card').forEach((c) => {
-      const cid = c.dataset.tplId === '__auto__' ? null : c.dataset.tplId;
-      const on = cid === chosen;
-      c.classList.toggle('selected', on);
-      c.setAttribute('aria-pressed', String(on));
-      if (c.hasAttribute('aria-selected')) c.setAttribute('aria-selected', String(on));
-      const useBtn = c.querySelector('.tpl-use-btn');
-      if (useBtn) useBtn.textContent = on ? 'Selected' : 'Use this';
-    });
-    updateTemplateBadges();
-    syncPaletteSlot();
-    syncCloneInjectOptions();
+    if (chosen === null) state.architectureKind = 'auto';
+    else state.architectureKind = 'template';
+    if (isCloneTemplateId(chosen)) state.selectedPalette = null;
+    renderNewBuild(el);
   }
+
+  function applyBuildMode(kind) {
+    selectBuildMode(kind);
+    if (isCloneTemplateId()) state.selectedPalette = null;
+    renderNewBuild(el);
+  }
+
+  document.querySelectorAll('.architecture-section [data-build-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => applyBuildMode(btn.dataset.buildMode));
+  });
 
   document.getElementById('catalogue-grid')?.addEventListener('click', (e) => {
     const useBtn = e.target.closest('.tpl-use-btn');
     if (useBtn) {
       e.preventDefault();
       e.stopPropagation();
-      selectArchitecture(useBtn.dataset.tplSelect || null);
+      state.architectureKind = 'template';
+      state.selectedTemplate = useBtn.dataset.tplSelect || null;
+      if (isCloneTemplateId(state.selectedTemplate)) state.selectedPalette = null;
+      renderNewBuild(el);
       return;
     }
-    // Clicks on the live iframe stay inside the iframe — only info bar / chrome select
     if (e.target.closest('.tpl-live-box, .tpl-live-iframe')) return;
-  });
-  document.querySelector('.architecture-section .tpl-card.auto-card')?.addEventListener('click', () => {
-    selectArchitecture(null);
-  });
-  document.querySelector('.architecture-section .tpl-card.auto-card')?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      selectArchitecture(null);
-    }
   });
   if (state.selectedTemplate === 'firebird-landing') {
     state.selectedTemplate = null;
+    state.architectureKind = 'auto';
   }
   updateTemplateBadges();
   syncCloneInjectOptions();
@@ -933,7 +992,7 @@ function renderNewBuild(el) {
     });
   });
 
-  // ── Palette selection (Auto-detect only) ─────────────────
+  // ── Palette selection (Auto-detect) ─────────────────
   document.getElementById('palette-grid')?.addEventListener('click', onPaletteClick);
 
   // ── Tab switching ──────────────────────────────
@@ -965,7 +1024,7 @@ function renderNewBuild(el) {
   const optRs    = document.getElementById('opt-report-slider');
 
   const readBuildOptions = () => {
-    const cloneLocked = Boolean(state.selectedTemplate);
+    const cloneLocked = isCloneTemplateId();
     return {
       // Clone architecture: never send palette / Trusted Brands / Report Slider —
       // live webtemplate already includes brands, counts, and report-slider shells + JS.
@@ -979,6 +1038,10 @@ function renderNewBuild(el) {
     err.textContent = '';
     const url = input.value.trim();
     if (!/writer\.zoho\./i.test(url)) { err.textContent = 'Enter a valid writer.zoho.* document URL.'; return; }
+    if (architectureMode() === 'template' && !state.selectedTemplate) {
+      err.textContent = 'Pick a template card below (Use this), or switch to Auto-detect.';
+      return;
+    }
     const opts = readBuildOptions();
     goBuild.disabled = true;
     goBuild.textContent = 'Starting…';
@@ -1098,8 +1161,14 @@ async function openRun(id) {
   state.view = 'run';
   state.activeRunId = id;
   state.reviseOpen = false;
+  state.phasesExpanded = false;
+  stopActivityRotation();
   const data = await api(`/api/runs/${id}`);
   state.run = data.run; state.events = data.events; state.revisions = data.revisions; state.approval = data.approval;
+  // Expand phases for finished runs so history is usable without an extra click.
+  if (['awaiting_review', 'approved', 'promoted', 'failed'].includes(state.run?.status)) {
+    state.phasesExpanded = true;
+  }
   renderThreads();
   renderRun(document.getElementById('main-inner'));
   // Stream live if the run is still active.
@@ -1121,7 +1190,7 @@ function connectStream(id) {
   ['log', 'phase_start', 'phase_done', 'hard_stop', 'output', 'status', 'extract_result',
    'validate_brief_ok', 'match_result', 'design_tokens', 'blueprint', 'files_written',
    'validate_output_ok', 'awaiting_review', 'run_failed', 'approved', 'revise_start',
-   'revise_requested', 'run_created', 'run_failed', 'login_prompt'].forEach((t) => es.addEventListener(t, onEvt));
+   'revise_requested', 'run_created', 'run_failed', 'login_prompt', 'activity', 'pipeline_step'].forEach((t) => es.addEventListener(t, onEvt));
   es.onmessage = onEvt;
   es.onerror = () => { /* browser auto-retries */ };
 }
@@ -1135,6 +1204,7 @@ function handleEvent(ev) {
   }
   if (ev.type === 'status') {
     if (state.run) state.run.status = ev.status;
+    if (ev.payload?.activity && state.run) state.run.activity = ev.payload.activity;
     const r = state.runs.find((x) => x.id === state.activeRunId); if (r) r.status = ev.status;
     renderThreads();
     // refresh run header + review bar
@@ -1142,10 +1212,21 @@ function handleEvent(ev) {
     renderRun(document.getElementById('main-inner'));
     return;
   }
+  if (ev.type === 'activity' && state.run) {
+    state.run.activity = ev.payload?.message || state.run.activity;
+  }
   // Dedup by id
   if (ev.id && state.events.some((e) => e.id === ev.id)) return;
   state.events.push(ev);
-  if (state.view === 'run') renderRun(document.getElementById('main-inner'));
+  if (state.view === 'run') {
+    // Keep step stack stable during log floods; refresh on real milestones.
+    const quietTypes = ['log', 'activity'];
+    if (quietTypes.includes(ev.type) && !state.phasesExpanded) {
+      /* step stack updates on pipeline_step / status / milestones */
+    } else {
+      renderRun(document.getElementById('main-inner'));
+    }
+  }
 
   if (ev.type === 'output' && ev.payload?.open_in_new_tab && ev.payload?.preview_url) {
     // Auto-open the generated page in a new tab (once).
@@ -1190,6 +1271,208 @@ function hasGeneratedOutput(run) {
   return false;
 }
 
+function stopActivityRotation() {
+  if (state.activityTimer) {
+    clearInterval(state.activityTimer);
+    state.activityTimer = null;
+  }
+}
+
+function isRunLive(run) {
+  return !['awaiting_review', 'approved', 'promoted', 'failed'].includes(run?.status);
+}
+
+function fmtElapsed(ms) {
+  if (!Number.isFinite(ms) || ms < 0) return '';
+  const sec = Math.floor(ms / 1000);
+  if (sec < 60) return `${sec}s`;
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}m ${s.toString().padStart(2, '0')}s`;
+}
+
+/**
+ * Derive the real pipeline step stack from pipeline_step events + milestone fallbacks.
+ * States: pending | active | done | failed
+ */
+function derivePipelineSteps(events, run) {
+  const byId = new Map(PIPELINE_STEPS.map((s) => [s.id, {
+    ...s,
+    state: 'pending',
+    startedAt: null,
+    endedAt: null,
+    label: s.label
+  }]));
+
+  for (const ev of events) {
+    if (ev.type !== 'pipeline_step') continue;
+    const id = ev.payload?.id;
+    const row = byId.get(id);
+    if (!row) continue;
+    const st = ev.payload.state;
+    if (st === 'active') {
+      row.state = 'active';
+      row.startedAt = ev.payload.at || ev.created_at;
+      row.endedAt = null;
+      if (ev.payload.label) row.label = ev.payload.label;
+    } else if (st === 'done') {
+      row.state = 'done';
+      row.endedAt = ev.payload.at || ev.created_at;
+      if (!row.startedAt) row.startedAt = ev.payload.at || ev.created_at;
+      if (ev.payload.label) row.label = ev.payload.label;
+    } else if (st === 'failed') {
+      row.state = 'failed';
+      row.endedAt = ev.payload.at || ev.created_at;
+    }
+  }
+
+  // Fallback for older runs / missing pipeline_step events
+  const has = (type) => events.some((e) => e.type === type);
+  const firstAt = (type) => events.find((e) => e.type === type)?.created_at || null;
+
+  if (byId.get('extract').state === 'pending' && (has('extract_result') || run?.status !== 'extracting')) {
+    if (has('extract_result')) {
+      byId.get('extract').state = 'done';
+      byId.get('extract').endedAt = firstAt('extract_result');
+    }
+  }
+  if (byId.get('validate_brief').state === 'pending' && has('validate_brief_ok')) {
+    byId.get('validate_brief').state = 'done';
+    byId.get('validate_brief').endedAt = firstAt('validate_brief_ok');
+  }
+  if (byId.get('match').state === 'pending' && has('match_result')) {
+    byId.get('match').state = 'done';
+    byId.get('match').endedAt = firstAt('match_result');
+  }
+  if (byId.get('tokens').state === 'pending' && has('design_tokens')) {
+    byId.get('tokens').state = 'done';
+    byId.get('tokens').endedAt = firstAt('design_tokens');
+  }
+  if (byId.get('blueprint').state === 'pending' && has('blueprint')) {
+    byId.get('blueprint').state = 'done';
+    byId.get('blueprint').endedAt = firstAt('blueprint');
+  }
+  if (byId.get('compose').state === 'pending' && has('files_written')) {
+    byId.get('compose').state = 'done';
+    byId.get('compose').endedAt = firstAt('files_written');
+  }
+  if (byId.get('validate_output').state === 'pending' && has('validate_output_ok')) {
+    byId.get('validate_output').state = 'done';
+    byId.get('validate_output').endedAt = firstAt('validate_output_ok');
+  }
+
+  // Map current run.status → active step when no explicit pipeline_step yet
+  const statusToStep = {
+    extracting: 'extract',
+    matching: 'match',
+    tokens: 'tokens',
+    blueprint: 'blueprint',
+    building: 'compose',
+    validating: 'validate_output',
+    revising: 'compose'
+  };
+  const live = isRunLive(run);
+  if (live) {
+    const activeId = statusToStep[run?.status];
+    // Prefer activity hint: validating brief while still "extracting"
+    let preferId = activeId;
+    if (run?.status === 'extracting' && /validat/i.test(run?.activity || '')) {
+      preferId = 'validate_brief';
+    }
+    if (preferId && byId.get(preferId)?.state === 'pending') {
+      // Mark earlier unfinished as done if later steps are active (gap fill)
+      const order = PIPELINE_STEPS.map((s) => s.id);
+      const idx = order.indexOf(preferId);
+      for (let i = 0; i < idx; i++) {
+        const prev = byId.get(order[i]);
+        if (prev.state === 'pending') prev.state = 'done';
+      }
+      byId.get(preferId).state = 'active';
+      if (!byId.get(preferId).startedAt) byId.get(preferId).startedAt = new Date().toISOString();
+    }
+  }
+
+  if (run?.status === 'failed') {
+    const active = [...byId.values()].find((s) => s.state === 'active');
+    if (active) active.state = 'failed';
+  }
+
+  if (['awaiting_review', 'approved', 'promoted'].includes(run?.status)) {
+    for (const s of byId.values()) {
+      if (s.state === 'active' || s.state === 'pending') s.state = 'done';
+    }
+  }
+
+  return PIPELINE_STEPS.map((s) => byId.get(s.id));
+}
+
+function renderActivityChat(run) {
+  const live = isRunLive(run);
+  const steps = derivePipelineSteps(state.events, run);
+  const active = steps.find((s) => s.state === 'active');
+  const failed = steps.find((s) => s.state === 'failed');
+  const headline = failed
+    ? `Stopped · ${failed.label}`
+    : active
+      ? active.label
+      : live
+        ? 'Starting…'
+        : 'Pipeline complete';
+  const hint = state.phasesExpanded
+    ? 'Hide detailed logs'
+    : 'Click for detailed logs';
+  const now = Date.now();
+
+  const rows = steps.map((s) => {
+    let mark = '○';
+    let cls = 'pending';
+    if (s.state === 'done') { mark = '✓'; cls = 'done'; }
+    else if (s.state === 'active') { mark = '●'; cls = 'active'; }
+    else if (s.state === 'failed') { mark = '✕'; cls = 'failed'; }
+
+    let time = '';
+    if (s.state === 'active' && s.startedAt) {
+      time = fmtElapsed(now - new Date(s.startedAt).getTime());
+    } else if ((s.state === 'done' || s.state === 'failed') && s.startedAt && s.endedAt) {
+      time = fmtElapsed(new Date(s.endedAt).getTime() - new Date(s.startedAt).getTime());
+    } else if ((s.state === 'done' || s.state === 'failed') && s.endedAt && !s.startedAt) {
+      time = '';
+    }
+    return `<li class="pipe-step ${cls}" data-step="${esc(s.id)}">
+      <span class="pipe-mark" aria-hidden="true">${mark}</span>
+      <span class="pipe-label">${esc(s.label)}</span>
+      ${time ? `<span class="pipe-time" data-started="${s.state === 'active' && s.startedAt ? esc(s.startedAt) : ''}">${esc(time)}</span>` : '<span class="pipe-time"></span>'}
+    </li>`;
+  }).join('');
+
+  return `<div class="activity-chat${live ? ' is-live' : ' is-done'}${state.phasesExpanded ? ' is-expanded' : ''}" id="activity-chat">
+    <button type="button" class="activity-bubble" id="activity-toggle" aria-expanded="${state.phasesExpanded ? 'true' : 'false'}">
+      ${live && !failed ? '<span class="activity-spinner" aria-hidden="true"></span>' : '<span class="activity-check" aria-hidden="true">✓</span>'}
+      <span class="activity-copy">
+        <span class="activity-line">
+          <span class="activity-verb" id="activity-verb">${esc(headline)}</span>${live && active ? '<span class="activity-ellipsis">…</span>' : ''}
+        </span>
+        <span class="activity-sub">${failed ? 'Hard stop' : live ? 'Built-in pipeline · live' : 'All steps finished'}</span>
+      </span>
+      <span class="activity-hint">${esc(hint)} <span class="caret">${state.phasesExpanded ? '▴' : '▾'}</span></span>
+    </button>
+    <ol class="pipeline-stack" id="pipeline-stack">${rows}</ol>
+  </div>`;
+}
+
+function startActivityRotation(run) {
+  stopActivityRotation();
+  if (!isRunLive(run)) return;
+  // Tick elapsed time on the active step only — no fake verb rotation.
+  state.activityTimer = setInterval(() => {
+    const el = document.querySelector('.pipe-step.active .pipe-time[data-started]');
+    if (!el) return;
+    const started = el.getAttribute('data-started');
+    if (!started) return;
+    el.textContent = fmtElapsed(Date.now() - new Date(started).getTime());
+  }, 1000);
+}
+
 function renderRun(el) {
   if (!el || !state.run) return;
   const run = state.run;
@@ -1201,14 +1484,14 @@ function renderRun(el) {
     : null;
   const showOutput = outputReady && run.status !== 'failed' && previewUrl;
   const groups = groupByPhase(state.events);
-  const isTerminal = ['approved', 'promoted', 'failed'].includes(run.status);
-  const active = !isTerminal && run.status !== 'awaiting_review';
+  const writerTitle = run.writer_doc_title || run.page_title || '';
 
   el.innerHTML = `
     <div class="run-head">
       <div>
         <h2>${esc(run.page_title || run.slug || 'Building…')}</h2>
         <div class="url">${esc(run.writer_doc_url)}</div>
+        ${writerTitle ? `<div class="writer-doc-line">Writer · ${esc(writerTitle)}</div>` : ''}
         ${run.trusted_brands ? '<span class="chip tb-chip" title="Trusted Brands inject — variant from architecture (marquee or branding-section)">★ Trusted Brands</span>' : ''}
         ${run.report_slider ? '<span class="chip rs-chip" title="Empty report-slider shell injected before closing Ready to build banner">★ Report Slider</span>' : ''}
         ${run.palette_id ? `<span class="chip palette-chip" title="Page colour palette override">🎨 ${esc((state.pagePalettes.find((p) => p.id === run.palette_id)?.label) || run.palette_id)}</span>` : ''}
@@ -1217,12 +1500,14 @@ function renderRun(el) {
       <span class="chip ${run.status}">${run.status.replace(/_/g, ' ')}</span>
     </div>
     ${hardStop ? renderHardStop(hardStop) : ''}
-    ${showOutput ? renderOutputCard({ payload: { preview_url: previewUrl, output_path: run.output_path || `output/${run.slug}/` } }) : ''}
-    <div id="phases">${groups.map(renderPhase).join('')}</div>
-    ${state.revisions.length ? renderRevisionLog() : ''}
+    ${showOutput ? renderOutputCard({ payload: { preview_url: previewUrl, output_path: run.output_path || `output/${run.slug}/`, writer_doc_title: writerTitle, writer_doc_url: run.writer_doc_url } }) : ''}
+    ${renderActivityChat(run)}
+    <div id="phases" class="phases-panel${state.phasesExpanded ? ' is-open' : ''}">${state.phasesExpanded ? groups.map(renderPhase).join('') : ''}</div>
+    ${state.revisions.length && state.phasesExpanded ? renderRevisionLog() : ''}
     ${['awaiting_review', 'approved', 'revising'].includes(run.status) ? renderReviewDock(run, previewUrl) : ''}
   `;
   wireRun(run);
+  startActivityRotation(run);
   // Auto-scroll active logs
   el.querySelectorAll('.log').forEach((l) => { l.scrollTop = l.scrollHeight; });
 }
@@ -1232,6 +1517,8 @@ function renderPhase(g) {
     return `<div class="phase collapsed"><div class="phase-head" data-toggle><span class="dot"></span>${esc(g.title)}<span class="caret">▾</span></div><div class="phase-body"><div style="color:var(--muted);font-size:12px">Pending…</div></div></div>`;
   }
   const cls = g.failed ? 'failed' : g.done ? 'done' : 'active';
+  // Active phase expanded; done/failed/pending start collapsed.
+  const startCollapsed = cls === 'active' ? '' : ' collapsed';
   let body = '';
   const d = g.data;
   if (d.extract_result) {
@@ -1257,7 +1544,7 @@ function renderPhase(g) {
   if (g.logs.length) {
     body += `<div class="log">${g.logs.map((l) => `<span class="ts">${fmtTime(l.created_at).split(', ')[1] || ''}</span>  ${esc(l.payload.message)}`).join('\n')}</div>`;
   }
-  return `<div class="phase ${cls}"><div class="phase-head" data-toggle><span class="dot"></span>${esc(g.title)}<span class="caret">▾</span></div><div class="phase-body">${body || '<div style="color:var(--muted)">…</div>'}</div></div>`;
+  return `<div class="phase ${cls}${startCollapsed}"><div class="phase-head" data-toggle><span class="dot"></span>${esc(g.title)}<span class="caret">▾</span></div><div class="phase-body">${body || '<div style="color:var(--muted)">…</div>'}</div></div>`;
 }
 
 function renderTokens(tokens) {
@@ -1280,10 +1567,13 @@ function renderHardStop(ev) {
 function renderOutputCard(ev) {
   const url = ev.payload.preview_url;
   const runId = state.run?.id;
+  const writerTitle = ev.payload.writer_doc_title || state.run?.writer_doc_title || state.run?.page_title;
+  const writerUrl = ev.payload.writer_doc_url || state.run?.writer_doc_url;
   return `<div class="output-card">
     <div>
       <div style="font-weight:600">Page generated</div>
       <div style="color:var(--muted);font-size:12px">${esc(ev.payload.output_path)}</div>
+      ${writerTitle ? `<div class="output-writer-line">Writer · ${writerUrl ? `<a href="${esc(writerUrl)}" target="_blank" rel="noopener">${esc(writerTitle)}</a>` : esc(writerTitle)}</div>` : ''}
       <div class="output-files-hint">index.html · style.css · script.js + team source CSS — ZIP matches in-tool preview</div>
     </div>
     <div class="oc-actions">
@@ -1317,23 +1607,76 @@ function renderReview(run, previewUrl) {
       <button type="button" class="revise-btn" id="open-code-review">Edit code</button>
       <a class="revise-btn" href="/api/runs/${esc(run.id)}/download.zip" download>Download ZIP</a>
       ${openBtn}
+
       ${approved ? `<button class="revise-btn" id="revise">Revise again ▾</button>` : ''}
     </div>
   </div>`;
 }
 
+function clearReviseImages() {
+  (state.reviseImages || []).forEach((img) => {
+    if (img.previewUrl) URL.revokeObjectURL(img.previewUrl);
+  });
+  state.reviseImages = [];
+}
+
+function addReviseImageFiles(fileList) {
+  const incoming = [...(fileList || [])].filter((f) => /^image\//i.test(f.type));
+  if (!incoming.length) return { added: 0, error: 'Only image files are supported (PNG, JPG, WebP, GIF).' };
+  const room = Math.max(0, 5 - state.reviseImages.length);
+  if (!room) return { added: 0, error: 'At most 5 reference images.' };
+  const take = incoming.slice(0, room);
+  for (const file of take) {
+    if (file.size > 8_000_000) {
+      return { added: 0, error: `"${file.name}" is over 8 MB.` };
+    }
+    state.reviseImages.push({
+      id: `img-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      file,
+      name: file.name || 'reference.png',
+      previewUrl: URL.createObjectURL(file)
+    });
+  }
+  return { added: take.length, truncated: incoming.length > take.length };
+}
+
+function renderReviseImageStrip() {
+  if (!state.reviseImages.length) {
+    return `<div class="revise-img-list" id="revise-img-list" hidden></div>`;
+  }
+  return `<div class="revise-img-list" id="revise-img-list">${state.reviseImages.map((img) => `
+    <div class="revise-img-thumb" data-img-id="${esc(img.id)}" title="${esc(img.name)}">
+      <img src="${esc(img.previewUrl)}" alt="${esc(img.name)}">
+      <button type="button" class="revise-img-remove" data-remove-img="${esc(img.id)}" aria-label="Remove image">×</button>
+    </div>`).join('')}</div>`;
+}
+
 function renderRevisePanel(run) {
   const sections = getSectionOptions();
-  return `<div class="revise-panel">
+  const count = state.reviseImages.length;
+  return `<div class="revise-panel" id="revise-panel">
     <div class="tabs">
       <div class="tab ${state.reviseScope === 'general' ? 'active' : ''}" data-scope="general">General revise</div>
       <div class="tab ${state.reviseScope === 'section' ? 'active' : ''}" data-scope="section">Revise specific content</div>
     </div>
     ${state.reviseScope === 'section' ? `<select id="rev-section">${sections.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select>` : ''}
-    <textarea id="rev-text" placeholder="${state.reviseScope === 'section' ? 'What should change in this section?' : 'What should change across the page?'}"></textarea>
-    <div class="revise-actions">
-      <button class="submit-revise" id="rev-submit">Submit revision</button>
-      <button class="cancel-revise" id="rev-cancel">Cancel</button>
+    <div class="revise-composer" id="revise-images">
+      ${renderReviseImageStrip()}
+      <textarea id="rev-text" placeholder="${state.reviseScope === 'section' ? 'What should change in this section?' : 'What should change across the page?'}"></textarea>
+      <div class="revise-composer-bar">
+        <label class="revise-img-icon-btn" for="rev-images" title="Attach reference image" aria-label="Attach reference image">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21.44 11.05l-8.49 8.49a5.5 5.5 0 01-7.78-7.78l8.49-8.49a3.5 3.5 0 014.95 4.95l-8.49 8.49a1.5 1.5 0 01-2.12-2.12l7.78-7.78" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="revise-img-count"${count ? '' : ' hidden'}>${count}</span>
+        </label>
+        <input type="file" id="rev-images" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+        <div class="revise-actions">
+          <button class="submit-revise" id="rev-submit">Submit revision</button>
+          <button class="cancel-revise" id="rev-cancel">Cancel</button>
+        </div>
+      </div>
+      <div class="revise-img-error" id="rev-img-error" hidden></div>
     </div>
   </div>`;
 }
@@ -1346,10 +1689,25 @@ function getSectionOptions() {
 
 function renderRevisionLog() {
   return `<div class="phase"><div class="phase-head" data-toggle><span class="dot" style="background:var(--amber)"></span>Revisions (${state.revisions.length})<span class="caret">▾</span></div>
-    <div class="phase-body">${state.revisions.map((r) => `<div class="file-row" style="margin-bottom:6px"><span>#${r.round} · ${esc(r.scope)}${r.section_name ? ' · ' + esc(r.section_name) : ''}</span><span style="color:var(--muted)">${fmtTime(r.created_at)}</span></div><div style="font-size:13px;margin:2px 0 12px">${esc(r.instruction)}</div>`).join('')}</div></div>`;
+    <div class="phase-body">${state.revisions.map((r) => {
+      const thumbs = (r.image_refs || []).map((img) =>
+        `<a class="revise-log-thumb" href="${esc(img.url)}" target="_blank" rel="noopener" title="${esc(img.originalname || img.filename)}"><img src="${esc(img.url)}" alt="${esc(img.originalname || 'reference')}"></a>`
+      ).join('');
+      return `<div class="file-row" style="margin-bottom:6px"><span>#${r.round} · ${esc(r.scope)}${r.section_name ? ' · ' + esc(r.section_name) : ''}${(r.image_refs || []).length ? ` · ${r.image_refs.length} image${r.image_refs.length > 1 ? 's' : ''}` : ''}</span><span style="color:var(--muted)">${fmtTime(r.created_at)}</span></div><div style="font-size:13px;margin:2px 0 8px">${esc(r.instruction)}</div>${thumbs ? `<div class="revise-log-thumbs">${thumbs}</div>` : ''}`;
+    }).join('')}</div></div>`;
 }
 
 function wireRun(run) {
+  const activityToggle = document.getElementById('activity-toggle');
+  if (activityToggle) {
+    activityToggle.onclick = () => {
+      state.phasesExpanded = !state.phasesExpanded;
+      renderRun(document.getElementById('main-inner'));
+      if (state.phasesExpanded) {
+        document.getElementById('phases')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    };
+  }
   document.querySelectorAll('[data-toggle]').forEach((h) => { h.onclick = () => h.closest('.phase').classList.toggle('collapsed'); });
   const accept = document.getElementById('accept');
   if (accept) accept.onclick = async () => {
@@ -1363,6 +1721,7 @@ function wireRun(run) {
   const revise = document.getElementById('revise');
   if (revise) revise.onclick = () => {
     state.reviseOpen = !state.reviseOpen;
+    if (!state.reviseOpen) clearReviseImages();
     renderRun(document.getElementById('main-inner'));
     if (state.reviseOpen) {
       const panel = document.querySelector('.revise-panel textarea');
@@ -1372,19 +1731,123 @@ function wireRun(run) {
   };
   document.querySelectorAll('.tab').forEach((t) => { t.onclick = () => { state.reviseScope = t.dataset.scope; renderRun(document.getElementById('main-inner')); }; });
   const cancel = document.getElementById('rev-cancel');
-  if (cancel) cancel.onclick = () => { state.reviseOpen = false; renderRun(document.getElementById('main-inner')); };
+  if (cancel) cancel.onclick = () => {
+    state.reviseOpen = false;
+    clearReviseImages();
+    renderRun(document.getElementById('main-inner'));
+  };
+
+  const showRevImgError = (msg) => {
+    const el = document.getElementById('rev-img-error');
+    if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = msg;
+  };
+
+  const refreshReviseImagesUi = () => {
+    const box = document.getElementById('revise-images');
+    if (!box) return;
+    const countEl = box.querySelector('.revise-img-count');
+    const n = state.reviseImages.length;
+    if (countEl) {
+      countEl.textContent = String(n);
+      countEl.hidden = n === 0;
+    }
+    const list = box.querySelector('#revise-img-list, .revise-img-list');
+    const stripHtml = renderReviseImageStrip();
+    if (list) list.outerHTML = stripHtml;
+    else box.insertAdjacentHTML('afterbegin', stripHtml);
+    box.querySelectorAll('[data-remove-img]').forEach((btn) => {
+      btn.onclick = () => {
+        const id = btn.getAttribute('data-remove-img');
+        const idx = state.reviseImages.findIndex((x) => x.id === id);
+        if (idx >= 0) {
+          URL.revokeObjectURL(state.reviseImages[idx].previewUrl);
+          state.reviseImages.splice(idx, 1);
+          refreshReviseImagesUi();
+        }
+      };
+    });
+  };
+
+  const ingestReviseFiles = (fileList) => {
+    const result = addReviseImageFiles(fileList);
+    if (result.error) showRevImgError(result.error);
+    else {
+      showRevImgError(result.truncated ? 'Only the first images were kept (max 5).' : '');
+      refreshReviseImagesUi();
+    }
+  };
+
+  const fileInput = document.getElementById('rev-images');
+  if (fileInput) {
+    fileInput.onchange = () => {
+      ingestReviseFiles(fileInput.files);
+      fileInput.value = '';
+    };
+  }
+
+  const panel = document.getElementById('revise-panel');
+  if (panel) {
+    panel.addEventListener('paste', (e) => {
+      const items = [...(e.clipboardData?.items || [])];
+      const files = items
+        .filter((it) => it.kind === 'file' && /^image\//i.test(it.type))
+        .map((it) => it.getAsFile())
+        .filter(Boolean);
+      if (!files.length) return;
+      e.preventDefault();
+      ingestReviseFiles(files);
+    });
+    panel.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      panel.classList.add('drag-over');
+    });
+    panel.addEventListener('dragleave', () => panel.classList.remove('drag-over'));
+    panel.addEventListener('drop', (e) => {
+      e.preventDefault();
+      panel.classList.remove('drag-over');
+      ingestReviseFiles(e.dataTransfer?.files);
+    });
+    refreshReviseImagesUi();
+  }
+
   const submit = document.getElementById('rev-submit');
   if (submit) submit.onclick = async () => {
     const instruction = document.getElementById('rev-text').value.trim();
-    if (!instruction) return;
+    if (!instruction && !state.reviseImages.length) {
+      showRevImgError('Add an instruction or attach a reference image.');
+      return;
+    }
     const scope = state.reviseScope;
     const section_name = scope === 'section' ? document.getElementById('rev-section').value : null;
     submit.disabled = true; submit.textContent = 'Submitting…';
-    const { revision } = await api(`/api/runs/${run.id}/revise`, { method: 'POST', body: { scope, section_name, instruction } });
-    state.revisions.push(revision);
-    state.reviseOpen = false;
-    openRun._opened?.clear?.();
-    renderRun(document.getElementById('main-inner'));
+    try {
+      const fd = new FormData();
+      fd.append('scope', scope);
+      if (section_name) fd.append('section_name', section_name);
+      fd.append('instruction', instruction);
+      state.reviseImages.forEach((img, i) => {
+        fd.append('images', img.file, img.name || `reference-${i + 1}.png`);
+      });
+      const res = await fetch(`/api/runs/${run.id}/revise`, { method: 'POST', body: fd });
+      const text = await res.text();
+      let data = {};
+      try { data = text ? JSON.parse(text) : {}; } catch { data = {}; }
+      if (!res.ok) {
+        throw Object.assign(new Error(data.message || data.error || `HTTP ${res.status}`), { data, status: res.status });
+      }
+      if (data.revision) state.revisions.push(data.revision);
+      clearReviseImages();
+      state.reviseOpen = false;
+      openRun._opened?.clear?.();
+      renderRun(document.getElementById('main-inner'));
+    } catch (err) {
+      submit.disabled = false;
+      submit.textContent = 'Submit revision';
+      showRevImgError(formatApiError(err, 'Could not submit revision'));
+    }
   };
 
   const openCode = document.getElementById('open-code');
