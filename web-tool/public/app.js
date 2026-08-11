@@ -25,7 +25,7 @@ const state = {
   architectureKind: 'auto',
   selectedPalette: null,   // null = reference colours, or P-01…P-10
   pagePalettes: [],        // loaded from GET /api/palettes
-  livePreview: {           // unused — live pages load inside each card iframe
+  livePreview: {
     url: null,
     name: null,
     open: false
@@ -72,6 +72,16 @@ function architectureMode() {
 function syncArchitectureKindFromTemplate() {
   if (!state.selectedTemplate) state.architectureKind = 'auto';
   else state.architectureKind = 'template';
+}
+
+/** After locking a template, bring “3. Build your page” into view. */
+function scrollMainToBuildStep() {
+  const run = () => {
+    const step = document.querySelector('#main-inner .build-step');
+    if (!step) return;
+    step.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  requestAnimationFrame(() => requestAnimationFrame(run));
 }
 
 function isCloneTemplateId(id = state.selectedTemplate) {
@@ -174,8 +184,31 @@ const THUMB_SVGS = {
 
 function thumbFor(t) {
   if (t.isAuto) return null;
+  const thumbUrl = t.thumb_url || (t.id ? `/thumbs/${encodeURIComponent(t.id)}.jpg` : null);
+  if (thumbUrl) {
+    const fallbackKey = t.thumb_key || 'generic';
+    // Bust browser cache when thumbs are regenerated
+    const src = `${thumbUrl}${thumbUrl.includes('?') ? '&' : '?'}v=3`;
+    return `<img class="tpl-thumb-img" src="${esc(src)}" alt="${esc(t.name || 'Template preview')}" width="640" height="360" loading="eager" decoding="async" data-fallback-key="${esc(fallbackKey)}" onerror="window.__tplThumbFallback && window.__tplThumbFallback(this)">`;
+  }
   return THUMB_SVGS[t.thumb_key] || THUMB_SVGS.generic || THUMB_SVGS.spreadsheet;
 }
+
+window.__tplThumbFallback = function tplThumbFallback(img) {
+  if (!img || img.dataset.fallbackApplied === '1') return;
+  img.dataset.fallbackApplied = '1';
+  const key = img.dataset.fallbackKey || 'generic';
+  const svg = THUMB_SVGS[key] || THUMB_SVGS.generic || '';
+  if (!svg) {
+    img.remove();
+    return;
+  }
+  const wrap = document.createElement('div');
+  wrap.innerHTML = svg;
+  const node = wrap.firstElementChild;
+  if (node) img.replaceWith(node);
+  else img.remove();
+};
 
 // ── API helpers ────────────────────────────────
 async function api(pathname, opts = {}) {
@@ -607,31 +640,163 @@ async function runTemplateRegister() {
 
 // ── New build ──────────────────────────────────
 function wireCatalogueLiveFrames(root) {
-  const frames = root?.querySelectorAll?.('.tpl-live-iframe[data-src]') || [];
-  if (!frames.length) return;
+  const boxes = [...(root?.querySelectorAll?.('.tpl-live-box[data-live-src]') || [])];
+  if (!boxes.length) return;
+  const catalogue = root.querySelector('#catalogue-grid');
 
-  const loadFrame = (iframe) => {
-    if (!iframe || iframe.dataset.loaded === '1') return;
-    const src = iframe.dataset.src;
-    if (!src) return;
-    iframe.src = src;
-    iframe.dataset.loaded = '1';
+  const fitLiveFrame = (box, iframe) => {
+    const vp = box.querySelector('.tpl-live-viewport') || box;
+    const cw = Math.max(1, vp.clientWidth || box.clientWidth || 1);
+    const deskW = 1280;
+    const scale = Math.min(1, cw / deskW);
+    // Tall desktop canvas — outer viewport scrolls so we can chain to the list
+    const deskH = Number(box.dataset.liveDeskH) || 5200;
+
+    let wrap = vp.querySelector('.tpl-live-scale-wrap');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.className = 'tpl-live-scale-wrap';
+      if (iframe.parentElement === vp) vp.insertBefore(wrap, iframe);
+      else vp.appendChild(wrap);
+      wrap.appendChild(iframe);
+    } else if (iframe.parentElement !== wrap) {
+      wrap.appendChild(iframe);
+    }
+
+    wrap.style.width = `${Math.round(deskW * scale)}px`;
+    wrap.style.height = `${Math.round(deskH * scale)}px`;
+    iframe.style.width = `${deskW}px`;
+    iframe.style.height = `${deskH}px`;
+    iframe.style.transform = `scale(${scale})`;
+    iframe.style.transformOrigin = 'top left';
   };
 
-  if (!('IntersectionObserver' in window)) {
-    frames.forEach(loadFrame);
-    return;
-  }
+  const wireScrollChain = (box, viewport) => {
+    if (!viewport || viewport.dataset.scrollChain === '1') return;
+    viewport.dataset.scrollChain = '1';
+    viewport.addEventListener(
+      'wheel',
+      (e) => {
+        if (!box.classList.contains('is-interactive')) return;
+        if (!catalogue) return;
 
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      loadFrame(entry.target);
-      io.unobserve(entry.target);
+        const maxScroll = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
+        const atTop = viewport.scrollTop <= 1;
+        const atBottom = viewport.scrollTop >= maxScroll - 1;
+        const goingUp = e.deltaY < 0;
+        const goingDown = e.deltaY > 0;
+
+        // Preview edge reached → continue scrolling the template catalogue
+        if ((goingUp && atTop) || (goingDown && atBottom)) {
+          e.preventDefault();
+          catalogue.scrollTop += e.deltaY;
+        }
+      },
+      { passive: false }
+    );
+  };
+
+  const deactivateOthers = (active) => {
+    boxes.forEach((other) => {
+      if (other === active) return;
+      other.classList.remove('is-interactive');
+      const exit = other.querySelector('.tpl-live-exit');
+      if (exit) exit.hidden = true;
     });
-  }, { root: root.querySelector('#catalogue-grid') || null, rootMargin: '120px 0px', threshold: 0.05 });
+  };
 
-  frames.forEach((iframe) => io.observe(iframe));
+  const activateLive = (box) => {
+    const src = box.dataset.liveSrc;
+    if (!src) return;
+    deactivateOthers(box);
+
+    if (box.dataset.liveMounted === '1') {
+      box.classList.add('is-live', 'is-interactive');
+      const exit = box.querySelector('.tpl-live-exit');
+      if (exit) exit.hidden = false;
+      const iframe = box.querySelector('.tpl-live-iframe');
+      const viewport = box.querySelector('.tpl-live-viewport');
+      if (iframe) fitLiveFrame(box, iframe);
+      if (viewport) wireScrollChain(box, viewport);
+      return;
+    }
+
+    box.dataset.liveMounted = '1';
+    box.classList.add('is-loading-live');
+
+    let viewport = box.querySelector('.tpl-live-viewport');
+    if (!viewport) {
+      viewport = document.createElement('div');
+      viewport.className = 'tpl-live-viewport';
+      box.appendChild(viewport);
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'tpl-live-iframe';
+    iframe.title = box.dataset.liveTitle || 'Live template';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    iframe.setAttribute(
+      'sandbox',
+      'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox'
+    );
+    iframe.addEventListener(
+      'load',
+      () => {
+        iframe.classList.add('is-loaded');
+        box.classList.add('is-live', 'is-interactive');
+        box.classList.remove('is-loading-live');
+        const exit = box.querySelector('.tpl-live-exit');
+        if (exit) exit.hidden = false;
+        fitLiveFrame(box, iframe);
+        wireScrollChain(box, viewport);
+      },
+      { once: true }
+    );
+
+    const wrap = document.createElement('div');
+    wrap.className = 'tpl-live-scale-wrap';
+    wrap.appendChild(iframe);
+    viewport.appendChild(wrap);
+    fitLiveFrame(box, iframe);
+    wireScrollChain(box, viewport);
+    iframe.src = src;
+  };
+
+  boxes.forEach((box) => {
+    box.addEventListener('click', (e) => {
+      if (e.target.closest('.tpl-live-exit')) {
+        e.preventDefault();
+        e.stopPropagation();
+        box.classList.remove('is-interactive');
+        const exit = box.querySelector('.tpl-live-exit');
+        if (exit) exit.hidden = true;
+        return;
+      }
+      // Already interactive — don’t intercept (viewport handles scroll)
+      if (box.classList.contains('is-interactive')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      activateLive(box);
+    });
+    box.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (box.classList.contains('is-interactive')) return;
+      e.preventDefault();
+      activateLive(box);
+    });
+  });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver((entries) => {
+      entries.forEach((entry) => {
+        const box = entry.target;
+        if (!box.classList.contains('is-interactive')) return;
+        const iframe = box.querySelector('.tpl-live-iframe');
+        if (iframe) fitLiveFrame(box, iframe);
+      });
+    });
+    boxes.forEach((box) => ro.observe(box));
+  }
 }
 
 function renderCatalogue() {
@@ -640,7 +805,7 @@ function renderCatalogue() {
     (t) => !t.isAuto && t.id !== 'firebird-landing'
   );
   const showTemplateGrid = mode === 'template';
-  const selectedTpl = showTemplateGrid
+  const selectedTpl = state.selectedTemplate
     ? TEMPLATES.find((t) => t.id === state.selectedTemplate)
     : null;
 
@@ -650,10 +815,6 @@ function renderCatalogue() {
         <div>
           <h3 class="step-title" id="architecture-heading">2. Select build type</h3>
           <p class="architecture-sub">Choose one: <strong>Auto-detect</strong> or <strong>Template</strong> (pick a live clone architecture).</p>
-        </div>
-        <div id="tpl-badge-container">
-          <div id="tpl-badge-url"></div>
-          <div id="tpl-badge-docx"></div>
         </div>
       </div>
 
@@ -675,8 +836,18 @@ function renderCatalogue() {
           </button>
         </div>
 
+        ${isCloneTemplateId() && selectedTpl
+          ? `<div class="tpl-selected-bar" role="status">
+              <span class="tpl-selected-bar-dot" aria-hidden="true"></span>
+              <span class="tpl-selected-bar-copy">
+                <strong>${esc(selectedTpl.name)}</strong> selected
+                <span class="tpl-selected-bar-meta">Clone architecture · live colours kept</span>
+              </span>
+              <button type="button" class="tpl-selected-bar-clear" id="clear-tpl">Clear</button>
+            </div>`
+          : ''}
         <div class="catalogue-pane${showTemplateGrid ? '' : ' is-collapsed'}" id="template-catalogue-pane" ${showTemplateGrid ? '' : 'hidden'}>
-          <div class="catalogue-pane-label">Clone architectures — click <strong>Use this</strong> to lock one</div>
+          <div class="catalogue-pane-label">Clone architectures — instant photo · <strong>click preview</strong> to scroll · at the end, keep scrolling to browse more cards · <strong>Use this</strong> to lock</div>
           <div class="catalogue-scroll" id="catalogue-grid" role="listbox" aria-label="Clone architectures">
             <div class="catalogue-grid">
               ${clones.map((t) => `
@@ -686,11 +857,12 @@ function renderCatalogue() {
                       <path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                   </div>
-                  <div class="tpl-live-box">
+                  <div class="tpl-live-box" ${t.url ? `data-live-src="${esc(t.url)}" data-live-title="Live ${esc(t.name)}" role="button" tabindex="0" aria-label="Click to scroll live preview of ${esc(t.name)}"` : ''}>
+                    <div class="tpl-thumb tpl-thumb-shot" aria-hidden="true">${t.thumb || thumbFor(t) || ''}</div>
                     ${t.url
-                      ? `<iframe class="tpl-live-iframe" title="Live ${esc(t.name)}" data-src="${esc(t.url)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
-                         <div class="tpl-live-loading" aria-hidden="true">Loading live page…</div>`
-                      : `<div class="tpl-thumb">${t.thumb || thumbFor(t) || ''}</div>`}
+                      ? `<div class="tpl-live-cta" aria-hidden="true"><span>Click to scroll live</span></div>
+                         <button type="button" class="tpl-live-exit" hidden>Exit scroll</button>`
+                      : ''}
                   </div>
                   <div class="tpl-info">
                     <div class="tpl-name-row">
@@ -698,9 +870,14 @@ function renderCatalogue() {
                       ${t.webtemplate_label ? `<span class="tpl-wt-label">${esc(t.webtemplate_label)}</span>` : ''}
                     </div>
                     <div class="tpl-desc">${esc(t.desc)}</div>
-                    <button type="button" class="tpl-use-btn" data-tpl-select="${esc(t.id)}">
-                      ${state.selectedTemplate === t.id ? 'Selected' : 'Use this'}
-                    </button>
+                    <div class="tpl-actions">
+                      <button type="button" class="tpl-use-btn" data-tpl-select="${esc(t.id)}">
+                        ${state.selectedTemplate === t.id ? 'Selected' : 'Use this'}
+                      </button>
+                      ${t.url
+                        ? `<a class="tpl-preview-link" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Open live ↗</a>`
+                        : ''}
+                    </div>
                   </div>
                 </article>`).join('')}
             </div>
@@ -859,23 +1036,13 @@ function renderNewBuild(el) {
     </div>`;
 
   // ── Catalogue selection ─────────────────────
+  // ── Catalogue selection ─────────────────────
   function updateTemplateBadges() {
-    const tpl = TEMPLATES.find((t) => t.id === state.selectedTemplate);
-    let badgeHtml = '';
-    if (isCloneTemplateId()) {
-      badgeHtml = `<div class="tpl-active-badge">📐 ${esc(tpl?.name || 'Clone')} clone architecture locked <button id="clear-tpl" aria-label="Clear template">✕</button></div>`;
-    }
-    const badgeUrl  = document.getElementById('tpl-badge-url');
-    const badgeDocx = document.getElementById('tpl-badge-docx');
-    if (badgeUrl)  badgeUrl.innerHTML  = badgeHtml;
-    if (badgeDocx) badgeDocx.innerHTML = badgeHtml;
-    document.querySelectorAll('#clear-tpl').forEach((btn) => {
-      btn.onclick = (e) => {
-        e.stopPropagation();
-        state.selectedTemplate = null;
-        state.architectureKind = 'auto';
-        renderNewBuild(el);
-      };
+    document.getElementById('clear-tpl')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.selectedTemplate = null;
+      state.architectureKind = 'auto';
+      renderNewBuild(el);
     });
   }
 
@@ -964,6 +1131,9 @@ function renderNewBuild(el) {
   });
 
   document.getElementById('catalogue-grid')?.addEventListener('click', (e) => {
+    if (e.target.closest('.tpl-preview-link')) return;
+    // Don’t steal clicks while the user scrolls / interacts with the live iframe
+    if (e.target.closest('.tpl-live-box, .tpl-live-iframe')) return;
     const useBtn = e.target.closest('.tpl-use-btn');
     if (useBtn) {
       e.preventDefault();
@@ -972,9 +1142,9 @@ function renderNewBuild(el) {
       state.selectedTemplate = useBtn.dataset.tplSelect || null;
       if (isCloneTemplateId(state.selectedTemplate)) state.selectedPalette = null;
       renderNewBuild(el);
+      scrollMainToBuildStep();
       return;
     }
-    if (e.target.closest('.tpl-live-box, .tpl-live-iframe')) return;
   });
   if (state.selectedTemplate === 'firebird-landing') {
     state.selectedTemplate = null;
@@ -983,14 +1153,6 @@ function renderNewBuild(el) {
   updateTemplateBadges();
   syncCloneInjectOptions();
   wireCatalogueLiveFrames(el.querySelector('.architecture-section'));
-
-  // Hide loading label once iframe paints
-  el.querySelectorAll('.tpl-live-iframe').forEach((iframe) => {
-    iframe.addEventListener('load', () => {
-      iframe.classList.add('is-loaded');
-      iframe.closest('.tpl-live-box')?.querySelector('.tpl-live-loading')?.remove();
-    });
-  });
 
   // ── Palette selection (Auto-detect) ─────────────────
   document.getElementById('palette-grid')?.addEventListener('click', onPaletteClick);

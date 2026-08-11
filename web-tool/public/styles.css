@@ -1702,6 +1702,7 @@ input:focus {
   margin: 0 -2px;
   border-radius: 12px;
   scrollbar-gutter: stable;
+  overscroll-behavior-y: contain;
 }
 .catalogue-scroll::-webkit-scrollbar { width: 8px; }
 .catalogue-scroll::-webkit-scrollbar-thumb {
@@ -1724,6 +1725,7 @@ input:focus {
   user-select: none;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 .tpl-card:hover {
   border-color: var(--accent);
@@ -1732,10 +1734,6 @@ input:focus {
 .tpl-card.selected {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
-}
-.tpl-card.tpl-card-live {
-  cursor: default;
-  user-select: auto;
 }
 .tpl-card.auto-card {
   border-style: dashed;
@@ -1827,18 +1825,21 @@ input:focus {
 }
 .tpl-thumb {
   width: 100%;
-  height: 168px;
+  height: 176px;
   overflow: hidden;
   position: relative;
   display: flex;
   align-items: stretch;
-  background: var(--bg);
+  background: #e8ecf2;
+  border-bottom: 1px solid var(--border-light);
 }
-.tpl-thumb svg {
+.tpl-thumb svg,
+.tpl-thumb-img {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
+  object-position: top center;
 }
 .tpl-thumb-auto {
   height: 100px;
@@ -1849,39 +1850,137 @@ input:focus {
   font-size: 30px;
 }
 
-/* Live Zoho page inside each architecture card */
+/* Instant photo; click to unlock desktop-scaled live scroll */
+.tpl-card.tpl-card-live {
+  cursor: default;
+  user-select: auto;
+}
 .tpl-live-box {
   position: relative;
   width: 100%;
-  height: min(42vh, 380px);
-  min-height: 280px;
-  background: #f4f5f8;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  min-height: 0;
+  background: #dfe3ea;
   border-bottom: 1px solid var(--border-light);
   overflow: hidden;
+  cursor: pointer;
+  isolation: isolate;
+}
+.tpl-live-box.is-interactive {
+  cursor: auto;
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: -2px;
+  /* Taller when scrolling live so the page is usable */
+  aspect-ratio: auto;
+  height: min(52vh, 460px);
+  min-height: 320px;
+}
+.tpl-live-box .tpl-thumb-shot {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-bottom: 0;
+  background: #eef1f6;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.tpl-live-box .tpl-thumb-shot .tpl-thumb-img,
+.tpl-live-box .tpl-thumb-shot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* Match 16:9 thumbs exactly — never crop */
+  object-fit: contain;
+  object-position: top center;
+}
+.tpl-live-box.is-interactive .tpl-thumb-shot,
+.tpl-live-box.is-live.is-interactive .tpl-thumb-shot {
+  opacity: 0;
+}
+.tpl-live-cta {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 16px 18px;
+  background: linear-gradient(180deg, transparent 42%, rgba(15, 23, 42, 0.45) 100%);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.tpl-live-cta span {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--zf-primary-semibold);
+  font-size: 12.5px;
+  box-shadow: var(--shadow-sm);
+}
+.tpl-live-box.is-loading-live .tpl-live-cta span::after {
+  content: '…';
+}
+.tpl-live-box.is-interactive .tpl-live-cta {
+  opacity: 0;
+}
+.tpl-live-exit {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--text);
+  font-family: var(--zf-primary-medium);
+  font-size: 11.5px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.tpl-live-exit:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tpl-live-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: auto;
+  overflow-x: hidden;
+  background: #fff;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.tpl-live-box.is-interactive .tpl-live-viewport {
+  z-index: 4;
+}
+.tpl-live-scale-wrap {
+  position: relative;
+  display: block;
 }
 .tpl-live-iframe {
   display: block;
-  width: 100%;
-  height: 100%;
   border: 0;
   background: #fff;
   opacity: 0;
-  transition: opacity 0.25s ease;
+  /* Outer viewport owns wheel/touch scroll so we can chain to the catalogue */
+  pointer-events: none;
+  transition: opacity 0.3s ease;
 }
 .tpl-live-iframe.is-loaded {
   opacity: 1;
 }
-.tpl-live-loading {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  color: var(--muted);
-  font-family: var(--zf-primary-medium);
+.tpl-live-box.is-interactive .tpl-live-iframe {
   pointer-events: none;
-  background: linear-gradient(180deg, #f8f9fc, #eef1f6);
 }
 .tpl-info {
   padding: 12px 14px 14px;
@@ -1903,9 +2002,24 @@ input:focus {
   margin: 0;
   line-height: 1.3;
 }
-.tpl-preview-link,
-.tpl-preview-btn {
-  display: none;
+.tpl-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.tpl-preview-link {
+  font-family: var(--zf-primary-medium);
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.12s;
+}
+.tpl-preview-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 .tpl-desc {
   font-family: var(--zf-primary-regular);
@@ -1913,6 +2027,10 @@ input:focus {
   color: var(--muted);
   margin: 0;
   line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .tpl-wt-label {
   font-family: var(--zf-primary-regular);
@@ -1928,7 +2046,7 @@ input:focus {
 }
 .tpl-use-btn {
   align-self: flex-start;
-  margin-top: 4px;
+  margin-top: 0;
   padding: 7px 12px;
   border-radius: 8px;
   border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
@@ -2007,35 +2125,63 @@ input:focus {
 }
 .tpl-check svg { color: #fff; }
 
-/* Selected template badge in build panel */
-.tpl-active-badge {
-  display: inline-flex;
+/* Selected template — Zoho-style status bar (matches Writer API ready banner) */
+.tpl-selected-bar {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  background: var(--accent-soft);
-  border: 1px solid rgba(124, 92, 252, 0.35);
-  border-radius: 999px;
-  padding: 4px 10px 4px 8px;
-  font-family: var(--zf-primary-semibold);
-  font-size: 11px;
-  color: var(--accent);
-  margin-bottom: 0;
-  white-space: nowrap;
-}
-.tpl-active-badge button {
-  background: none;
-  border: none;
-  color: var(--accent);
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #14532d;
   font-size: 13px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0;
-  opacity: 0.6;
-  transition: opacity 0.12s;
+  line-height: 1.4;
 }
-.tpl-active-badge button:hover { opacity: 1; }
+.tpl-selected-bar-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+.tpl-selected-bar-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-family: var(--zf-primary-regular);
+}
+.tpl-selected-bar-copy strong {
+  font-family: var(--zf-primary-semibold);
+}
+.tpl-selected-bar-meta {
+  color: #166534;
+  opacity: 0.85;
+  font-size: 12px;
+}
+.tpl-selected-bar-clear {
+  flex: none;
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #86efac;
+  background: #fff;
+  color: #166534;
+  font-family: var(--zf-primary-medium);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.tpl-selected-bar-clear:hover {
+  background: #dcfce7;
+  border-color: #4ade80;
+}
 
-/* Template chip shown in run head */
+/* Legacy chip class kept for run-head only */
 .chip.tpl-chip {
   background: var(--accent-soft);
   color: var(--accent);
@@ -2230,7 +2376,12 @@ input:focus {
 
 @media (max-width: 680px) {
   .catalogue-grid { grid-template-columns: 1fr; }
-  .tpl-live-box { height: min(48vh, 320px); min-height: 240px; }
+  .tpl-live-box { aspect-ratio: 16 / 9; }
+  .tpl-live-box.is-interactive {
+    aspect-ratio: auto;
+    height: min(48vh, 320px);
+    min-height: 240px;
+  }
   .architecture-header { flex-direction: column; }
   .compose-mode-row { grid-template-columns: 1fr; }
   .build-mode-row { grid-template-columns: 1fr; }

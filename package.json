@@ -15,7 +15,8 @@
     "validate:output": "node z_workflow/scripts/validate-output.mjs",
     "fix:output": "node z_workflow/scripts/fix-output-archetype.mjs",
     "promote": "node z_workflow/scripts/promote-output.mjs",
-    "organize": "node z_workflow/scripts/organize-reference-sites.mjs"
+    "organize": "node z_workflow/scripts/organize-reference-sites.mjs",
+    "capture:template-thumbs": "node web-tool/scripts/capture-template-thumbs.mjs"
   },
   "devDependencies": {
     "puppeteer": "^24.0.0"

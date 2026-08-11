@@ -9,6 +9,18 @@ import { config } from './config.js';
 
 const CATALOG_PATH = path.join(config.pipelineRoot, 'z_workflow', 'page-templates.json');
 const COMPOSITES_PATH = path.join(config.pipelineRoot, 'z_workflow', 'section-composites.json');
+const THUMBS_DIR = path.join(config.pipelineRoot, 'web-tool', 'public', 'thumbs');
+
+function thumbUrlFor(templateId) {
+  if (!templateId) return null;
+  const file = path.join(THUMBS_DIR, `${templateId}.jpg`);
+  try {
+    if (fs.existsSync(file)) return `/thumbs/${templateId}.jpg`;
+  } catch {
+    /* ignore */
+  }
+  return null;
+}
 
 let _cache = null;
 let _cacheMtime = null;
@@ -158,6 +170,7 @@ export function loadPageTemplates() {
         section_order: sectionOrder,
         section_count: sectionOrder.length,
         thumb_key: t.thumb_key || t.id,
+        thumb_url: thumbUrlFor(t.id),
         auto_registered: Boolean(t.auto_registered),
         registered_at: t.registered_at || null,
         isAuto: false,
